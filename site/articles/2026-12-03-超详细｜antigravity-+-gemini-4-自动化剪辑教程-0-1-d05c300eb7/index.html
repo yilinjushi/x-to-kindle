@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1">
+  <title>超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1 · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">Leaf Yeah! @leaf_sanren · 2026-12-03</div><div class="prose"><h1>超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1</h1>
+<p>同样是用 Gemini 4 做视频，为什么有人做出来像动画电影，有人做出来却像 PPT？</p>
+<p>这两周，我用 Gemini 4 Neon 剪了几十条片子。下面这条，从生成视频到剪辑、打码、配乐、录屏，全是 Antigravity 调着剪辑软件干完的，5 个 AI 光标同时在时间轴上拖素材，我手没碰鼠标：</p>
+<p>Leaf Yeah!
+@leaf_sanren
+·
+Nov 29
+我靠，我太傻了！！
+现在自媒体玩梗二创的版本答案：Antigravity + Colab + Editroom！！！！！！</p>
+<p>而我竟然还想自己手剪这个马斯克换脸视频的对比。。。
+后来是让antigravity直接调用 Google Colab 跑出视频，然后调 Editroom MCP，5 个 AI
+Show more
+Quote
+Leaf Yeah!
+@leaf_sanren
+·
+Nov 28
+ Article
+超详细 Google Colab 教程｜8 种玩法、4 个实测，Google 会员费直接回本
+Google AI Pro 每个月送你 200 个 Colab 算力单元，你用过吗？
+这段香港航拍，就是用它在 Colab 上渲出来的，只花了 2.7 个单元：</p>
+<p>我昨天一天跑了 4 个实测，全部加起来才花 22 个单元。 方法很简单：装一个...
+万字干货预警！！
+叶师傅手把手教你薅尽Google订阅权益！！
+这次是 Colab云算力！！！
+超分 · 渲染 · 二创 · 训模 · 批处理 · 私模 · 一键包
+12
+40
+293
+39K</p>
+<p>剪片这件事，Gemini 4 Neon 已经能从头干到尾：剪辑软件它会用，动效它会写，口播它会剪，剪完还会自己看片挑毛病。</p>
+<p>这篇先讲清楚它为什么能剪好，再拆三种剪法：Editroom 自动化剪辑、Vibe Motion 动效视频、数字人网感口播。每种都按&quot;原理、实操、案例、避坑&quot;讲，章节末尾附一段能直接复制给 Agent 的提示词。</p>
+<p>本篇目录：</p>
+<ul>
+<li>
+<p>01 理念先行：Gemini 4 Neon 凭什么能剪好视频</p>
+</li>
+<li>
+<p>02 剪法一：Editroom 自动化剪辑，剪映最大的威胁</p>
+</li>
+<li>
+<p>03 剪法二：Vibe Motion，一句话做出 20 种风格的动效</p>
+</li>
+<li>
+<p>04 剪法三：数字人网感口播，喂一条对标就能换风格</p>
+</li>
+<li>
+<p>05 三种剪法怎么选</p>
+</li>
+<li>
+<p>06 开工前的 6 个注意事项（附一键启动命令）</p>
+</li>
+</ul>
+<p>───</p>
+<h1>01 理念先行：Gemini 4 Neon 凭什么能剪好视频</h1>
+<h2>它有两只手</h2>
+<p>先说一个容易搞混的地方：Gemini 4 Neon 本身不生成视频。Veo、Seedance 那类视频模型是一句话直接吐画面，Neon 是大语言模型，它输出的只有文字和代码。</p>
+<p>它剪片靠两只手：</p>
+<ul>
+<li>
+<p>写代码画画面。 动效、字幕、贴纸、转场，它写成一个网页，再让程序按每秒 60 张把网页截下来，拼成 MP4。我用的框架是 HeyGen 开源的 HyperFrames，专门干&quot;把网页一帧帧拍成视频&quot;这件事。
+https://github.com/heygen-com/hyperframes</p>
+</li>
+<li>
+<p>操作剪辑软件。 口播原片、B-roll、BGM 这些现成素材，它通过剪辑软件开放的接口导进去、拖上轨道、切开、加转场、导出。</p>
+</li>
+</ul>
+<p>这两只手，Opus、Codex 也有。Neon 真正领先的是它的眼睛。</p>
+<h2>它的眼睛最厉害：能直接看视频</h2>
+<p>Claude、Codex 这些模型看视频，是先把视频切成一张张截图，再一张张看。截图和截图之间发生了什么，它看不到。字幕是弹出来的还是滑进来的，镜头是推近还是拉远，哪一拍切的画面，全靠猜。</p>
+<p>Gemini 系列是直接读视频。动作、节奏、镜头运动、这句话配这个画面想表达什么，它都能理解。</p>
+<p>剪辑最难的从来不是动手，是知道哪里不对。 Neon 把&quot;动手&quot;和&quot;看片&quot;放进了同一个模型里，后面三种剪法都靠这一点。</p>
+<h2>为什么是 Neon</h2>
+<p>Gemini 4 一共四款：Neon、Carbon、Argon、Hydrogen。浙大猫学长（@zjucat7）实测过：写文案 Carbon 更好，做动效 Neon 更强。剪辑本质上是动效活，所以全篇都用 Neon。</p>
+<p>───</p>
+<h1>02 剪法一：Editroom 自动化剪辑，剪映最大的威胁</h1>
+<h2>原理：给 AI 一套剪辑软件的遥控器</h2>
+<p>Editroom 是一个免费开源的剪辑软件，作者 robbietilton。界面跟剪映差不多：素材库、预览窗、多轨时间轴。</p>
+<p>https://github.com/robbietilton/Editroom</p>
+<p>它最特别的是自带 MCP。MCP 你可以理解成一套给 AI 用的遥控器按钮：导入素材、放上轨道、剪切、调位置、加标题、加转场、导出，每个动作都是一个按钮，一共 40 多个，AI 直接按。</p>
+<p>先看作者自己发的演示，也很震撼：</p>
+<p>Robbie Tilton
+@robbietilton
+·
+Nov 24
+I made a video editor that lets you cut by hand or with AI agents. It&#x27;s called Editroom.</p>
+<p>https://
+robbietilton.com/editroom</p>
+<p>It&#x27;s 100% free and open source. I built it for myself since I found iMovie unusable, Resolve too complicated, and Premiere too heavy.</p>
+<p>the app includes:
+• Color
+Show more
+281
+437
+3.6K
+327K</p>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/01.jpg"></p>
+<p>调色、变速、转场、逐字自动字幕、按画面内容搜素材，剪辑软件该有的都有，整个 App 才 23MB（Premiere 要 6.95GB）。</p>
+<p>有朋友问是不是那种截图看屏幕、模拟点鼠标的 Computer Use。不是。它是直接按按钮，又快又准。你在录屏里看到的光标，是 Editroom 把 AI 的动作画出来给你看的。</p>
+<p>关起门来说，这种剪法最爽的地方就一句：你用大白话告诉它想剪成什么样，它自己调工具剪好。 剪完交给你的是一条时间轴，不满意直接上手拖，跟你自己剪了一半没区别。</p>
+<p>另外说一个我的判断：这种剪法对模型的要求没那么高。它不用写代码，本质是按按钮，所以理论上能接 MCP 的 Agent 都能剪，强度也不用开太高。Neon 的优势在于它能看懂素材，知道哪段该放哪。</p>
+<h2>实操：两步接上</h2>
+<p>第一步，下载 Editroom 并打开（MCP 需要 App 开着才能连）。</p>
+<p>第二步，把这段提示词丢给 Antigravity：</p>
+<p>text
+连接到此电脑上的本地 Editroom MCP 服务器。
+使用以下确切命令注册名为 editroom 的 stdio MCP 服务器：
+&quot;/Applications/Editroom.app/Contents/MacOS/Editroom&quot; --mcp
+注册后，请验证 editroom 已启用且可被发现。</p>
+<p>连上以后，你就可以开始口述了。</p>
+<h2>案例：我跑过的三种，由浅到深</h2>
+<ul>
+<li>
+<p>左右对比视频。 原片放左、成片放右，顶上加标题，原片的重复音轨静音。发推做前后对比最常用。</p>
+</li>
+<li>
+<p>多轨数字人口播。 口播主轨、动态贴纸、透明字幕、BGM、音效，几十个分层素材，让它分到 V1–V4 和 A1–A3 七条轨道上卡好点。10 个光标同时拖，19 秒拖完。</p>
+</li>
+<li>
+<p>生成 + 剪辑一条龙。 先让 Antigravity 调别的工具把片子生成出来，再进 Editroom 打码、排对比、配乐、录屏，全程手没碰鼠标。</p>
+</li>
+</ul>
+<p>10 个光标是 Antigravity 同时开了 10 个连接，每个连接负责几条轨道。Editroom 给每个连接画一个颜色的光标，看起来就像 10 个 AI 在一起干活。</p>
+<p>这三种只是我自己跑过的。它能按的按钮就那 40 多个，你口述什么，它就组合什么：粗剪去气口、按节拍切镜头、给每段加标题、批量统一调色，都可以直接说。</p>
+<h2>避坑</h2>
+<p>这些坑是我们踩完整理出来的：</p>
+<ul>
+<li>
+<p>转场报错 &quot;Nothing ends where this clip starts&quot;： 两段素材首尾差了 1 帧。让它把每段时长对齐到整数帧（24 帧的片子取 2.5 秒、4 秒这种）。</p>
+</li>
+<li>
+<p>画面跑出屏幕变黑： 位置参数是比例不是像素。0 是居中，左半边中心是 -0.25，右半边中心是 0.25。</p>
+</li>
+<li>
+<p>一打开全是空轨道： Editroom 会自动恢复上次的工程。开工前让它关掉 Editroom，把恢复文件夹挪走再重开。</p>
+</li>
+<li>
+<p>同一条轨道上的素材被吞掉： 素材实际时长比排的多 1 帧就会撞车。让它先量好每段真实时长，放素材时写明时长。</p>
+</li>
+<li>
+<p>多个光标同时放带声音的视频，音轨会丢块： 要干净的声音，就把音频单独抽出来放到另一条音轨。</p>
+</li>
+<li>
+<p>它摆得不够细： 我第一次让它剪数字人，主轨中间留了几段空白，这种剪法我自己是不喜欢的。好在交的是时间轴，拖两下就补上了。</p>
+</li>
+</ul>
+<h2>带走这段提示词</h2>
+<p>text
+连接本地 Editroom MCP（命令见上）。然后读取 &lt;素材文件夹&gt; 里的所有素材，按下面的要求剪：&lt;用大白话描述你要的成片，比如：口播放主轨，去掉停顿和重复；每句关键词出一个大字标题；BGM 放 A2 并在人说话时压低&gt;。
+同时开 5 个并发 MCP 客户端分工处理不同轨道。剪之前先量好每段素材的真实时长，转场两边对齐到整数帧。剪完从头播放给我看，不要导出，我要自己再调。</p>
+<p>───</p>
+<h1>03 剪法二：Vibe Motion，一句话做出 20 种风格的动效</h1>
+<p>先看这条。我只给了一句方向，让它自己发挥，一条 22 秒的片子里塞了 20 种风格的动效，鼠标依次点开 4 个放大：</p>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/02.jpg"></p>
+<p>下面这条也属于这一类。原作者 @aura_uniiiii 用四种技术方案做了同一个场景，我把他的视频喂给 Neon，它逐帧复刻了出来：</p>
+<p>Leaf Yeah!
+@leaf_sanren
+·
+Nov 28
+同样是用 Gemini4 做视频！！！！为什么有人做出来像动画电影，有人做出来却像 PPT？？？</p>
+<p>下面用Gemini 4 Neon (High) 对同一场景四种技术方案的完整复刻，这就是纯复刻。无提示词，直接喂参考视频！！！！</p>
+<p>Gemini 4 牛逼的地方在于，能从底层理解视频，然后一比一逐帧还原，还原得确实牛逼。
+Show more
+Quote
+Mimo
+@aura_uniiiii
+·
+Nov 27
+0:10
+同样是用 Claude 做视频，为什么有人做出来像动画电影，有人做出来却像 PPT？</p>
+<p>下面用同一个场景展示四种常见的制作方案，从左到右，效果差异一目了然</p>
+<ol>
+<li>
+<p>Python：风格自由，可实现手绘质感，适合艺术动画、数学演示和数据可视化</p>
+</li>
+<li>
+<p>Motion
+6
+3
+19
+2.9K</p>
+</li>
+</ol>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/03.jpg"></p>
+<h2>原理：同一个模型，换一种画法就是一种质感</h2>
+<p>Vibe Motion 是猫学长视频里的说法，意思跟 Vibe Coding 差不多：你只说想要什么效果，代码全交给 AI 写。</p>
+<p>动效视频里的每一格画面，都是代码画出来的。用不同的&quot;画法&quot;，就是不同的质感：</p>
+<ul>
+<li>
+<p>2D 画布： 一块网页画板，画线、画圆、填色、写字。像素风、扁平插画、数据图表都靠它。</p>
+</li>
+<li>
+<p>网页元素： 按钮、卡片、文字、图标，配上弹簧动画，适合做产品界面和宣传片。</p>
+</li>
+<li>
+<p>3D： 模型、灯光、镜头都用代码搭，镜头能在空间里推近、绕圈。</p>
+</li>
+<li>
+<p>显卡特效（着色器）： 发光、粒子、玻璃折射、胶片颗粒这类复杂质感。</p>
+</li>
+</ul>
+<p>有意思的是，20 格动效墙里那些看起来像 3D 的棱镜、地球、玻璃碎片，其实全是 2D 画布用数学公式算出来的。因为我的电脑只有 8G 内存，开一堆真 3D 画布会爆，它就自己换了个画法。四风格那条也一样，四列分别模仿 Python、Motion Canvas、Three.js、Blender 的观感，我猜它并没有真去跑 Three.js 和 Blender，是用代码把这几种观感凑出来的。</p>
+<p>你不用懂这些画法叫什么，知道有这几种质感，跟它说你要哪种就行。</p>
+<h2>实操：在 Antigravity CLI 里五步走</h2>
+<p>这一类的入门，我是看猫学长的教程学的：</p>
+<p>https://v.douyin.com/oqIydHnUH94/</p>
+<p>我自己全程在 Antigravity CLI（命令行版）里做，原因有三个：</p>
+<ul>
+<li>
+<p>看得见过程。 它每一步调了什么工具、改了哪个文件、渲到第几帧，都在终端里滚动显示。卡住了你能马上发现，不用干等。</p>
+</li>
+<li>
+<p>适合长任务。 做一条动效视频，写代码、渲染、看片、返工要来回好几轮。命令行配上文末那行一键启动命令，开好就能让它一直跑下去。</p>
+</li>
+<li>
+<p>一个视频就是一个文件夹。 素材、代码、成片都在同一个文件夹里，每一版存一次档，想退回哪版说一句就行。</p>
+</li>
+</ul>
+<p>我的五步：</p>
+<ul>
+<li>
+<p>找一个视觉参考。 一条你喜欢的动效视频，或者一个开源动效仓库（下面列了几个）。参考比描述好用得多，这一点猫学长也说过。</p>
+</li>
+<li>
+<p>让它做初版。 把参考和要求一起给它：做什么主题、多长、横屏还是竖屏。</p>
+</li>
+<li>
+<p>看片提修改。 第一版最常见的问题是字太小、机位太呆、画面一顿一顿的，直接说哪里不对就行。</p>
+</li>
+<li>
+<p>满意就存档，换任务先清上下文。 让它 git 提交一次，再输入 /clear，前面做画面的对话不带进下一步。</p>
+</li>
+<li>
+<p>配声音。 装 vibe-motion 的 sound skill（只装到当前文件夹），它会自己去开源音效库找音效、编一段 BGM。</p>
+</li>
+</ul>
+<h2>可以挑骨架的开源仓库</h2>
+<p>vibe-motion/skills：一套动效 + 声音 skill，聚光灯、K 线、3D 地球这些单点特效拿来就用，2059 star。</p>
+<p>https://github.com/vibe-motion/skills</p>
+<p>heygen-com/hyperframes-launches：HeyGen 自己产品发布片的完整源码，想做产品宣传片可以直接看它的镜头怎么排，704 star。</p>
+<p>https://github.com/heygen-com/hyperframes-launches</p>
+<p>Vincentwei1021/video-shotcraft：@VincentWei93 整理的镜头配方卡，124 张卡、150 个动效预览，每张写清楚一个镜头怎么拍、怎么动，2.3 万 star。原版基于 Remotion，思路可以直接搬到 HyperFrames。</p>
+<p>https://github.com/Vincentwei1021/video-shotcraft</p>
+<p>Motion Face：动效网站，按风格浏览，看中哪个直接拿仓库地址。</p>
+<p>https://motionface.cc/</p>
+<h2>案例：它自己看片返工</h2>
+<p>20 格动效墙的第一版，它渲完自己截了几张图检查，挑出了 3 个毛病：大字 KEYFRAMES 的最后一个字母撞上了右边的红色机器；放大后鼠标停在卡片角上，挡着画面；还有一个格子截图那一刻刚好是空白。然后它自己改了：</p>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/04.jpg"></p>
+<p>这种毛病单看很小，但就是&quot;AI 做的一眼假&quot;的来源。提示词里加一句&quot;做完先自己截图检查&quot;就行。</p>
+<h2>避坑</h2>
+<ul>
+<li>
+<p>一次只渲一条，少开 3D 画布。 内存小的电脑尤其注意，跟它说&quot;用 2D 画布画&quot;。</p>
+</li>
+<li>
+<p>循环动画截图可能刚好是空白。 让它检查每个格子在截图那一刻是不是有画面。</p>
+</li>
+<li>
+<p><strong>字太小、机位太呆、画面一顿一顿，</strong>这三个是第一版最常见的问题，看片的时候重点看。</p>
+</li>
+<li>
+<p>自由发挥的审美有上限。 20 格动效墙技术上没毛病，但配色偏满、元素偏多。想要特定的质感，给它一个仓库或一条视频当参考，比描述管用得多。</p>
+</li>
+</ul>
+<h2>带走这段提示词</h2>
+<p>text
+用 HyperFrames 做一条 &lt;时长&gt; 秒、&lt;画幅&gt; 的动效视频，主题是 &lt;主题&gt;。
+视觉参考：&lt;仓库地址 / 参考视频路径&gt;，先分析它的配色、构图和动效节奏，再照着这个质感做。
+电脑内存小，优先用 2D 画布，不要开多个 3D 画布。
+做完先在关键时刻截图自己检查：文字有没有溢出或撞到别的元素、有没有空白帧、字是不是太小，修完再渲染终版。
+最后装 vibe-motion 的 sound skill（只装到当前项目），给这条视频配音效和 BGM。</p>
+<p>───</p>
+<h1>04 剪法三：数字人网感口播，喂一条对标就能换风格</h1>
+<h2>以前剪一种风格，要搭一整条管线</h2>
+<p>之前为了让 AI 剪出网感口播，我们自己攒了一套管线，就是开源的 SeeCut：</p>
+<p>https://github.com/YeJe-cpu/SeeCut</p>
+<p>前后默默搞了一个礼拜，集了好几家的长处，才把一种剪辑风格教会 AI：什么话配卡片、大字什么时候进、颜色用哪几个、字幕放哪，全写成规则。</p>
+<p>好用，但只会这一种风格。想换风格，就得再搭一套。</p>
+<h2>现在给它一条对标视频就行</h2>
+<p>这次我想剪狗哥（@pyang1235005）那种商业杂志风。他的片子是古法手剪的，质量高到接商单。我没写规则，直接把他的视频丢给 Neon。</p>
+<p>狗哥的原视频在这：</p>
+<p>Leaf Yeah!
+@leaf_sanren
+·
+Jul 30
+damn！狗哥 这条视频也太炸了！竟然还是商单！</p>
+<p>这么高的交付质量，求求你报价高一点好嘛，不然压的我们这些都没空间了</p>
+<p>更艹，以为有啥透焚决呢，
+他告诉我他是古法手剪出来的
+@pyang1235005
+5
+4
+20
+9K</p>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/05.jpg"></p>
+<p>我要剪的是一条 18 秒的数字人口播：HeyGen 生成，脸是我的，配音用的是豆包的刘飞音色。原片就是一个人对着镜头说话，什么都没有。</p>
+<p>上面一排是狗哥的原视频，下面一排是 Neon 看完以后给我剪的：</p>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/06.jpg"></p>
+<p>18 秒换了 6 次画面。字幕、贴纸、B-roll、音效、BGM，全是它做的。</p>
+<p>提醒： 这里复刻的是风格和节奏，不是一帧对一帧。我的口播和狗哥讲的是两件事，句子长短也不一样，没法逐帧对上。它学走的是&quot;什么样的话配什么样的画面、多久换一次、用什么颜色和质感&quot;。</p>
+<h2>原理：它把对标拆成了规则</h2>
+<p>Neon 看完狗哥的视频，自己拆出了这样几条：</p>
+<ul>
+<li>
+<p>色板只用 3 个：芥末黄、深藏青、暖朱红</p>
+</li>
+<li>
+<p>吐槽、讽刺的句子，配黄底报纸网点拼贴，一顿一顿的定格感</p>
+</li>
+<li>
+<p>对比的句子，配藏青底，上下两块斜着摆的屏幕，中间一个 VS</p>
+</li>
+<li>
+<p>章节切换，整屏红底，一个巨大的数字&quot;01&quot;</p>
+</li>
+<li>
+<p>人出镜时画面要干净，贴纸只能放胸前，不能挡脸</p>
+</li>
+</ul>
+<p>其中黄底拼贴这种画法，狗哥自己把做法开源成了一个 skill（gbro-collage-broll），Neon 也去读了它的骨架：</p>
+<p>https://github.com/pyang5166/gbro-collage-broll</p>
+<p>以前要写一整套 skill 的规则，现在它看一遍就拆出来了。 这就是 01 节说的那只眼睛。</p>
+<p>拆出规则以后怎么剪，我用的是 @xilo2991 在他那篇百万浏览剪辑教程里讲过的思路：画面分成讲人的（A-roll，全屏出镜）和讲事的（B-roll，图文、对比、截图），两种来回切。观众每隔几秒就有新东西看，AI 每到一句话也只需要先选&quot;这句用 A 还是 B&quot;，剪起来很准。感谢 xilo 的无私分享。</p>
+<h2>实操：四步</h2>
+<ul>
+<li>
+<p>时间轴对齐。 把口播转成精确到毫秒的逐字时间轴。比如&quot;割韭菜&quot;的红章，就卡在&quot;割&quot;字出口的 4.28 秒砸下来。</p>
+</li>
+<li>
+<p>视觉编排表。 让它当导演，把每句话拆成镜头写成表：几秒到几秒、卡哪个词、A 还是 B、画面发生什么、配什么音效。表出来先自己看一遍，A 和 B 是不是交替的，B-roll 是不是一直一个样。在表上改，比在成片上改便宜得多。</p>
+</li>
+<li>
+<p>搭工程。 照着表一镜一镜做。原片要用 HyperFrames 自带的视频播放来放，口型才对得上。B-roll 里那个黑白小人是我：从口播里截一帧，用 macOS 自带的人像抠图抠出来，加一层报纸网点。零成本，而且跟出镜的脸是同一个人。</p>
+</li>
+<li>
+<p>自己看片返工。 第一版做完，让它每个镜头截一张图找毛病。它挑出来的其中一处：红章位置太低，正好盖住了贴纸里我的眼睛。第二版把红章挪到了承诺纸条上：</p>
+</li>
+</ul>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/07.jpg"></p>
+<p>声音也是它自己配的：音效、BGM、人说话时 BGM 自动压低，最后统一响度，一分钱没花。</p>
+<h2>避坑</h2>
+<ul>
+<li>
+<p>卡点要卡在关键词上，别卡句首。 卡句首的话，整条片子的动效会系统性地早一拍。</p>
+</li>
+<li>
+<p>原片别拆成图片再换。 一定用框架自带的视频播放，否则口型对不上。</p>
+</li>
+<li>
+<p>截图看不出卡顿和声画不同步。 终版渲完，让它把整条 MP4 从头看一遍，你自己也看一遍。</p>
+</li>
+<li>
+<p>会复刻得太像。 这条的色板、拼贴、大字砸屏几乎都是照着狗哥来的。练手没问题，长期做号要在拆完规则以后，换成你自己的颜色和梗。</p>
+</li>
+</ul>
+<h2>带走这段提示词</h2>
+<p>text
+1. 用 faster-whisper 把 &lt;口播.mp4&gt; 转成逐字时间轴，精确到毫秒。后面所有切镜、弹字、音效都卡在关键词说出来的那一刻。
+2. 看这条对标视频 &lt;对标.mp4&gt;，把它的剪辑风格拆成可执行的规则：几种颜色、什么句子配什么画面、字幕和贴纸放哪、节奏多快。
+3. 拿着时间轴和规则写《视觉编排表》：全屏出镜和 B-roll 每 2–3.5 秒交替，不连续超过 2 个同类镜头；出镜镜头贴纸不挡脸；每次切镜和重音都写好音效。写完先给我看。
+4. 按编排表用 HyperFrames 做 1080×1920、60 帧竖屏。原片用原生视频播放保证口型同步；从原片截一帧我的正脸，用 macOS 人像抠图做成网点贴纸。
+5. 第一版先别给我：每个镜头截图自查文字溢出、元素相撞、挡脸、露黑边，修完再渲终版；终版从头看一遍确认声画同步。最后配音效和 BGM，人说话时 BGM 压低。</p>
+<p>───</p>
+<h1>05 三种剪法怎么选</h1>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/08.jpg"></p>
+<p>───</p>
+<h1>06 开工前的 6 个注意事项（附一键启动命令）</h1>
+<p><img alt="Article image" src="/assets/2026-12-03-超详细｜antigravity-+-gemini-4-自动化剪辑教程-0-1-d05c300eb7/09.jpg"></p>
+<p>补两句图里放不下的：</p>
+<ul>
+<li>
+<p>用命令行版。 我自己在 Antigravity App 里跑 Neon 体感偏慢，不过 App 一直在更新，后面可能就快了，我也没再跟进测。命令行至少能看到它一步步在干嘛。</p>
+</li>
+<li>
+<p>额度不用太担心。 我是 Pro 会员，这两周放开用也没用完过，它隔一阵就重置。别开 swarm、boost 这类多开模式就行。</p>
+</li>
+</ul>
+<p>最后是猫学长分享的一个技巧，我觉得特别好，自己也一直在用：给 Antigravity CLI 设一个别名，每次启动直接用 Neon，并且自动同意所有操作，长任务不用守着点确认。</p>
+<p>我封装成了一行命令，复制到终端跑一次就行：</p>
+<p>bash
+echo &quot;alias neon=&#x27;agy --model gemini-4-neon-high --dangerously-skip-permissions&#x27;&quot; &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc</p>
+<p>以后在任何文件夹里输入 neon，就是一个开好 Neon、全自动干活的 Antigravity。想换成 XHigh，把命令里的 high 改成 xhigh。</p>
+<p>提醒： 全自动模式下它改文件、跑命令都不问你，最好专门建一个做视频的文件夹，在里面用。</p>
+<p>───</p>
+<h1>最后</h1>
+<p>回头看这三种剪法，背后其实是同一件事。</p>
+<p>Editroom 里它要看懂素材才知道往哪放；做动效时它照着一个仓库、一条视频去画；剪口播时它看一遍狗哥就拆出了整套风格。</p>
+<p>你给它看什么，它就剪成什么。 提示词写得再长，不如丢一条好的参考视频给它看。</p>
+<p>所以现在剪片，最值钱的不再是会不会用剪映，是你的眼光：知道什么好看，能找到好的参考，最后再看一眼。</p>
+<p>剩下的，交给 Neon。</p>
+<p>如果你也用 Gemini 4 剪出了好玩的片子，欢迎评论区甩给我看。</p></div><a class="source" href="https://x.com/leaf_sanren/status/2127390179979850070" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>
