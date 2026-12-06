@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Autoresearch Engineering: Build a Self-Improving AI Loop With Gemini 4 Neon (Full Course)">
+  <title>Autoresearch Engineering: Build a Self-Improving AI Loop With Gemini 4 Neon (Full Course) · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">Argona @Argona0x · 2026-12-06</div><div class="prose"><h1>Autoresearch Engineering: Build a Self-Improving AI Loop With Gemini 4 Neon (Full Course)</h1>
+<p>most people still sit in a chat window babysitting AI one prompt at a time.</p>
+<ul>
+<li>
+<p>you write a prompt, get a flat first draft, tweak a few words yourself, and hit enter twenty more times</p>
+</li>
+<li>
+<p>or you keep telling the chat to &quot;make it better&quot; until it breaks the parts that already worked</p>
+</li>
+</ul>
+<p>this 8-step course turns Gemini 4 Neon into a self-improving loop on your own laptop. you set the goal once, hit run, and let it test 50 to 100 real versions until only the best one stays.</p>
+<p>Harris
+@harris_p10
+·
+Nov 23
+I tested Gemini 4 Neon vs Opus 5.5 for autonomous AI research:
+I gave each model Andrej Karpathy’s autoresearch, an H100 and a full night. No human in the loop. 
+For context, autoresearch gives an AI a small but real GPT training setup. The AI does its own research, edits the
+Show more
+The media could not be played.
+Reload
+71
+110
+1.3K
+180K</p>
+<p><img alt="Article image" src="/assets/2026-12-06-autoresearch-engineering-build-a-self-improving-ai-loop-with-69b8033807/01.jpg"></p>
+<p><img alt="Article image" src="/assets/2026-12-06-autoresearch-engineering-build-a-self-improving-ai-loop-with-69b8033807/02.jpg"></p>
+<p>if you think autonomous AI loops are only for researchers with giant server farms, i thought the same thing a few months ago.</p>
+<p>then Google shipped Gemini 4 Neon, and running a hundred tries stopped costing a fortune. in that live run above, Neon hit 92% of its total gain in 52 minutes for $1.74. that reached the same ceiling 7.6× cheaper than Fable 5.2 and finished 1.76× stronger than Claude Opus 5.5.</p>
+<p>the same loop works on normal hardware too. one solo builder ran it on a regular MacBook for $0 and beat Apple&#x27;s built-in autocorrect. his loop cut typing mistakes by 91.02% against Apple&#x27;s 49.66%.</p>
+<p>you do not need a coding background or rented servers to run this tonight. ten minutes of setup, and every prompt, landing page, cold email, or slow script you keep fixing by hand can test and upgrade itself.</p>
+<p>in this course, i&#x27;ll walk you through the whole setup from scratch:</p>
+<ol start="01">
+<li>
+<p>how autoresearch works in plain English</p>
+</li>
+<li>
+<p>why Gemini 4 Neon makes this dirt-cheap</p>
+</li>
+<li>
+<p>6 everyday things you can self-improve tonight</p>
+</li>
+<li>
+<p>set up Google Antigravity and Neon in 3 minutes</p>
+</li>
+<li>
+<p>build your first 3-file loop in 5 minutes</p>
+</li>
+<li>
+<p>3 simple guardrails so the agent never cheats</p>
+</li>
+<li>
+<p>4 ready-to-paste loops for prompts, pages, code, and copy</p>
+</li>
+<li>
+<p>5 mistakes that break every loop and honest limits</p>
+</li>
+</ol>
+<p>before we start, follow me on X and join my Telegram channel where i post more AI content every day. both are free.</p>
+<p>X: https://x.com/Argona0x</p>
+<p>Telegram: https://t.me/+r0clI4-MMC03ZjAy</p>
+<h1>01. how autoresearch works in plain English</h1>
+<p>an AI model in a chat window has no way to know if its latest edit helped. you ask for a rewrite, it guesses, and you end up reading twenty drafts yourself to pick one.</p>
+<p>autoresearch cuts you out of that busywork. you put your draft next to a fixed checklist or test that outputs one clear score, and let Gemini 4 Neon run dozens of small edits on its own. every edit that beats the current best score gets kept. every edit that drops gets undone automatically.</p>
+<p>Andrej Karpathy kicked off this wave in March 2026 with karpathy/autoresearch, now past 100,000 GitHub stars, because the whole setup fits inside one small folder with three parts.</p>
+<ul>
+<li>
+<p>what to improve: one file the AI can edit, like a prompt, a landing page, an email template, or a script.</p>
+</li>
+<li>
+<p>how to grade it: a locked checklist or test that scores each try with one clear number. the AI reads the score and can never touch the rules.</p>
+</li>
+<li>
+<p>the loop rules: a short instructions file telling the AI to try one small change per round, keep it if the score climbs, roll it back if it drops, and keep running without stopping to ask you.</p>
+</li>
+</ul>
+<p>every round works like a one-way ratchet. bad ideas disappear right away, and small wins stack on top of each other until round 20 looks nothing like round one.</p>
+<p><img alt="Article image" src="/assets/2026-12-06-autoresearch-engineering-build-a-self-improving-ai-loop-with-69b8033807/03.jpg"></p>
+<h1>02. why Gemini 4 Neon makes this dirt-cheap</h1>
+<p>running 50 to 100 tries in a row used to eat through an AI plan before lunch.</p>
+<p>Gemini 4 Neon came out on November 18, 2026, and changed the math. whenever Neon re-reads the same folder rules inside a 5-minute window, Google charges $0.15 per million cached tokens, a 95% discount off the regular $3 rate.</p>
+<p>a normal laptop checklist finishes in 10 to 45 seconds. that keeps your folder warm on the 95% discount from round 1 to round 100.</p>
+<ul>
+<li>
+<p>Gemini 4 Neon API: $4.65 for 100 rounds on cached context at 110 tokens per second.</p>
+</li>
+<li>
+<p>Google AI Pro plan: $19.99 a month in Google Antigravity, so daily loops cost $0 extra.</p>
+</li>
+<li>
+<p>strict constraint obedience: Neon follows &quot;do not touch&quot; rules instead of quietly bending your checklist to fake a pass.</p>
+</li>
+</ul>
+<p><img alt="Article image" src="/assets/2026-12-06-autoresearch-engineering-build-a-self-improving-ai-loop-with-69b8033807/04.jpg"></p>
+<p>you can already see this working outside research labs.</p>
+<p>Shopify CEO Tobi Lütke pointed the same kind of loop at Shopify&#x27;s store-page engine with 974 existing tests locked in place. it cut render time by 53% without breaking a single test.</p>
+<p>on a regular MacBook at $0 server cost, <code>@anshuc</code> tuned a local autocorrect model from scratch. it cut typing errors by 91.02%, nearly doubling Apple&#x27;s 49.66%.</p>
+<p>Anshu
+@anshuc
+·
+Jul 14
+This is my &quot;feel the AGI&quot; moment: I used GPT-5.6 Sol to train my own autocorrect model that outperforms GPT-5.6 Sol (wtf??)</p>
+<p>I have no ML background. I have no idea what I&#x27;m doing. I just kept pushing Sol until it spat out a SOTA model. And I spent $0.</p>
+<p>The motivation: Years of
+Show more
+The media could not be played.
+Reload
+98
+86
+1.4K
+181K</p>
+<p>a hundred real tests cost less than a coffee now. guessing by hand stops making sense.</p>
+<h1>03. 6 everyday things you can self-improve tonight</h1>
+<p>if your laptop can grade a draft in under a minute, you can put it in a self-improving loop. no rented servers and no math degree.</p>
+<ul>
+<li>
+<p>prompts and AI agents: test your prompt on 20 real cases until replies match your format.</p>
+</li>
+<li>
+<p>landing pages and slow scripts: tighten layouts or speed up sluggish code while every test stays green.</p>
+</li>
+<li>
+<p>outreach and content hooks: grade cold emails or video openers on a 10-point rubric until filler is gone.</p>
+</li>
+<li>
+<p>web scrapers and automations: run brittle extractors on saved pages until every field parses cleanly.</p>
+</li>
+<li>
+<p>search and research setups: trim bloated tool calls so your agent gets the same answer for half the tokens.</p>
+</li>
+<li>
+<p>local models and trading rules: tune a small model on your MacBook or test strategy rules on unseen past weeks.</p>
+</li>
+</ul>
+<p>fast checks are the whole game. when one round takes 15 to 45 seconds, you see real progress in ten minutes while Neon stays inside its 95% cache discount.</p>
+<p><img alt="Article image" src="/assets/2026-12-06-autoresearch-engineering-build-a-self-improving-ai-loop-with-69b8033807/05.jpg"></p>
+<h1>04. set up Google Antigravity and Neon in 3 minutes</h1>
+<p>close the regular Gemini browser tab first. a web chat cannot edit local files, roll back bad drafts, or run your checklist on its own.</p>
+<p>use Google Antigravity, Google&#x27;s desktop app and command-line runner built for Gemini 4 Neon.</p>
+<ul>
+<li>
+<p>download the app from the Google Antigravity download page and sign in with a Google AI Pro plan at $19.99 a month, or plug in a Gemini API key for pay-as-you-go billing.</p>
+</li>
+<li>
+<p>open any empty folder on your laptop, pick Gemini 4 Neon as your model, and set thinking effort to High.</p>
+</li>
+<li>
+<p>if you prefer the terminal, launch the exact same setup with one short command.</p>
+</li>
+</ul>
+<p>agy --model gemini-4-neon --effort high</p>
+<p>a few Neon quirks are worth knowing before you burn your quota:</p>
+<ul>
+<li>
+<p>stay on High, skip xhigh: Antigravity starts on Medium, so bump it to High right away. pushing it to <code>xhigh</code> burns roughly 70% more budget for almost no extra gain on normal loops.</p>
+</li>
+<li>
+<p>drop old Gemini flags: if you bring over an older Gemini 3 API script, strip out the old <code>thinking_budget</code> field or Google rejects the call.</p>
+</li>
+<li>
+<p>start fresh between phases: after 15 to 20 rounds, ask Neon for a 15-line summary and open a fresh session. compacting mid-run wipes the 95% cache discount.</p>
+</li>
+</ul>
+<p>Philipp Schmid from Google DeepMind posted a short list of daily Neon habits that keeps your plan from draining early.</p>
+<p>Philipp Schmid
+@_philschmid
+·
+Nov 25
+After weeks of running evals and building daily with Gemini 4 Neon, I realized that many of the guardrails, skills, and rules I wrote for older models were slowing it down.</p>
+<p>Here are 5 things I changed.
+ Article
+5 Habits i changed when working with Gemini 4 Neon
+When you use a coding agent every day, your prompt is only a small part of what the model sees. System instructions, tool definitions, skills, and past turns fill the rest of the context window....
+197
+224
+2.2K
+346K</p>
+<h1>05. build your first 3-file loop in 5 minutes</h1>
+<p>you do not need to write any code. paste one prompt into Antigravity and let Gemini 4 Neon build the whole folder for you.</p>
+<p>the setup lives in one folder with three working files and a score log.</p>
+<p>my-first-loop/
+├── program.md     # the loop rules and stop limits
+├── target.py      # the ONE file Neon is allowed to improve
+├── eval.py        # the LOCKED checklist grader (read-only)
+└── results.tsv    # automatic scoreboard of every win and miss</p>
+<p><img alt="Article image" src="/assets/2026-12-06-autoresearch-engineering-build-a-self-improving-ai-loop-with-69b8033807/06.jpg"></p>
+<p>start with something you tweak every week, like a prompt or cold email.</p>
+<p>drop your draft into the bracket below and paste this into Google Antigravity on Gemini 4 Neon <code>High</code>.</p>
+<p>Build a self-improving autoresearch workspace in this folder with four files:
+1. target.py: stores my current draft text in a variable called DRAFT:
+   &quot;[PASTE YOUR PROMPT, HEADLINE, OR OUTREACH TEMPLATE HERE]&quot;
+2. eval.py: a strict 100-point grader that checks DRAFT on 5 real test inputs for clarity, concrete numbers, zero generic filler, length under 120 words, and exact formatting rules. Print one final line: SCORE: X/100.
+3. program.md: rules stating you may edit ONLY target.py, never eval.py. Make one small hypothesis per round, log every try in results.tsv, keep the change only if SCORE rises by at least 2 points, and undo it with git if SCORE drops or stays flat. Stop after 15 rounds or 5 misses in a row.
+4. Initialize git, lock eval.py as read-only, run eval.py once to record our baseline score, and stop so I can review the grader before round 1.</p>
+<p>run a 30-second smoke test before launching the real loop. ask Antigravity to score your starting draft once, then make one deliberately awful edit to confirm the score drops and snaps right back to your baseline.</p>
+<p>once that passes, send one line to kick off the run.</p>
+<p>Read program.md. Run 15 rounds on target.py now, keep every upgrade, undo every flop, and print the before-and-after diff plus results.tsv when you finish.</p>
+<p>five minutes later you have a full log of every try and a winning draft that beat your own locked checklist.</p>
+<h1>06. 3 simple guardrails so the agent never cheats</h1>
+<p>two things usually scare people away from autonomous loops. either the agent cheats the test, or it spins in circles and drains their plan.</p>
+<p>three simple rules kill both problems before round one.</p>
+<ul>
+<li>
+<p>keep the grader locked: mark your grading file read-only and tell the agent to check that it is untouched before saving a win. if an AI can edit the ruler, it will rewrite the ruler to print 100 out of 100.</p>
+</li>
+<li>
+<p>cap every run hard: limit each session to 15 to 20 tries, set a 60-second timeout per check, and stop early after 5 misses in a row. even on the paid API, a 20-round sprint costs under a dollar.</p>
+</li>
+<li>
+<p>hold back a hidden final check: keep 5 to 10 fresh test cases outside the folder where the agent can never look. run your final winner on those unseen cases at the end so you know it improved instead of memorizing your test.</p>
+</li>
+</ul>
+<p>borrow one last rule from Karpathy to keep your work clean. simpler wins always beat bloated ones. if a shorter draft ties the top score, keep the shorter version. if a messy rewrite adds less than 2 points, throw it out.</p>
+<h1>07. 4 ready-to-paste loops for prompts, pages, code, and copy</h1>
+<p>once your first loop works, you do not need to rebuild anything. swap the target file and reuse the exact same folder for the rest of your work.</p>
+<p>copy any of these four starters straight into Google Antigravity on Gemini 4 Neon <code>High</code>.</p>
+<ol>
+<li>prompt and AI skill upgrader</li>
+</ol>
+<p>Editable file: target.py (holds my system prompt). Locked grader: eval.py (runs 20 real input examples and scores exact format, required fields, and zero fluff).
+Run 15 rounds. After every miss, read the exact failing output before writing your next edit.
+Keep a change only if the score rises by at least 3 points and total prompt length stays under 400 words. Revert every drop and print results.tsv when done.</p>
+<ol start="2">
+<li>landing page visual and speed loop</li>
+</ol>
+<p>Gemini 4 Neon can read real screenshots inside tool runs, so the loop looks at the rendered page instead of guessing from raw code.</p>
+<p>Editable file: target.py (or index.html and styles.css). Locked grader: eval.py (captures mobile and desktop screenshots, checks zero console errors, zero horizontal overflow, and page speed score).
+Inspect the rendered screenshots after every edit before planning the next tweak.
+Run 12 rounds to improve clarity, spacing, and load speed. Undo any change that breaks mobile layout or slows the page.</p>
+<ol start="3">
+<li>slow script or automation speedup</li>
+</ol>
+<p>Editable file: target.py (my slow script or workflow). Locked grader: eval.py (verifies 100% exact outputs on every test case and measures total run time).
+Run 20 rounds to make target.py faster while keeping every test green.
+Discard any complex rewrite that improves speed by less than 2%. Stop after 5 misses in a row and print the winning diff.</p>
+<ol start="4">
+<li>cold outreach and hook tuner</li>
+</ol>
+<p>Editable file: target.py (my cold email or post hook template). Locked grader: eval.py (scores clarity, concrete proof, length under 90 words, zero spam phrases, and readability across 10 buyer profiles).
+Run 15 rounds testing one sharper angle per round. Keep only versions that raise the locked score without sounding robotic. Show the top 3 winners side by side.</p>
+<h1>08. 5 mistakes that break every loop and honest limits</h1>
+<p>a crisp checklist feels like cheating, and a sloppy setup wastes an afternoon. watch for these five traps.</p>
+<ul>
+<li>
+<p>starting with a vague goal: telling an agent to &quot;make it better&quot; burns every round. turn your taste into one clear score out of 100, or a plain pass or fail, before you start.</p>
+</li>
+<li>
+<p>letting the agent edit the grader: keep the grading file read-only and separate from the file the agent edits.</p>
+</li>
+<li>
+<p>running checks slower than 5 minutes: once a check passes 5 minutes, Neon&#x27;s 95% cache expires between turns and API costs jump 20x. keep every test under 60 seconds.</p>
+</li>
+<li>
+<p>burning quota on xhigh: stick to <code>High</code> for loops and cap runs at 15 to 20 rounds so your $19.99 Pro plan stays inside its rolling window.</p>
+</li>
+<li>
+<p>using loops for pure taste: brand voice, original art direction, and big product calls still need a human. loops crush anything you can measure and stall the second there is no clear ruler.</p>
+</li>
+</ul>
+<p><img alt="Article image" src="/assets/2026-12-06-autoresearch-engineering-build-a-self-improving-ai-loop-with-69b8033807/07.jpg"></p>
+<h1>the shift</h1>
+<p>most people still stop after one chat reply and call it a day.</p>
+<p>once you put a locked score next to your draft, you stop guessing by hand and start letting the model run fifty real tries while you do something else.</p>
+<p>Andrej Karpathy
+@karpathy
+·
+Oct 11
+Dusting off this tweet from April because this gap in shared understanding of LLM capability is <em>widening</em>. It&#x27;s now less &quot;two groups of people speaking past each other&quot; and more a sharp funnel.</p>
+<ul>
+<li>Napkin math somewhere around 6B people (~75% of the population) have barely come
+Show more
+Quote
+Andrej Karpathy
+@karpathy
+·
+Apr 9
+Judging by my tl there is a growing gap in understanding of AI capability.</li>
+</ul>
+<p>The first issue I think is around recency and tier of use. I think a lot of people tried the free tier of ChatGPT somewhere  last year and allowed it to inform their views on AI a little too much. This is x.com/staysaasy/stat…
+2.2K
+8.2K
+44K
+7.1M</p>
+<p>Andrej Karpathy laid out the real AI gap in October 2026. billions have not touched AI at all, roughly a billion chat with it casually, twenty million build with agents, and only about five thousand run self-improving loops.</p>
+<p>the barrier is no longer hardware or code. pick one prompt or slow script you keep fixing by hand, lock a thirty-second checklist next to it, and let Gemini 4 Neon run 15 rounds on <code>High</code> tonight.</p>
+<p>if you want to stay up to date with everything happening in AI, follow me on X and Telegram:</p>
+<p>X: https://x.com/Argona0x</p>
+<p>Telegram: https://t.me/+r0clI4-MMC03ZjAy</p></div><a class="source" href="https://x.com/Argona0x/status/2127730480871047656" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>
