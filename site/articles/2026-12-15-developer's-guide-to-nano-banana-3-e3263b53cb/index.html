@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Developer&#x27;s guide to Nano Banana 3">
+  <title>Developer&#x27;s guide to Nano Banana 3 · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">Google Cloud Tech @GoogleCloudTech · 2026-12-15</div><div class="prose"><h1>Developer&#x27;s guide to Nano Banana 3</h1>
+<p>Nano Banana 3 is now available to developers in Gemini for business via the API. Building on the generation and editing foundations of earlier Nano Banana releases, this model introduces production-focused controls for resolution, layout, grounding, compositing, and post-processing.</p>
+<p>Nano Banana 3 expands what you can build across new areas:</p>
+<ul>
+<li>
+<p>Higher resolution and flexible dimensions:</p>
+</li>
+<li>
+<p>Generate images natively at 1K and 2K, or upscale to 2K, 4K, or 8K</p>
+</li>
+<li>
+<p>Directly upsample existing assets to 2K, 4K, or 8K with direct Cloud Storage output for large files</p>
+</li>
+<li>
+<p>Production-ready assets: Generate images with transparent backgrounds.</p>
+</li>
+<li>
+<p>Precision editing and layering: Apply bounded edits with binary masks, decompose flat images into separate visual layers, and create editable layered SVGs.</p>
+</li>
+</ul>
+<p>Alongside these features, Nano Banana 3 is available via the Interactions API. While the samples in this guide are structured to transition to the Interactions API, existing generateContent integrations continue to work with gemini-nano-banana-3.</p>
+<p>Get started: Before running the code samples, make sure you have a Google Cloud project with the API enabled in Gemini for business. Install the Google Gen AI SDK (google-genai):</p>
+<p>pip install --upgrade google-genai</p>
+<p>Import the SDK and initialize your client pointing to gemini-nano-banana-3:</p>
+<p>import base64
+from google import genai
+from google.genai import interactions</p>
+<p>MODEL_ID = &quot;gemini-nano-banana-3&quot;
+PROJECT_ID = &quot;[your-project-id]&quot;</p>
+<p>client = genai.Client(enterprise=True, project=PROJECT_ID, location=&quot;global&quot;)</p>
+<h2>Image generation</h2>
+<p>As with previous models, all generated images automatically include a SynthID watermark and C2PA Content Credentials.</p>
+<p>To generate an image, configure output formatting and generation behavior through response_format and generation_config in client.interactions.create():</p>
+<ul>
+<li>
+<p>response_format: Pass interactions.ImageResponseFormat(...) for image-only output, or [interactions.TextResponseFormat(), interactions.ImageResponseFormat(...)] to receive companion text alongside generated visuals.</p>
+</li>
+<li>
+<p>aspect_ratio: Supports &quot;1:1&quot;, &quot;3:2&quot;, &quot;2:3&quot;, &quot;3:4&quot;, &quot;4:3&quot;, &quot;1:4&quot;, &quot;4:1&quot;, &quot;4:5&quot;, &quot;5:4&quot;, &quot;1:8&quot;, &quot;8:1&quot;, &quot;9:16&quot;, &quot;16:9&quot;, and &quot;21:9&quot; (or leave unset to let the model decide from the prompt).</p>
+</li>
+<li>
+<p>image_size: Choose a preset (&quot;1K&quot; default, &quot;2K&quot; recommended for dense text or fine texture, &quot;4K&quot;, or &quot;8K&quot;). For custom WxH pixel dimensions, use generation_config.image_config.image_size instead. Make sure to omit aspect_ratio when setting custom dimensions.</p>
+</li>
+<li>
+<p>mime_type: Set &quot;image/png&quot; or &quot;image/jpeg&quot;.</p>
+</li>
+<li>
+<p>generation_config:</p>
+</li>
+<li>
+<p>thinking_level: Tune reasoning with &quot;high&quot; (complex or multi-step prompts), &quot;medium&quot; (balanced latency and quality), or &quot;minimal&quot; (fast, straightforward generations). If unset, the model defaults to medium.</p>
+</li>
+<li>
+<p>thinking_summaries: Set to &quot;auto&quot; to return the model&#x27;s intermediate reasoning summaries (as thought steps) alongside the final output, or &quot;none&quot; to omit them.</p>
+</li>
+</ul>
+<p>prompt = &quot;&quot;&quot;
+Grainy street photography. A woman in large dark sunglasses strides down a rain-slicked city sidewalk in late afternoon, dark overcoat with the collar up, scarf trailing. Shot on a 35mm lens at chest height with a slow panned exposure. She sits left of frame, walking into open space. Large white pillowy bubble lines curve around her to trace her silhouette. Along the lines, the word STYLE appears once along her silhouette in the same inflated white bubble lettering.
+&quot;&quot;&quot;
+interaction = client.interactions.create(
+   model=MODEL_ID,
+   input=prompt,
+   response_format=[
+       interactions.TextResponseFormat(),
+       interactions.ImageResponseFormat(
+           mime_type=&quot;image/png&quot;,
+           aspect_ratio=&quot;3:2&quot;,
+           image_size=&quot;4K&quot;,
+       ),
+   ],
+   generation_config=interactions.GenerationConfig(
+       thinking_level=&quot;medium&quot;,
+       thinking_summaries=&quot;auto&quot;,
+   ),
+)</p>
+<p>if interaction.status != &quot;completed&quot;:
+   raise ValueError(f&quot;Prompt Content Error ({interaction.status})&quot;)</p>
+<p>if interaction.output_image:
+    output = base64.b64decode(interaction.output_image.data)
+    with open(&quot;output.png&quot;, &quot;wb&quot;) as f:
+        f.write(output)</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/01.jpg"></p>
+<p>Note: You can also configure people-generation guardrails inside interactions.ImageConfig:</p>
+<ul>
+<li>
+<p>person_generation: Controls whether people can be generated. Accepted values are &quot;allow_all&quot;, &quot;allow_adult&quot;, and &quot;allow_none&quot;.</p>
+</li>
+<li>
+<p>prominent_people: Controls whether photo realistic depictions of prominent people are allowed. Accepted values are &quot;allow&quot; and &quot;block&quot;.</p>
+</li>
+</ul>
+<h2>Transparent backgrounds</h2>
+<p>To generate isolated images, set background in interactions.ImageResponseFormat to &quot;transparent&quot; (other options: &quot;auto&quot; and &quot;opaque&quot;).</p>
+<p>When the background is set to &quot;auto&quot; and mime_type is left unset, the model decides whether to generate a transparent or opaque background based on your prompt. Set background=&quot;transparent&quot; (with mime_type=&quot;image/png&quot; or unset) whenever you want to guarantee transparency.</p>
+<p>prompt = &quot;A die-cut sticker of a rocket launching&quot;</p>
+<p>interaction = client.interactions.create(
+   model=MODEL_ID,
+   input=prompt,
+   response_format=[
+       interactions.TextResponseFormat(),
+       interactions.ImageResponseFormat(
+           background=&quot;transparent&quot;,
+           aspect_ratio=&quot;1:1&quot;,
+           image_size=&quot;1K&quot;,
+           mime_type=&quot;image/png&quot;,
+       ),
+   ],
+)</p>
+<p>if interaction.output_image:
+    output = base64.b64decode(interaction.output_image.data)
+    with open(&quot;sticker.png&quot;, &quot;wb&quot;) as f:
+        f.write(output)</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/02.jpg"></p>
+<h2>Tool use for image generation</h2>
+<p>In some cases, a prompt depends on live web content, recent events, or accurate real-world landmarks. Nano Banana 3 supports tool-grounded image generation across web search.</p>
+<p>You can configure interactions.GoogleSearch with search_types (passed via tools=[...]) to ground generation in live search results:</p>
+<ul>
+<li>
+<p>&quot;web_search&quot;: Best for time-sensitive or factual prompts where the model needs current information to determine what to depict.</p>
+</li>
+<li>
+<p>&quot;image_search&quot;: Best when visual fidelity to a specific real-world landmark, building, or object matters.</p>
+</li>
+</ul>
+<p>You can enable either search type individually or combine both in search_types, and inspect the returned queries, search suggestions, and url_citation annotations via interaction.steps.</p>
+<p>prompt = &quot;Generate a typographic flyer for Google Cloud Next 2027. Include only the event title, dates, and location, without any additional text, logos, or graphics, rendered in clean white Google Sans text centered against a solid plain black background.&quot;</p>
+<p>google_search = interactions.GoogleSearch(
+   search_types=[&quot;web_search&quot;, &quot;image_search&quot;],
+)</p>
+<p>interaction = client.interactions.create(
+   model=MODEL_ID,
+   input=prompt,
+   response_format=[
+       interactions.TextResponseFormat(),
+       interactions.ImageResponseFormat(
+           aspect_ratio=&quot;21:9&quot;,
+           mime_type=&quot;image/png&quot;,
+       ),
+   ],
+   generation_config=interactions.GenerationConfig(
+       thinking_level=&quot;high&quot;,
+       thinking_summaries=&quot;auto&quot;,
+   ),
+   tools=[google_search],
+)</p>
+<p>if interaction.output_image:
+    output = base64.b64decode(interaction.output_image.data)
+    with open(&quot;flyer.png&quot;, &quot;wb&quot;) as f:
+        f.write(output)</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/03.jpg"></p>
+<h2>Reference media to influence image generation</h2>
+<p>Beyond text prompts and web tools, you can steer Nano Banana 3 with rich visual inputs, ranging from full videos to large sets of reference images.</p>
+<p>Video-to-image generation</p>
+<p>Nano Banana 3 can process video frames and synthesize new imagery based on what appears in the clip, which is useful for generating custom thumbnails, storyboards, stylized illustrations, or topic infographics. You can pass a YouTube URL or Cloud Storage video URI using interactions.VideoContent(uri=..., mime_type=&quot;video/mp4&quot;), or read a local video file and send it as a base64-encoded string via interactions.VideoContent(data=video_b64, mime_type=&quot;video/mp4&quot;).</p>
+<p>youtube_link = &quot;https://www.youtube.com/watch?v=Vv_sjpclsZ8&quot;</p>
+<p>interaction = client.interactions.create(
+   model=MODEL_ID,
+   input=[
+       interactions.VideoContent(
+           uri=youtube_link,
+           mime_type=&quot;video/mp4&quot;,
+       ),
+       interactions.TextContent(
+           text=&quot;Generate a graphic of all the search queries in this video. Use a light blue and white color theme.&quot;,
+       ),
+   ],
+   response_format=interactions.ImageResponseFormat(
+       mime_type=&quot;image/png&quot;,
+   ),
+)</p>
+<p>if interaction.output_image:
+    output = base64.b64decode(interaction.output_image.data)
+    with open(&quot;video_info.png&quot;, &quot;wb&quot;) as f:
+        f.write(output)</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/04.jpg"></p>
+<p>Multi-reference image generation</p>
+<p>You can pass multiple reference images in a single request to compose new scenes while keeping subjects, apparel, props, and brand details consistent across inputs. This makes workflows like catalog styling, virtual try-on, and multi-product compositing straightforward.</p>
+<p>reference_uris = [
+    &quot;gs://cloud-samples-data/generative-ai/image/woman.jpeg&quot;,
+    &quot;gs://cloud-samples-data/generative-ai/image/black-boots.jpg&quot;,
+    &quot;gs://cloud-samples-data/generative-ai/image/black-bag.jpg&quot;,
+    &quot;gs://cloud-samples-data/generative-ai/image/shirt.jpg&quot;,
+    &quot;gs://cloud-samples-data/generative-ai/image/jacket.jpg&quot;,
+    &quot;gs://cloud-samples-data/generative-ai/image/white-pants.jpg&quot;,
+]</p>
+<p>inputs = [
+    interactions.ImageContent(uri=uri, mime_type=&quot;image/jpeg&quot;)
+    for uri in reference_uris
+]
+inputs.append(
+    interactions.TextContent(
+        text=&quot;Generate an image of a woman wearing white pants, a navy blue shirt, a cropped trench coat, and black boots. She&#x27;s carrying a black bag. The outline of the woman is cropped against a piece of cardstock with a giant paperclip attached at the top.&quot;
+    )
+)</p>
+<p>interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=inputs,
+    response_format=interactions.ImageResponseFormat(
+        aspect_ratio=&quot;4:3&quot;,
+        mime_type=&quot;image/png&quot;,
+    ),
+)</p>
+<p>if interaction.output_image:
+    output = base64.b64decode(interaction.output_image.data)
+    with open(&quot;multi_ref_output.png&quot;, &quot;wb&quot;) as f:
+        f.write(output)</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/05.jpg"></p>
+<h2>Image editing</h2>
+<p>Nano Banana 3 supports editing workflows spanning conversational refinements, bounded binary mask edits, multi-layer decomposition, and editable layered SVGs.</p>
+<p>Chat-based iterative editing with text descriptions</p>
+<p>Multi-turn editing lets you generate a starting asset and refine individual details with natural-language follow-ups while keeping the rest of the image consistent.</p>
+<h1>Turn 1: Generate the initial concept</h1>
+<p>message = &quot;Professional sports logo for a fictitious Seattle basketball team called the Seattle Sasquatch. A stylized, fierce Bigfoot mascot bursting out from behind a basketball, holding a pine tree. Modern athletic branding, sharp angles, bold clean outlines. Color palette: moss green, cedar brown, and copper. Vector art, athletic typography, isolated on a solid black background.&quot;</p>
+<p>interaction = client.interactions.create(
+   model=MODEL_ID,
+   input=message,
+)</p>
+<p>if interaction.output_image:
+    output = base64.b64decode(interaction.output_image.data)
+    with open(&quot;sasquatch_v1.jpeg&quot;, &quot;wb&quot;) as f:
+        f.write(output)</p>
+<h1>Turn 2: Refine a specific element via text description</h1>
+<p>message = &quot;Change the tree to an umbrella.&quot;
+interaction = client.interactions.create(
+   model=MODEL_ID,
+   input=message,
+   previous_interaction_id=interaction.id,
+)</p>
+<p>if interaction.output_image:
+    output = base64.b64decode(interaction.output_image.data)
+    with open(&quot;sasquatch_v2.jpeg&quot;, &quot;wb&quot;) as f:
+        f.write(output)</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/06.jpg"></p>
+<p>Mask-based editing</p>
+<p>When an edit should be focused on a specific region, supply a binary mask that separates the target edit area from the regions to retain. The mask guides the model to concentrate changes inside the masked region while strongly preserving the rest of the image. However, adjacent pixels along the mask boundary may still be intentionally adjusted for natural blending, lighting, and shadows. Any secondary details you want modified should still be included in the mask. Keep base images at 2K or under for binary mask edits, then upsample afterward if you need higher resolution.</p>
+<p>Designate your user-supplied mask using reference_type=&quot;mask&quot; in ImageContent.annotations, alongside a reference_type=&quot;base_image&quot; and any additional reference images. A few things to note on mask requirements:</p>
+<ul>
+<li>
+<p>Mask format: White pixels mark regions to edit and black pixels mark regions to keep. The mask must be a lossless PNG matching the base image&#x27;s exact pixel dimensions; lossy formats are rejected.</p>
+</li>
+<li>
+<p>Base image: The base image must be opaque, transparent  base images are not supported.</p>
+</li>
+<li>
+<p>Per-turn pairing: You can include at most one mask and one base_image per turn, and a base_image must always be paired with a mask in the same turn. You may also include additional unlabeled reference images in the same turn, as long as exactly one image is marked as base_image.</p>
+</li>
+</ul>
+<p>with open(&quot;bag.jpg&quot;, &quot;rb&quot;) as f:
+    base_b64 = base64.b64encode(f.read()).decode(&quot;utf-8&quot;)
+with open(&quot;bag-mask.png&quot;, &quot;rb&quot;) as f:
+    mask_b64 = base64.b64encode(f.read()).decode(&quot;utf-8&quot;)</p>
+<p>prompt = &quot;Add vertical royal blue leather stripes with a narrower emerald green stripe centered inside each.&quot;</p>
+<p>interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        interactions.ImageContent(
+            mime_type=&quot;image/jpeg&quot;,
+            data=base_b64,
+            annotations=[interactions.ImageMetadata(reference_type=&quot;base_image&quot;)],
+        ),
+        interactions.ImageContent(
+            mime_type=&quot;image/png&quot;,
+            data=mask_b64,
+            annotations=[interactions.ImageMetadata(reference_type=&quot;mask&quot;)],
+        ),
+        interactions.TextContent(text=prompt),
+    ],
+    response_format=[
+        interactions.ImageResponseFormat(mime_type=&quot;image/png&quot;),
+    ],
+)</p>
+<p>if interaction.output_image:
+    output = base64.b64decode(interaction.output_image.data)
+    with open(&quot;edited.png&quot;, &quot;wb&quot;) as f:
+        f.write(output)</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/07.jpg"></p>
+<p>Soft-mask editing: If you want more natural blending rather than strict pixel-level lockdown, you can also use soft-mask editing. Pass an image annotated directly with sketches, doodles, arrows, or boxes alongside a text prompt. Nano Banana 3 edits the indicated region while naturally blending surrounding lighting and shadows across the rest of the scene.</p>
+<h2>Layer decomposition</h2>
+<p>Layer decomposition separates an input image into a background layer and multiple transparent RGBA foreground object layers, allowing developers to reposition, recolor, replace, or animate individual elements independently. This capability is prompt-driven and requires no extra API parameter. Just ask the model to decompose the scene into separate background and foreground layers, then iterate over all image blocks in model_output steps of interaction.steps.</p>
+<p>with open(&quot;apartment-room.png&quot;, &quot;rb&quot;) as f:
+    image_b64 = base64.b64encode(f.read()).decode(&quot;utf-8&quot;)</p>
+<p>interaction = client.interactions.create(
+    model=MODEL_ID,
+    input=[
+        interactions.ImageContent(
+            data=image_b64,
+            mime_type=&quot;image/png&quot;,
+        ),
+        interactions.TextContent(
+            text=&quot;Decompose the layers in this image.&quot;,
+        ),
+    ],
+    response_format=[
+        interactions.ImageResponseFormat(mime_type=&quot;image/png&quot;),
+    ],
+    generation_config=interactions.GenerationConfig(
+        thinking_level=&quot;high&quot;,
+        thinking_summaries=&quot;auto&quot;,
+    ),
+)</p>
+<p>layer_index = 0
+for step in interaction.steps or []:
+    if step.type == &quot;model_output&quot;:
+        for block in step.content or []:
+            if block.type == &quot;image&quot; and block.data:
+                with open(f&quot;layer_{layer_index}.png&quot;, &quot;wb&quot;) as f:
+                    f.write(base64.b64decode(block.data))
+                layer_index += 1</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/08.jpg"></p>
+<h2>Editable layered SVG</h2>
+<p>Nano Banana 3 can also generate SVG with live editable text and scene-aware effects. The response returns a self-contained SVG that’s complete with editable text, named layers, and embedded raster layers (as base64 data URIs), alongside a flattened composite preview PNG. That lets developers alter copy, swap products, or adjust layouts directly without another model call.</p>
+<p>with open(&quot;style-guide.png&quot;, &quot;rb&quot;) as f:
+   source_b64 = base64.b64encode(f.read()).decode(&quot;utf-8&quot;)</p>
+<p>prompt = &quot;Generate a winter issue cover for VIBE magazine based on the style guide. The cover should feature a sketch illustration of a person wearing a winter coat. Aside from the VIBE title, include only these two subtitles with no other text: WARMTH MEETS WILD: Winter&#x27;s New Palette and BOLD &amp; BEAUTIFUL: The Return of Statement Patterns.&quot;</p>
+<p>interaction = client.interactions.create(
+   model=MODEL_ID,
+   input=[
+       interactions.ImageContent(data=source_b64, mime_type=&quot;image/png&quot;),
+       interactions.TextContent(text=prompt),
+   ],
+   response_modalities=[&quot;text&quot;, &quot;image&quot;],
+   generation_config=interactions.GenerationConfig(
+       image_config=interactions.ImageConfig(
+           aspect_ratio=&quot;9:16&quot;,
+           image_size=&quot;1K&quot;,
+           task=&quot;svg_layering&quot;,
+       ),
+       thinking_level=&quot;high&quot;,
+       thinking_summaries=&quot;auto&quot;,
+   ),
+)</p>
+<p>for step in interaction.steps or []:
+    if step.type == &quot;model_output&quot;:
+        for block in step.content or []:
+            if block.type == &quot;image&quot; and block.data:
+                raw_bytes = base64.b64decode(block.data)
+                if block.mime_type == &quot;image/svg+xml&quot;:
+                    with open(&quot;magazine_cover.svg&quot;, &quot;wb&quot;) as f:
+                        f.write(raw_bytes)
+                elif block.mime_type == &quot;image/png&quot;:
+                    with open(&quot;magazine_cover.png&quot;, &quot;wb&quot;) as f:
+                        f.write(raw_bytes)
+                elif block.mime_type == &quot;image/jpeg&quot;:
+                    with open(&quot;magazine_cover.jpg&quot;, &quot;wb&quot;) as f:
+                        f.write(raw_bytes)</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/09.jpg"></p>
+<h2>Direct upsampling and saving large outputs to Cloud Storage</h2>
+<p>Already have a lower-resolution asset that needs sharpness? Nano Banana 3 can directly upsample existing images to &quot;2K&quot;, &quot;4K&quot;, or &quot;8K&quot; by setting task=&quot;upscale&quot; in interactions.ImageConfig. For 8K upsampling, inputs must be at least ~2K and must be upsampled to 2K first if they’re smaller. Larger inputs (such as 4K) are accepted, but starting from a 2K asset gives the sharpest 8K detail.</p>
+<p>At 8K resolution, lossless PNGs can reach tens of megabytes. Setting delivery=&quot;uri&quot; and gcs_uri on interactions.ImageResponseFormat tells the API to write the rendered image directly to a Cloud Storage bucket and return its URI on interaction.output_image.uri instead of returning base64 bytes inline in the API response:</p>
+<p>output_gcs = &quot;gs://[your-bucket-path]&quot;</p>
+<p>with open(&quot;fish.png&quot;, &quot;rb&quot;) as f:
+   image_b64 = base64.b64encode(f.read()).decode(&quot;utf-8&quot;)</p>
+<p>interaction = client.interactions.create(
+   model=MODEL_ID,
+   input=[
+       interactions.ImageContent(
+           data=image_b64,
+           mime_type=&quot;image/png&quot;,
+       ),
+   ],
+   response_format=interactions.ImageResponseFormat(
+       image_size=&quot;8K&quot;,
+       delivery=&quot;uri&quot;,
+       gcs_uri=output_gcs,
+   ),
+   generation_config=interactions.GenerationConfig(
+       image_config=interactions.ImageConfig(
+           task=&quot;upscale&quot;,
+       ),
+   ),
+)</p>
+<p>if interaction.output_image:
+    image_uri = interaction.output_image.uri
+    print(&quot;Saved to:&quot;, image_uri)</p>
+<p>To pull the saved file down locally for inspection:</p>
+<p>gcloud storage cp gs://[your-bucket-path]/[generated-filename] .</p>
+<p><img alt="Article image" src="/assets/2026-12-15-developer&#x27;s-guide-to-nano-banana-3-e3263b53cb/10.jpg"></p>
+<h2>Next steps</h2>
+<p>With gemini-nano-banana-3 in Gemini for business and the Interactions API, you can handle everything from tool-grounded concept generation to masked edits, layered outputs, and direct upsampling in one cohesive workflow. Point your Google Gen AI SDK client at gemini-nano-banana-3 and start building. Check out this notebook to get started generating these examples today, read the launch announcement and prompting guide, and see full details (including Batch, Off-Peak PayGo, Provisioned Throughput, Priority PayGo, and Implicit Context Caching options at scale) on our pricing page.</p></div><a class="source" href="https://x.com/GoogleCloudTech/status/2130386981511205284" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>
