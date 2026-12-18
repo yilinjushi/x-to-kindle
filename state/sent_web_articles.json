@@ -172,5 +172,11 @@
     "title": "Just a moment...",
     "source": "iphone_shortcut",
     "chars": 340
+  },
+  {
+    "url": "https://claude.dev/blog/rethinking-claude-code-best-practices",
+    "title": "Rethinking Claude Code best practices",
+    "source": "iphone_shortcut",
+    "chars": 42871
   }
 ]
