@@ -192,6 +192,9 @@ def main():
             if archive_only and url in archived_urls:
                 print("  SKIP: this URL is already archived.")
                 continue
+            if url in sent_history and not archive_only:
+                print("  SKIP: this URL was already sent before.")
+                continue
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
                 wait_for_content(page)
@@ -204,27 +207,11 @@ def main():
                 n_img = sum(1 for x in items if x["type"] == "image")
                 n_txt = sum(1 for x in items if x["type"] != "image")
                 total_chars = sum(len(x.get("text", "")) for x in items if x["type"] != "image")
-                if archive_only and not total_chars and not n_img:
+                if not total_chars and not n_img:
                     print("  SKIP: no readable text or images were extracted; leaving it unarchived for a later retry.")
                     unavailable += 1
                     continue
                 print(f"  {title!r} | {n_txt} text blocks, {n_img} images, {total_chars} chars")
-
-                if archive_only and url in archived_urls:
-                    continue
-
-                if url in sent_history and not archive_only:
-                    print("  SKIP: this URL was already sent before.")
-                    results.append((title, None, 0))
-                    continue
-
-                if not archive_only and not is_long_article(content, total_chars):
-                    print(
-                        f"  SKIP: not a long article "
-                        f"(needs X Article or at least {MIN_TEXT_CHARS} chars)."
-                    )
-                    results.append((title, None, 0))
-                    continue
 
                 n_images = sum(1 for x in items if x["type"] == "image")
                 full_text = "\n\n".join(
@@ -256,6 +243,14 @@ def main():
                         break
                     continue
 
+                if not is_long_article(content, total_chars):
+                    print(
+                        f"  Not sent to Kindle: not a long article "
+                        f"(needs X Article or at least {MIN_TEXT_CHARS} chars)."
+                    )
+                    results.append((title, None, 0))
+                    continue
+
                 filename = f"{title_to_filename(title)}-{status_id_from_url(url)}.docx"
                 filepath = str(Path(outdir) / filename)
 
@@ -275,14 +270,17 @@ def main():
 
                 results.append((title, filepath, n_inserted))
 
-                if send_to and send_article(filepath, title, send_to):
-                    sent_history[url] = {
-                        "url": url,
-                        "title": title,
-                        "author": author,
-                        "chars": total_chars,
-                    }
-                    save_sent_history(sent_history)
+                if send_to:
+                    if send_article(filepath, title, send_to):
+                        sent_history[url] = {
+                            "url": url,
+                            "title": title,
+                            "author": author,
+                            "chars": total_chars,
+                        }
+                        save_sent_history(sent_history)
+                    else:
+                        failures += 1
 
             except Exception as e:
                 print(f"  ERROR: {e}")
@@ -302,17 +300,18 @@ def main():
         print(f"  Saved:  {len(succeeded)} DOCX file(s) → {outdir}")
     if archive_only:
         print("  Emails: skipped (archive-only mode)")
-        if unavailable:
-            print(f"  Unavailable: {unavailable} article(s); skipped without blocking publication.", file=sys.stderr)
-        if failures:
-            print(f"  Failed: {failures} article(s); rerun to retry.", file=sys.stderr)
-            if not succeeded:
-                sys.exit(1)
     elif send_to:
         print(f"  Emails: sent individually to {send_to}")
         print(f"  History: {len(sent_history)} sent URL(s) tracked in {SENT_HISTORY_FILE}")
     else:
         print("  Emails: skipped (no KINDLE_EMAIL configured)")
+    if unavailable:
+        # Deleted or protected posts stay bookmarked, so this must not fail every run.
+        print(f"::warning::{unavailable} bookmark(s) had no readable content and were skipped.")
+    if failures:
+        # Successes are already saved; the workflow commits them before reporting the failure.
+        print(f"::error::{failures} bookmark(s) failed; the next run retries them.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

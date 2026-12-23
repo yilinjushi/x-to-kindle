@@ -89,6 +89,7 @@ jobs:
         run: python fetch_bookmarks.py
 
       - name: Commit archive updates to private archive
+        if: ${{ !cancelled() }}
         shell: bash
         working-directory: archive-repo
         run: |
@@ -104,6 +105,7 @@ jobs:
           git push
 
       - name: Commit sent-history and site updates
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           git add state/sent_articles.json site/

@@ -132,7 +132,10 @@ class BookmarkSyncTests(unittest.TestCase):
                     [successful_url, failed_url],
                     [post, RuntimeError("page failed")],
                 )
-                fetch_bookmarks.main()
+                with self.assertRaises(SystemExit) as raised:
+                    fetch_bookmarks.main()
+
+        self.assertEqual(raised.exception.code, 1)
 
         archive_mock = mocks[6]
         archive_mock.assert_called_once()
@@ -172,6 +175,54 @@ class BookmarkSyncTests(unittest.TestCase):
         archive_mock.assert_called_once()
         self.assertEqual(archive_mock.call_args.kwargs["url"], new_url)
         self.assertEqual(send_mock.call_count, 2)
+
+    def _run_delivery(self, contents, sent=(), send_ok=True):
+        urls = [f"https://x.com/user/status/{900 + n}" for n in range(len(contents) + len(sent))]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            history = {urls[n]: {"url": urls[n]} for n in range(len(sent))}
+            doc = MagicMock()
+            doc.save.side_effect = lambda path: Path(path).write_bytes(b"docx")
+            with patch.object(fetch_bookmarks, "load_archived_urls", return_value=set()), patch.object(
+                fetch_bookmarks, "load_sent_history", return_value=history
+            ), patch.object(fetch_bookmarks, "build_docx", return_value=(doc, 0)), patch.object(
+                fetch_bookmarks, "make_all_black"
+            ):
+                page, mocks = self._run_archive_only(root, urls, contents, argv=["fetch_bookmarks.py"])
+                mocks[7].return_value = send_ok
+                code = 0
+                try:
+                    fetch_bookmarks.main()
+                except SystemExit as exc:
+                    code = exc.code
+        return code, page, mocks
+
+    LONG = {"title": "Long", "author": "W", "is_article": True, "items": [{"type": "para", "text": "body"}]}
+    SHORT = {"title": "Short", "author": "W", "is_article": False, "items": [{"type": "para", "text": "brief"}]}
+    EMPTY = {"title": "", "author": "", "is_article": False, "items": []}
+
+    def test_delivery_archives_short_post_without_sending_it(self):
+        code, _, mocks = self._run_delivery([self.SHORT])
+        self.assertEqual(code, 0)
+        mocks[6].assert_called_once()
+        mocks[7].assert_not_called()
+
+    def test_delivery_fails_when_an_email_fails_and_does_not_record_it(self):
+        code, _, mocks = self._run_delivery([self.LONG], send_ok=False)
+        self.assertEqual(code, 1)
+        mocks[8].assert_not_called()
+
+    def test_delivery_fails_after_a_page_error_but_still_sends_the_rest(self):
+        code, _, mocks = self._run_delivery([RuntimeError("page failed"), self.LONG])
+        self.assertEqual(code, 1)
+        mocks[7].assert_called_once()
+        mocks[8].assert_called_once()
+
+    def test_delivery_ignores_sent_and_unreadable_posts(self):
+        code, page, mocks = self._run_delivery([self.EMPTY], sent=[1])
+        self.assertEqual(code, 0)
+        self.assertEqual(page.goto.call_count, 1)
+        mocks[6].assert_not_called()
 
     def test_archive_only_stops_after_max_new_archives(self):
         urls = [f"https://x.com/user/status/{n}" for n in (701, 702, 703)]
