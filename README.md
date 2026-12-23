@@ -1,6 +1,6 @@
 # X Bookmarks to Kindle
 
-This project fetches your X bookmarks, keeps only long-form items, converts them to DOCX, and emails each new item to Kindle.
+This project fetches your X bookmarks, archives them, converts the long-form ones to DOCX, and emails each new one to Kindle.
 
 Every extracted article is also preserved as Markdown with locally downloaded images and published as a framework-free static blog from `site/`.
 
@@ -15,18 +15,16 @@ Every extracted article is also preserved as Markdown with locally downloaded im
 - To publish recent bookmarks without sending them to Kindle, run the `Publish Bookmarks To Blog` workflow.
 - Blog synchronization is on demand: the 同步 button in the site header calls the Pages Function `functions/api/sync.js`, which dispatches `Publish Bookmarks To Blog` (scan the latest 50 bookmarks, archive at most 10 new ones). It refuses while a run is in progress or within 3 minutes of the last one. The Pages project needs the encrypted variable `GITHUB_TOKEN`: a fine-grained token for `yilinjushi/x-to-kindle` with Actions: Read and write, plus `SYNC_PASSWORD`, which the button asks for once and remembers in the browser. Kindle delivery keeps its own 3-day cadence.
 - Blog sync includes short posts and skips URLs already present in the archive, independently of Kindle sent history. Manual runs default to 15 bookmarks; increase `count` for a larger backlog.
-- Failed extractions make the sync fail visibly; successful archives are still committed so the next run can retry only missing items.
+- Any failed extraction or email makes the run fail visibly; successes are still committed, so the next run retries only what is missing. Deleted or unreadable posts only raise a warning.
 
 ## Knowledge base
 
-- The private repository doubles as an LLM-maintained wiki (Karpathy's "LLM Wiki" pattern): a Claude Code routine (Sonnet, every 3 days at 12:00 UTC) compiles new archive files into `wiki/` — one summary page per article, concept pages across articles, and generated indexes starting at `wiki/index.md`.
-- The schema and ingest/query rules live in `CLAUDE.md` of the private repository; `tools/wiki.py` there lists uncompiled articles and rebuilds the indexes.
-- Questions are answered by Claude reading `wiki/index.md` first and drilling down, so only a few pages are loaded per question.
+The private archive repository only stores source articles. They are compiled into a searchable knowledge base in another private repository, which pulls new files from `archive/` every 3 days. The old `wiki/` there stopped on 2026-11-10 and is read-only.
 
 ## What counts as a long article
 
 - Any native X Article is always eligible.
-- Regular bookmarked posts are only sent when their extracted text length is at least `MIN_TEXT_CHARS`.
+- Regular bookmarked posts are only sent when their extracted text length is at least `MIN_TEXT_CHARS`. Shorter posts are archived and published, but not sent.
 - The default threshold is `1200` characters and can be changed with an environment variable.
 
 ## Duplicate protection
@@ -46,7 +44,7 @@ Every extracted article is also preserved as Markdown with locally downloaded im
 
 ## GitHub Actions setup
 
-Create a new **private** GitHub repository and add these repository secrets:
+The repository is public, so credentials live only in these repository secrets:
 
 - `KINDLE_EMAIL`: your Send-to-Kindle email address
 - `GMAIL_USER`: the Gmail sender account
@@ -66,3 +64,8 @@ For single web articles shared from iPhone:
 - Trigger it with `workflow_dispatch`
 - Provide the article URL as the `url` input
 - Sent web URLs are tracked in `state/sent_web_articles.json`.
+- Bot-check pages and extractions under 500 characters are retried in a browser. If that fails too, the run fails and nothing is sent, archived or recorded, so the URL can be shared again.
+
+## Tests
+
+`python -m pytest -q` (needs `pip install -r requirements.txt pytest`). The `Tests` workflow runs them on every push that touches code.
