@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to Turn Claude Opus 5.6 Into a Motion-Design Studio (Free Course)">
+  <title>How to Turn Claude Opus 5.6 Into a Motion-Design Studio (Free Course) · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">unicode @unicodef1wn · 2026-12-23</div><div class="prose"><h1>How to Turn Claude Opus 5.6 Into a Motion-Design Studio (Free Course)</h1>
+<p>Claude Opus 5.6 is a game changer for motion design.</p>
+<p>Claude
+@claudeai
+·
+Dec 21
+Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.
+The media could not be played.
+Reload
+4K
+18K
+100K</p>
+<p>With the right setup, you can turn a screen recording into a product video that looks like you pay a motion design studio $20,000 a month.</p>
+<p>Alex Albert
+@alexalbert__
+·
+Dec 21
+left: opus 4.5 (best model at the start of 2026)</p>
+<p>right: opus 5.6 (best model at the end of 2026)</p>
+<p>same prompt given to both
+The media could not be played.
+Reload
+The media could not be played.
+Reload
+760
+3.3K
+29K</p>
+<p>Here’s what I’d put in Claude Code before asking it to animate a single frame.</p>
+<ul>
+<li>
+<p>Five Remotion skills to build, preview and render the video.</p>
+</li>
+<li>
+<p>A shot list with exact frame numbers so Claude knows when to zoom, hold and cut.</p>
+</li>
+<li>
+<p>A prompt for each transition that tells Claude what should stay on screen between shots.</p>
+</li>
+<li>
+<p>Sound cues timed to the exact frame a button moves.</p>
+</li>
+<li>
+<p>Caption rules that keep the part you’re showing off visible on a phone.</p>
+</li>
+</ul>
+<p>I’ll give you the prompts and show you how to save the whole setup as one command, /demo-cut.</p>
+<p>Most AI product videos fail for one reason: Claude guesses timing, zooms into empty space and redraws your UI in the wrong font. The setup below replaces guessing with a repeatable pipeline that works on any screen recording.</p>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/01.jpg)</p>
+<h2>1. Install the five Remotion skills</h2>
+<p>If you prompt Claude in an empty folder, it spends half your session guessing Remotion syntax and fixing broken renders. Give it the official skills first so it writes clean, editable video code from the first try.</p>
+<p>Create a project folder, drop in any raw screen recording as demo.mp4 and open the folder in Claude Code with Opus 5.6 selected. Make sure Node.js and FFmpeg are installed, then add the official Remotion skills:</p>
+<p>npx skills add remotion-dev/skills</p>
+<p>Pick Claude Code and project scope, then type /remotion to check what loaded. Five commands run the whole studio pipeline:</p>
+<ul>
+<li>
+<p>/remotion-create builds the base composition from your recording.</p>
+</li>
+<li>
+<p>/remotion-markup handles custom transitions, masks and UI animations.</p>
+</li>
+<li>
+<p>/remotion-studio opens live preview so you can scrub timing at half speed.</p>
+</li>
+<li>
+<p>/remotion-captions transcribes voiceovers and styles timed captions.</p>
+</li>
+<li>
+<p>/remotion-render exports test stills and the final H.264 MP4.</p>
+</li>
+</ul>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/02.jpg)</p>
+<p>If your install only shows /remotion-best-practices, that is the umbrella skill. The same prompts below work with it.</p>
+<h2>2. Lock the frame budget and test three crops</h2>
+<p>Never tell Claude to “zoom in when I click.” Screen recordings often hide taps or lag a few frames behind the press, so the camera zooms into empty space.</p>
+<p>Force Opus 5.6 to inspect your recording with FFmpeg first, find two visible state changes and report their exact pixel coordinates:</p>
+<p>Use FFmpeg to extract a timestamped contact sheet from demo.mp4
+at 0.5-second intervals and save it as source-grid.jpg.</p>
+<p>Locate two visible moments:
+1. [ACTION]: the exact frame where the target control changes state.
+2. [RESULT]: the first frame where the finished output is clear and readable.</p>
+<p>Inspect 0.5 seconds around both moments frame by frame.
+Return both stills, their source timestamps, and the center of
+the target control as a percentage of frame width and height.
+If either moment is missing, stop and tell me before editing.</p>
+<p>Once Claude has real coordinates, give it a strict frame budget. At 30 fps, a 12-second vertical video is 360 frames. Reserve the last 60 frames (two full seconds) for a completely still shot of the result so people on phones can actually read it.</p>
+<p>Expose tapFrame, zoomScale and holdFrames as props, and render three crop tests before animating a single transition:</p>
+<p>/remotion-create Build a composition called ProductDemo from demo.mp4.
+Use 1080 × 1920, 30 fps, 360 frames. Keep the source file untouched.</p>
+<p>0–29      Open in motion on the starting state.
+30–59     Ease toward the target control using the coordinates you found.
+60        Land on [ACTION]. Stop camera movement here.
+61–299    Cut dead wait time and transition into [RESULT].
+300–359   Hold [RESULT] completely still for two full seconds.</p>
+<p>Keep the real UI, copy and layout intact. Never invent screens.
+Expose tapFrame (60), zoomScale (1.6) and holdFrames (60) as editable props.</p>
+<p>Before animating, run /remotion-render on frame 60 at 1.2x, 1.6x and 2.0x.
+Show all three stills side by side with scale labels and keep the control centered.
+Pick the tightest crop that keeps the full label visible with at least 48 px
+of side padding at 1080p, then update zoomScale.</p>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/03.jpg)</p>
+<p>Testing three crops on one frame takes seconds and prevents the classic mistake of zooming so tight you slice off the label explaining what the button does.</p>
+<h2>3. Prompt transitions around one shared anchor</h2>
+<p>A jump cut between two screens looks like a Loom tutorial. Carrying one shared shape across the cut makes it look like a studio spot.</p>
+<p>Pick one visual element that already bridges your start and end screens, and reveal the final state with a mask over your real screenshot so Claude never fakes your typography:</p>
+<ul>
+<li>
+<p>SaaS &amp; dashboards: expand a clicked button, badge or row directly into the detail card.</p>
+</li>
+<li>
+<p>Finance &amp; analytics: turn a key number or dot into the first data point on a chart.</p>
+</li>
+<li>
+<p>Editors &amp; creative tools: sweep a slider or cursor across the frame to mask in the finished result.</p>
+</li>
+</ul>
+<p>Paste this template and swap in your own anchor:</p>
+<p>/remotion-markup Work only on frames 61–299.</p>
+<p>Use [ANCHOR_ELEMENT] as the visual bridge into [RESULT_SCREEN].
+Match its exact position, size and color with a temporary overlay,
+fade the surrounding chrome over 6 frames, and move it into its
+target position over 12 frames using smooth ease-in-out.</p>
+<p>Use the real [RESULT] frame from demo.mp4 as the background layer.
+Reveal the new content with a clean mask instead of re-typing UI text.
+Remove all temporary overlays by frame 300.
+If the anchor isn&#x27;t cleanly visible in the source, fall back to a crisp cut.</p>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/04.jpg)</p>
+<h2>4. Sync sound cues to the exact frame</h2>
+<p>When an AI product demo feels slightly off, nine times out of ten it is audio drift. Stock click and whoosh files often carry 80–120 ms of silence at the start. At 30 fps, 100 ms puts the click three frames behind the tap, breaking the feel that the button caused the response.</p>
+<p>Preview the 30-frame window around your tap at half speed, trim leading silence and lock the first sharp peak to tapFrame:</p>
+<p>/remotion-studio Open ProductDemo and loop frames 45–75 at 0.5x speed.
+Show frames 59, 60 and 61 side by side.</p>
+<p>Inspect the click SFX waveform, trim any leading silence and align
+the first sharp audio peak with frame 60 (tapFrame).
+If demo.mp4 already has a clean click, use it instead of stacking two sounds.
+Leave all visual timing unchanged.</p>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/05.jpg)</p>
+<h2>5. Lock mobile safe zones for captions</h2>
+<p>Skip this if your demo has no voiceover. If you have narration, drop voice.wav into the project folder.</p>
+<p>Auto-captions break vertical product videos in two ways: they land right on top of the button you zoomed into, or the entire line jumps vertically whenever a highlighted word gets wider. Fix both in one prompt:</p>
+<p>/remotion-captions Transcribe voice.wav with word-level timestamps.
+Show the transcript first and flag any uncertain product names.</p>
+<p>Keep captions to two lines max and reserve fixed box height for the
+whole phrase so highlighting a word never shifts neighboring words.
+Check caption bounds against the active control at frame 60 and the
+result at frame 300, plus Reels/TikTok bottom and right UI safe zones.
+If anything overlaps, move the caption block into clear space.</p>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/06.jpg)</p>
+<h2>6. Run a 6-frame QA check before exporting</h2>
+<p>Do not wait for a full MP4 render just to catch a clipped label or a leftover overlay on second 11. Pull six key stills first and make Opus 5.6 audit its own work:</p>
+<p>/remotion-render Build a labeled contact sheet from ProductDemo
+using frames 0, 59, 60, 120, 300 and 359.</p>
+<p>Audit all six frames for clipped labels, duplicate elements and
+leftover transition overlays. Verify frames 300 and 359 are
+pixel-identical so the final hold stays completely still.</p>
+<p>Fix any defects, then export out/product-demo-v1.mp4 in H.264.
+Confirm 1080 × 1920, 30 fps and 12 seconds. Keep the editable project.</p>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/07.jpg)</p>
+<p>If you prefer running the export yourself from the terminal, use the Remotion CLI:</p>
+<p>npx remotion render ProductDemo out/product-demo-v1.mp4</p>
+<h2>7. Save the whole setup as one command: /demo-cut</h2>
+<p>You only want to tune this pipeline once. Save the pacing, easing, audio rules, caption safe zones and 6-frame QA into a reusable Claude Code skill, while forcing Claude to re-detect UI coordinates for every new recording.</p>
+<p>Once your first cut looks sharp, send this in the same chat:</p>
+<p>Create .claude/skills/demo-cut/SKILL.md in this project.
+Set name to demo-cut, description to &quot;Turn any screen recording
+into a studio-grade vertical product demo&quot; and disable-model-invocation to true.</p>
+<p>Read the input filename and feature brief from $ARGUMENTS.
+Reuse our approved composition&#x27;s fonts, colors, bezier zoom easing,
+0ms-trimmed SFX levels, 30 fps timeline, mobile caption safe zones
+and two-second final hold.</p>
+<p>For every new recording, extract frames with FFmpeg and find the
+action and result from scratch. Never reuse old coordinates, copy
+or timestamps. Pick an anchor transition that fits the new UI, or
+fall back to a clean cut.</p>
+<p>Run the 6-frame QA contact sheet, fix defects and export a uniquely
+named H.264 MP4 without overwriting previous edits.</p>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/08.jpg)</p>
+<p>Next time you ship a feature, drop the new screen recording in the folder and run one line:</p>
+<p>/demo-cut checkout.mp4 Show one-click Apple Pay checkout</p>
+<p>![Article image](/assets/2026-12-23-how-to-turn-claude-opus-5.6-into-a-motion-design-studio-(fre-64e338622a/09.jpg)</p>
+<p>Follow me for the free guides. Or subscribe for $20 a month to support me and get the extra tips.</p></div><a class="source" href="https://x.com/unicodef1wn/status/2135111594661064860" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>

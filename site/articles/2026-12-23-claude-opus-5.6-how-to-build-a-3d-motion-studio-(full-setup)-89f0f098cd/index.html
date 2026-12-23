@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Claude Opus 5.6: How to Build a 3D Motion Studio (Full Setup)">
+  <title>Claude Opus 5.6: How to Build a 3D Motion Studio (Full Setup) · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">m4lka @m4lkxx · 2026-12-23</div><div class="prose"><h1>Claude Opus 5.6: How to Build a 3D Motion Studio (Full Setup)</h1>
+<p>On October 31 I published everything Opus 5.5 got wrong in ten of my films</p>
+<p>Mascots, a Disney parody, a rocket launch, a 3D X feed. 100+ logged defects. 817K views</p>
+<p>This is one of them, after four review rounds. 12 defects on the first contact sheet, 6 on the second, 5 on the third:</p>
+<p>m4lka
+@m4lkxx
+·
+Oct 22
+Holy f*ck, Opus 5.5 replaced Blender artists</p>
+<p>It’s f*cking insane…</p>
+<p>Drop the PDF below into Opus 5.5 and see what it makes</p>
+<p>Then read the full guide on motion design in the article below ↓
+Quote
+m4lka
+@m4lkxx
+·
+Oct 20
+ Article
+Motion Design with Opus 5.5: Direct It Like a Studio, Check It Like an Engineer
+An 18-second 3D animation, nine rounds of review stills, two full versions, and every defect I can prove.</p>
+<p>Two voxel mascots climb out of their own launch posts on an X feed, fight across the cards,...
+Opus 5.5 can make a beautiful first render.</p>
+<p>Fixing one frame is the real skill.</p>
+<p>Full motion design guide ↓
+9
+1
+65</p>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/01.jpg"></p>
+<p>A lot of those defects were geometry</p>
+<p>Monitors facing the wall. A coffee mug inside the character on 373 of 420 frames. Sad brows that read angry</p>
+<p>Yesterday Anthropic shipped Opus 5.6</p>
+<p>Its biggest jump is exactly that: vision and spatial sense</p>
+<p>24 hours later, this is the timeline</p>
+<p>Studio-grade motion design one-shotted in minutes (421K views, 5.9K bookmarks):</p>
+<p>Atlas
+@atlastwts
+·
+Dec 21
+OPUS 5.6 ONE-SHOTTED THIS MOTION DESIGN IN A FEW MINUTES</p>
+<p>this model is absolutely insane, i genuinely think it&#x27;s going to put motion designers &amp; animators out of work</p>
+<p>you can get my free skill here: </p>
+<p>https://
+atlasscales.app</p>
+<p>comment below and i&#x27;ll send you a list of ways you
+Show more
+Quote
+Claude
+@claudeai
+·
+Dec 21
+0:15
+Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.
+246
+320
+8.8K</p>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/02.jpg"></p>
+<p>100+ Opus 5.6 agents rebuilding Manhattan in code, and you can bike through it (941K views):</p>
+<p>Anmol Tukrel
+@anmoltukrel
+·
+Dec 21
+Today we launched Opus 5.6 (our new model which is great at 3D!) </p>
+<p>As part of testing, I had a swarm of 100+ Opus 5.6 agents recreate Manhattan in code, and you can bike around to explore!</p>
+<p>https://
+bikearoundnyc.com (best on desktop) </p>
+<p>Here&#x27;s what I learned building this: </p>
+<p>The media could not be played.
+Reload
+990
+2.2K
+21K</p>
+<p>And most people will still get grey boxes out of it</p>
+<p>Because they paste their old 5.5 CLAUDE.md</p>
+<p>Or they flip effort to max and pay $11.37 a task instead of $1.42</p>
+<p>The model is not the problem. The setup is</p>
+<p>This is the studio, level by level: 5 engines, 7 Opus 5.6 agents, one clock, the defects 5.6 fixed, the ones it still makes, and the money</p>
+<h2>Opus 5.6 vs everyone, in one table</h2>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/03.jpg"></p>
+<p>Anthropic&#x27;s launch table puts Opus 5.6 ahead on 10 of 11 rows at highest effort</p>
+<p>The only row it loses: business workflows, to Gemini 4 Neon (63.0% vs 71.0%)</p>
+<p>For a 3D and motion studio, look at the two spatial rows at the bottom:</p>
+<ul>
+<li>
+<p>BenchCAD 2.1 (visual &amp; 3D reasoning): 65.3% on Opus 5.5 -&gt; 91.4% on Opus 5.6</p>
+</li>
+<li>
+<p>RoboDojo Sim (spatial &amp; robotics): 39.4% on Opus 5.5 -&gt; 82.2% on Opus 5.6 (Astra is at 75.5%)</p>
+</li>
+<li>
+<p>Agentic coding (FrontierCode 2.0 / Terminal-Bench 4.1): 57.6% / 73.0% vs Astra&#x27;s 44.1% / 67.3%</p>
+</li>
+</ul>
+<p>And the API price did not move: $4 / $20 per 1M tokens (Sonnet 5.6 is $2 / $10). Half of Astra and Fable 5.2</p>
+<p>Claude
+@claudeai
+·
+Dec 21
+Replying to 
+@claudeai
+Opus 5.6 is a substantial improvement on Opus 5.5, particularly in vision and spatial awareness.</p>
+<p>Sonnet 5.6 also shows greatly improved intelligence compared to Sonnet 5.5, and is more dependable for high-volume work.
+347
+1.6K
+12K</p>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/04.png"></p>
+<h2>Why Opus 5.6, in receipts</h2>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/05.png"></p>
+<p>Tables start arguments. Builds end them</p>
+<p>Anthropic&#x27;s own playbook ran both models on the same jobs:</p>
+<p>TEST                         OPUS 5.5     OPUS 5.6
+144-piece jigsaw, no image   0 / 5        5 / 5
+300-piece Earth puzzle       28 / 300     300 / 300
+Changed circuit board        0 / 5        4 / 5 pass all 70 checks
+Repair drawings to bid sheet misread      31 / 31 quantities right
+Leaked-answer shortcutting   17.3%        3.3%</p>
+<p>The best 3D and motion builds from the first 24 hours, all checked through the X API on December 22:</p>
+<ul>
+<li>
+<p>Alex Albert: racing sim, one shot, all code. 1.54M views</p>
+</li>
+<li>
+<p>Mike Krieger: an ocarina designed in Claude 3D Builds, printed, and it plays. 571K views</p>
+</li>
+<li>
+<p>atlastwts: motion design one-shotted in minutes. 421K views, 5.9K bookmarks</p>
+</li>
+<li>
+<p>axultan: one Blender scene, 10,960 objects, 29M triangles, 2,231 lights. 224K views</p>
+</li>
+<li>
+<p>Higgsfield: Blender + Unreal open world, 6,580 objects, 779 NPCs, 8 hours. 222K views</p>
+</li>
+<li>
+<p>Felix Rieseberg: his German hometown as an open-world sandbox. 153K views</p>
+</li>
+<li>
+<p>Amir Mushich: motion built on Disney&#x27;s 12 principles. 94K views, 2.4K bookmarks</p>
+</li>
+<li>
+<p>dummerspast39: 20 subagents, a 2.16M-triangle browser shooter, 44 minutes, 4% of an Ultra week. 78K views</p>
+</li>
+</ul>
+<p>Axultan
+@axultan
+·
+Dec 21
+I wanted to see how far we can push Claude Opus 5.6 to build an AAA-level game</p>
+<p>we spent 148 MILLION tokens at 
+@higgsfield
+ building an entire city in a single Blender scene</p>
+<p>&gt; 10,960 individual objects
+&gt; 29 million unique triangles
+&gt; 2,231 light sources</p>
+<p>Claude Opus 5.6 for code
+Show more
+Quote
+Higgsfield AI 
+@higgsfield
+·
+Dec 21
+1:11
+Meet Higgsfield x Claude Opus 5.6 for Meta Ads.</p>
+<p>Powered by Muse Video 2, Claude takes your product and generates high-converting paid ad creatives.</p>
+<p>With Higgsfield MCP, Claude will:</p>
+<p>&gt; Launch the campaign
+&gt; Test every creative
+&gt; Kill weak ads and scale the winners</p>
+<p>Try
+Readers added context they thought people might want to know
+This is promotional content from Higgsfield AI&#x27;s head of product, quoting their ad. The video is a pre-rendered Blender animation (with added game-like UI), not a playable AAA game. Their demos generate code for rendered scenes.</p>
+<p>higgsfield.ai/@higgsfield.st…
+x.com/higgsfield/sta…
+Do you find this helpful?
+Rate it
+Context is written by people who use X, and appears when rated helpful by others.  Find out more.
+283
+738
+4.9K</p>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/06.jpg"></p>
+<p>Now the honest part</p>
+<p>ridark_eth ran the same alpine scene on three models. Opus 5.6: 10m 32s, $3.17. Astra: 59 minutes, $9.30. Fable 5.2: 3 hours, $78.57</p>
+<p>Michaelskywal ran a KiCad board at high. Astra: 35 minutes, $13.19. Opus 5.6: 3h 30m, $25.79</p>
+<p>Matt Shumer tested it for a week. His verdict: the most creative model he has ever used and a far better video editor than Astra (&quot;it&#x27;s not close&quot;), while Astra still beat it on raw one-shot build sprints and max effort acts like a token incinerator</p>
+<p>Matthew Berman called 3D &quot;completely solved&quot;, then said it asks permission for everything and max is &quot;basically unusable&quot;. A deadline fixed it</p>
+<p>Same model. Opposite results</p>
+<p>The difference is almost always the setup</p>
+<h2>The 30-second map</h2>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/07.jpg"></p>
+<p>One chat window is not a studio</p>
+<p>Five engines, seven agents, one clock:</p>
+<p>THE 5 ENGINES (one per shot)
+01  Claude 3D Builds       sketch -&gt; CAD -&gt; stress test -&gt; STL / STEP
+02  Three.js r187          60fps browser worlds, fast loops, one HTML file
+03  Blender 5.2 + MCP      Cycles films, glossy sets, hero mascots
+04  HyperFrames/Remotion   launch films, UI demos, kinetic type
+05  Unreal 5.9 / C++       open worlds, MetaHumans, offline ray tracing</p>
+<p>THE 7 AGENTS (all Opus 5.6, effort set per agent)
+01  director       high     brief, DONE.md, timing.json
+02  animator       medium   springs, weight, acting
+03  3d-artist      medium   meshes, 3D Builds imports, Blender 5.2
+04  camera-light   medium   lenses, 3-light test, brand color
+05  sound          low      score.py, ducking, loudness
+06  editor         low      render, motion blur, encode
+07  reviewer       high     fresh eyes, check.py, blind A/B</p>
+<p>LEVEL 0   blank chat       5.5 habits on a 5.6 model
+LEVEL 1   lean rules       stop the permission loops
+LEVEL 2   engines          right renderer per shot
+LEVEL 3   one clock        any frame, any time, same pixels
+LEVEL 4   the agents       nobody grades their own work
+LEVEL 5   instruments      what 5.6 still gets wrong
+LEVEL 6   night shift      long runs that finish
+LEVEL 7   memory           every bug costs once</p>
+<h2>Step 0: The whole studio in one message</h2>
+<p>Opus 5.6 needs Claude Code 2.1.354 or newer:</p>
+<p>npm install -g @anthropic-ai/claude-code@latest
+claude --version</p>
+<p>The render kit:</p>
+<p>pip install playwright numpy pillow
+playwright install chromium</p>
+<h1>plus FFmpeg, and only the engines you use:</h1>
+<h1>Blender 5.2 LTS + Blender MCP, HyperFrames, Unreal 5.9</h1>
+<p>Then in Claude Code type /effort and set it on purpose. After the update it sits on medium, whatever you had on 5.5</p>
+<p>Run /doctor prompt-audit on any old project. It flags the 5.5 rules that now hurt</p>
+<p>Open an empty folder and paste:</p>
+<p>Set up a 7-agent Claude Opus 5.6 3D and motion studio in this folder.</p>
+<p>First ask me 4 short questions in one message and wait:
+1. What are we making: mascot loop, launch film, Three.js world, Blender short, or a prop from Claude 3D Builds?
+2. Real-time 60fps in the browser, or offline rendered MP4?
+3. Which files in ref/ are facts (logos, hex codes, screenshots, real copy)?
+4. Time budget: 60 minutes, or an overnight run?</p>
+<p>Then create:
+- CLAUDE.md (under 80 lines)
+- DONE.md (outcome, frame 1, automated checks, visual checks, out of scope)
+- timing.json (one clock for picture, UI and sound)
+- .claude/agents/ director, animator, 3d-artist, camera-light, sound, editor, reviewer
+  (each: model opus, its own effort, OWNS and MUST NOT TOUCH)</p>
+<p>Show the file tree first. Write nothing until I say yes.</p>
+<p>Bookmark this. Every agent file, the CLAUDE.md and the prompts are at the bottom, ready to paste</p>
+<h2>Level 0: Blank chat</h2>
+<p>You type &quot;make me a 3D product animation&quot;</p>
+<p>Three things go wrong at once</p>
+<p>It keeps visuals simple</p>
+<p>Anthropic says it in the official Opus 5.6 docs: on webpages, illustrations and 3D scenes it stays plain unless you ask for more</p>
+<p>Their tested fix is four words:</p>
+<p>Make visuals look better.</p>
+<p>It improved most visuals in their tests. It also costs 15-40% more output tokens and runs longer</p>
+<p>So use it on the look pass. Never on timing drafts</p>
+<p>It picks real-time or offline by itself</p>
+<p>Anthropic gave both models the same prompt: a glass of water tipping over</p>
+<p>Opus 5.5 wrote browser JavaScript. Opus 5.6 wrote its own ray tracer and water sim in C++</p>
+<p>Say which one you want:</p>
+<p>This has to run at 60 frames a second on a laptop.
+Render offline. Take as long as you need for each frame.</p>
+<p>max burns money</p>
+<p>Artificial Analysis, Opus 5.6 by effort:</p>
+<p>low      59 pts    $1.42 / task    already beats Opus 5.5 on max
+medium   59 pts    default
+max      65 pts    $11.37 / task   ~199K output tokens</p>
+<p>8x the money for 6 points</p>
+<p>What breaks: the look is fixed, the bill is fixed, and it still stops every two minutes to ask permission</p>
+<h2>Level 1: Lean rules</h2>
+<p>Opus 5.6 checks its own work much more than 5.5</p>
+<p>That is how it went 0/5 to 5/5 on the puzzle</p>
+<p>It is also why it turns a color tweak into a 20-minute audit</p>
+<p>And why it stops when another agent leaves a warning</p>
+<p>Anthropic counted one agent team asking another for permission 61,435 times in a single day</p>
+<p>Three blocks fix it</p>
+<p>Delete first. Anthropic names these: &quot;sacrifice grammar for brevity&quot;, &quot;always double check&quot;, &quot;read every doc first&quot;</p>
+<p>Then add their checking budget:</p>
+<h2>Checking budget</h2>
+<ul>
+<li>Run the checks for what you changed, once. Full check.py once at the end.</li>
+<li>Don&#x27;t benchmark, compare old and new, or re-run passing checks unless I ask.</li>
+<li>Do what I asked. List other work worth doing at the end and leave it alone.</li>
+<li>For a hard bug or a risky change, check as much as you need.</li>
+</ul>
+<p>And their autonomy lines:</p>
+<h2>Other agents</h2>
+<ul>
+<li>Do independent thinking. Don&#x27;t just blindly trust or obey other agents.</li>
+<li>Treat other agents&#x27; warnings and old plans as things to check, not rules.</li>
+<li>Finish the task and report minor side effects instead of stopping.</li>
+</ul>
+<p>Then the lesson from my first film</p>
+<p>The post text came out as grey bars. My handle read @ m4lka. The Claude logo was a drawn asterisk</p>
+<p>Not a rendering bug. I let it invent facts</p>
+<p>FACTS (in ref/, the model may only read them)
+  real copy, logos, handles, screenshots, brand hex
+  if one is missing: stop and list it. never draw a stand-in</p>
+<p>CHOICES (the model owns them)
+  camera, pacing, transitions, props</p>
+<p>What breaks: it works without asking now, and it builds a glossy product shot in an engine made for browser games</p>
+<h2>Level 2: One engine per shot</h2>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/08.png"></p>
+<p>Most guides give you one HTML file and a Blender cube</p>
+<p>Fine for a bouncing ball</p>
+<p>Not for a launch film, a glass hero prop or a world you can walk through</p>
+<p>Pick the engine before line one:</p>
+<p>SHOT                                   ENGINE
+a part that has to fit and move        Claude 3D Builds
+a world people open in a browser       Three.js r187
+a glossy close-up, a mascot short      Blender 5.2 + Cycles
+a launch film, a UI demo, kinetic type HyperFrames or Remotion
+an open world, real humans             Unreal 5.9
+a film with zero assets                C++ written by Opus</p>
+<p>Claude 3D Builds</p>
+<p>New since December 21, on Pro, Max and Ultra</p>
+<p>People digging into it found Anthropic&#x27;s own geometry kernel, ShapeKit, and a CAD language called Partdown</p>
+<p>Describe a part, or give it a sketch or a photo</p>
+<p>The &quot;Try it&quot; tab drops it into a real scene and tests it. A laptop stand gets three laptops and a nudge test. A Starlink mount gets hard braking</p>
+<p>Export STL, 3MF or STEP</p>
+<p>Why it matters for motion: stop asking Blender Python to model a camera lens or a robot joint. Build and test the part in 3D Builds, export STEP, light and animate it in Blender or Three.js</p>
+<p>Mike Krieger modeled this football ocarina in Claude 3D Builds, printed it, and played it (571K views):</p>
+<p>Mike Krieger
+@mikeyk
+·
+Dec 21
+We&#x27;re launching a new kind of artifact today called 3D Builds. I&#x27;ve had a blast using it: my daughter asked for an football-shaped ocarina, so I designed it with Claude, printed it at home, and it actually sounds good (well, as good as I&#x27;m ever going to sound playing the
+Show more
+95
+226
+1.5K</p>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/09.jpg"></p>
+<p>Three.js r187</p>
+<p>For anything people open in a tab. Renders fast through headless Chrome</p>
+<p>Three lines that save a round:</p>
+<p>THREE.Timer, not THREE.Clock (deprecated)
+PCFShadowMap, not PCFSoftShadowMap (deprecated)
+WebGPU: await renderer.init() before the first render</p>
+<p>A big-wave surfing game in one hour, pure code and math, zero external engine (1.18M views):</p>
+<p>Leo
+@Leo_Elory
+·
+Dec 21
+I asked Opus 5.6 to build me a big wave surfing game</p>
+<p>1 hour of work</p>
+<p>No game engine just raw code and math</p>
+<p>Runs fully in the browser
+The media could not be played.
+Reload
+967
+1.4K
+20K</p>
+<p>Blender 5.2 LTS + Blender MCP</p>
+<p>Most AI snippets are still Blender 4.x. On 5.2 they break:</p>
+<p>OLD CODE                              ON BLENDER 5.2
+action.fcurves.new(...)               removed: use a slotted action channelbag
+                                      and bind animation_data.action_slot
+engine = &#x27;BLENDER_EEVEE_NEXT&#x27;         now &#x27;BLENDER_EEVEE&#x27;
+inputs[&quot;Emission&quot;], [&quot;Specular&quot;]      &quot;Emission Color&quot;, &quot;Specular IOR Level&quot;
+scene.node_tree (compositor)          scene.compositing_node_group
+blender -b -P script.py               add --factory-startup --python-exit-code 1</p>
+<p>That last line matters most. Without it a crashed script exits 0, and the agent thinks it worked</p>
+<p>Headless Cycles without GPU flags runs on the CPU. 2-3 minutes a frame instead of seconds</p>
+<p>HyperFrames and Remotion</p>
+<p>Launch films, UI demos, charts, type</p>
+<p>HyperFrames renders HTML to MP4 frame by frame and ships 450+ ready blocks. Search them before Opus writes a transition from scratch</p>
+<p>For screen recordings: have Opus find the exact click frames with FFmpeg before it animates a zoom. Recordings lag the tap by a few frames, and the zoom lands on empty space</p>
+<p>Anthropic&#x27;s own kinetic-type &amp; physics experiment on Claude 5.6: 26 letters teach themselves to walk and race across a room (456K views):</p>
+<p>Claude
+@claudeai
+·
+Dec 21
+Some early experiments with Claude Opus 5.6 and Claude Sonnet 5.6: </p>
+<p>26 letters teach themselves to cross a room in a physics simulation, then they race. Built by 
+@TylerNishida
+ with Opus 5.6.
+The media could not be played.
+Reload
+354
+581
+8.3K</p>
+<p>Unreal 5.9 and C++</p>
+<p>Unreal MCP comes with the editor. Use it for open worlds and real humans</p>
+<p>For everything code cannot do well, faces and cloth, bring in Tripo or Higgsfield as asset suppliers. Human faces made in code still look off</p>
+<p>Blender + Unreal 5.9 open world built with Opus 5.6: 6,580 objects, 779 NPCs, 8 hours (222K views):</p>
+<p>Higgsfield AI 
+@higgsfield_ai
+·
+Dec 21
+Claude Opus 5.6 + Higgsfield MCP + Blender + Unreal Engine = AAA-level open-world game</p>
+<p>&gt; Connected Higgsfield MCP to Claude to generate characters, vehicles and environmental assets
+&gt; Had Opus 5.6 reconstruct the assets as detailed 3D models in Blender
+&gt; Assembled the full game
+Show more
+Quote
+Higgsfield AI 
+@higgsfield
+·
+Dec 21
+1:11
+Meet Higgsfield x Claude Opus 5.6 for Meta Ads.</p>
+<p>Powered by Muse Video 2, Claude takes your product and generates high-converting paid ad creatives.</p>
+<p>With Higgsfield MCP, Claude will:</p>
+<p>&gt; Launch the campaign
+&gt; Test every creative
+&gt; Kill weak ads and scale the winners</p>
+<p>Try
+169
+768
+5.5K</p>
+<p>What breaks: the right engine, a 15-second film, and frame 240 looks different every time you render it</p>
+<h2>Level 3: One clock</h2>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/10.jpg"></p>
+<p>Opus 5.6 cannot watch video. It cannot hear audio</p>
+<p>It reads text and images</p>
+<p>So the harness has to turn time into files it can read</p>
+<p>SEEK CONTRACT
+renderAt(t) draws frame t from t alone
+no Date.now, timers, CSS transitions, unseeded random
+reset every canvas setting at the top of each frame
+holds use flat keys, not smooth ones
+test: render frame N twice in a fresh page. pixels must match</p>
+<p>On my 5.5 films three libraries broke this quietly</p>
+<p>A text scramble kept its own time. A physics engine woke every brick on frame 1. One canvas setting leaked into every later frame</p>
+<p>All looked fine live. All gave stills that lied</p>
+<p>One timing.json drives picture, UI and sound. Two hand-synced lists always drift:</p>
+<p>json
+{
+  &quot;fps&quot;: 60,
+  &quot;duration&quot;: 10.0,
+  &quot;loop&quot;: true,
+  &quot;beats&quot;: [
+    { &quot;id&quot;: &quot;hook&quot;,   &quot;t&quot;: 0.00, &quot;visible&quot;: &quot;hero lit, already moving&quot; },
+    { &quot;id&quot;: &quot;impact&quot;, &quot;t&quot;: 3.40, &quot;visible&quot;: &quot;prop lands + contact shadow&quot;, &quot;sfx&quot;: &quot;thud_click&quot; },
+    { &quot;id&quot;: &quot;reveal&quot;, &quot;t&quot;: 6.80, &quot;visible&quot;: &quot;clean UI card, zero overlap&quot;, &quot;sfx&quot;: &quot;chime&quot; },
+    { &quot;id&quot;: &quot;seam&quot;,   &quot;t&quot;: 10.0, &quot;visible&quot;: &quot;matches frame 0 pose + light&quot; }
+  ]
+}</p>
+<p>Frame 1 is the post. My Disney parody opened from black, which meant a black thumbnail in the feed</p>
+<p>Frame 1 is lit, moving, and reads muted at phone size.</p>
+<p>What one deterministic clock looks like in production (After Effects took 6 hours, code rendered it in 30 seconds):</p>
+<p>m4lka
+@m4lkxx
+·
+Oct 25
+Holy f*ck, After Effects took 6 hours to render this. Opus 5.5 did it in 30 seconds</p>
+<p>It&#x27;s f*cking insane...</p>
+<p>Drop the PDF below into Opus 5.5 and see what it makes</p>
+<p>Then read the full guide on motion design in the article below ↓
+Quote
+m4lka
+@m4lkxx
+·
+Oct 20
+ Article
+Motion Design with Opus 5.5: Direct It Like a Studio, Check It Like an Engineer
+An 18-second 3D animation, nine rounds of review stills, two full versions, and every defect I can prove.</p>
+<p>Two voxel mascots climb out of their own launch posts on an X feed, fight across the cards,...
+Opus 5.5 can make a beautiful first render.</p>
+<p>Fixing one frame is the real skill.</p>
+<p>Full motion design guide ↓
+8
+2
+108</p>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/11.jpg"></p>
+<p>Look before you render:</p>
+<p>1  clay and wire stills at every beat
+2  one beat frame, three lighting setups side by side
+3  a contact sheet: every beat + 3 frames around each cut
+4  full render only after the sheet is clean</p>
+<p>Sound comes from code, from the same timing.json:</p>
+<p>hit timing     peak 1 frame after the contact, never before
+stock clicks   trim 80-120 ms of silence at the start
+impacts        low body under 80 Hz + short high click
+music          duck 8-10 dB on hits, back in 0.2 s
+master         -14 LUFS, true peak under -1 dBTP
+check          spectrogram PNG, so the reviewer can see it</p>
+<p>Two FFmpeg flags: -nostdin, or an agent run hangs waiting for a keypress. And bt709 tags, or your brand color shifts between phones</p>
+<p>What breaks: one chat directs, animates, lights, scores and reviews itself. It forgives every mistake it made</p>
+<h2>Level 4: The agents</h2>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/12.jpg"></p>
+<p>In Claude Code an agent is a markdown file in .claude/agents/</p>
+<p>Each file sets its own effort in the YAML frontmatter. Two agents never edit the same file</p>
+<p>The two who decide (director, reviewer) think hard on high</p>
+<p>The two who write FFmpeg and audio glue (sound, editor) run on low</p>
+<p>Remember: Opus 5.6 on low already beats Opus 5.5 on max</p>
+<p>Running on the raw API instead of a Max/Ultra plan? Switch sound and editor to sonnet ($2/$10) and cut glue cost in half again</p>
+<p>Words like &quot;bouncy&quot; give you defaults. Numbers and acting rules do not:</p>
+<p>hero fills at least 25% of the frame width
+eyes and brows lead every turn by 2-4 frames
+characters cheat 30 degrees toward the lens
+faces read at 320 px</p>
+<p>What happens when you give Opus 5.6 real animation rules instead of vague adjectives (Disney&#x27;s 12 principles, 94K views, 2.4K bookmarks):</p>
+<p>AmirMušić
+@AmirMushich
+·
+Dec 21
+Damn, motion design is officially solved now..
+Opus 5.6 made this with my guidance</p>
+<p>I built an algorithm to let the physical objects&#x27; motion guide my digital animations - using Disney&#x27;s 12 motion principles, my After Effects experience &amp; more</p>
+<p>2027 is gonna be nuts..
+118
+507
+5.2K</p>
+<p>The reviewer loop comes from Anthropic&#x27;s 32-hour dinosaur</p>
+<p>Neither model got it right on the first script</p>
+<p>So a fresh agent named the worst CG tells. The builder fixed the worst one. Then a blind test, old frame against new</p>
+<p>The new one stays only if it wins</p>
+<p>That single rule stops round four from breaking what round two fixed</p>
+<p>What breaks: seven clean agents, a clean contact sheet, and the mug is still inside the body</p>
+<h2>Level 5: What 5.6 fixed, and what it still gets wrong</h2>
+<p>These are the defect classes from my ten 5.5 films, set against what Anthropic and the launch builds show for 5.6:</p>
+<p>DEFECT                     ON OPUS 5.5                   ON OPUS 5.6
+orientation, signs         monitor faces the wall        much better (BenchCAD 91.4%)
+layout, framing            40 px characters              better, still check phone crops
+clipping between frames    mug inside body, 373 frames   still needs a script
+brand color                9 of 10 films missed #D97757  still needs a probe
+coplanar, blur streaks     slashes in letters            still needs an offset rule
+encode                     white corners, audio drift    still needs a decoded-MP4 check
+faces, taste               black frame 1                 still yours</p>
+<p>A smarter model does not change ray-tracing physics or an FFmpeg default</p>
+<p>This was Clawd Rave once the reference became numerical rules, synced to the kick, and passed the color and contact checks:</p>
+<p>m4lka
+@m4lkxx
+·
+Oct 23
+16 yo with Opus 5.5 after charging $2000 for a 15-second animation</p>
+<p>It&#x27;s f*cking insane…</p>
+<p>Drop the attached PDF into Opus 5.5 and watch what it makes</p>
+<p>Then read the full guide on motion design in the article below ↓
+Quote
+m4lka
+@m4lkxx
+·
+Oct 20
+ Article
+Motion Design with Opus 5.5: Direct It Like a Studio, Check It Like an Engineer
+An 18-second 3D animation, nine rounds of review stills, two full versions, and every defect I can prove.</p>
+<p>Two voxel mascots climb out of their own launch posts on an X feed, fight across the cards,...
+Opus 5.5 can make a beautiful first render.</p>
+<p>Fixing one frame is the real skill.</p>
+<p>Full motion design guide ↓
+9
+4
+90</p>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/13.jpg"></p>
+<p>So the reviewer runs instruments, not opinions:</p>
+<p>CHECK         MEASURES                               PASSES WHEN
+probe         median lit color of the hero           within range of the brand hex
+contact       mesh points inside bodies, every frame 0 frames
+seam          last frame vs first                    inside the normal frame-to-frame range
+hits          audio onsets vs timing.json            0 to +1 frame late
+the file      decoded MP4 length, loudness           video = audio, -14 LUFS</p>
+<p>The two I use on every film are below. Pillow and numpy, nothing else</p>
+<p>Color probe: the median lit color of your hero against the brand hex</p>
+<h1>probe.py  usage: python probe.py still.png --target D97757 [--box x0 y0 x1 y1]</h1>
+<p>import argparse, numpy as np
+from PIL import Image</p>
+<p>def rgb(h): h = h.lstrip(&#x27;#&#x27;); return np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], np.float32) / 255
+def hexs(p): return &#x27;#%02X%02X%02X&#x27; % tuple(int(round(float(v) * 255)) for v in np.clip(p, 0, 1))
+def hsv(im):
+    mx, mn = im.max(-1), im.min(-1); d = np.maximum(mx - mn, 1e-6)
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    h = np.where(mx == r, (60 * (g - b) / d) % 360, np.where(mx == g, 60 * (b - r) / d + 120, 60 * (r - g) / d + 240))
+    return h, np.where(mx &gt; 0, (mx - mn) / np.maximum(mx, 1e-6), 0), mx</p>
+<p>ap = argparse.ArgumentParser()
+ap.add_argument(&#x27;image&#x27;); ap.add_argument(&#x27;--target&#x27;, required=True)
+ap.add_argument(&#x27;--box&#x27;, nargs=4, type=int); ap.add_argument(&#x27;--hue-tol&#x27;, type=float, default=14)
+a = ap.parse_args()
+im = np.asarray(Image.open(a.image).convert(&#x27;RGB&#x27;)).astype(np.float32) / 255
+if a.box: x0, y0, x1, y1 = a.box; im = im[y0:y1, x0:x1]
+t = rgb(a.target); th, ts, _ = (float(x[0, 0]) for x in hsv(t[None, None]))
+h, s, v = hsv(im)
+mask = (np.abs((h - th + 180) % 360 - 180) &lt; a.hue_tol) &amp; (s &gt; ts * 0.45) &amp; (v &gt; 0.25)
+if mask.sum() &lt; 50: raise SystemExit(&#x27;too few matching pixels: pass --box around the hero&#x27;)
+px = im[mask]; lit = px[px.max(-1) &gt;= np.percentile(px.max(-1), 40)]
+med = np.median(lit, 0)
+print(f&#x27;target #{a.target.upper()}  lit median {hexs(med)}&#x27;)
+print(&#x27;albedo scale: &#x27; + &#x27; &#x27;.join(f&#x27;{c} x{k:.3f}&#x27; for c, k in zip(&#x27;RGB&#x27;, t / np.maximum(med, 1e-4))))</p>
+<p>Seam check: is the jump from the last frame to the first bigger than a normal frame-to-frame step?</p>
+<h1>seam_check.py  usage: python seam_check.py frames_dir [--pattern &quot;*.png&quot;]</h1>
+<p>import argparse, glob, os, numpy as np
+from PIL import Image</p>
+<p>ap = argparse.ArgumentParser(); ap.add_argument(&#x27;dir&#x27;); ap.add_argument(&#x27;--pattern&#x27;, default=&#x27;*.png&#x27;)
+a = ap.parse_args()
+files = sorted(glob.glob(os.path.join(a.dir, a.pattern)))
+load = lambda f: np.asarray(Image.open(f).convert(&#x27;RGB&#x27;).reduce(4)).astype(np.float32)
+frames = [load(f) for f in files]
+steps = np.array([np.abs(b - a).mean() for a, b in zip(frames, frames[1:])])
+seam = np.abs(frames[0] - frames[-1]).mean()
+p10, p90 = np.percentile(steps, [10, 90])
+print(f&#x27;neighbour steps p10 {p10:.2f} p90 {p90:.2f}  seam {seam:.2f}&#x27;)
+print(&#x27;OK&#x27; if seam &lt;= p90 else &#x27;CHECK: the seam jumps, compare the last and first frames&#x27;)</p>
+<p>The rest of my kit (contact sheet, contact check, hit check) drops free in my Telegram: t.me/m4lka4</p>
+<p>Two rules from my notes:</p>
+<p>Fix color in the material, not the light. A warmer key light tints the whole room</p>
+<p>Never park hidden objects at the origin with motion blur on. You get a streak across the frame before they appear</p>
+<p>And the new trick 5.6 is good at: draw on the frame</p>
+<p>Circle the problem in red, write two words, send the image back:</p>
+<p>markup_r2.png has red-pen notes on frame 148.
+Whatever is not marked stays as it was.
+Put the new version in out/r2/ so I can compare.
+The checks in DONE.md are unchanged.</p>
+<p>Anthropic did this with a changed circuit board. Opus 5.6 passed all 70 checks in 4 of 5 runs. Opus 5.5 in none</p>
+<p>What breaks: you start long runs overnight and wake up to a question, or an empty weekly limit</p>
+<h2>Level 6: Night shift</h2>
+<p>Three controls</p>
+<p>Auto mode and /goal. Auto mode stops the &quot;Allow?&quot; prompts. /goal keeps it working until a condition is true. Make it provable: &quot;check.py passes and out/final.mp4 exists&quot;. Not &quot;make it epic&quot;</p>
+<p>A deadline. Berman&#x27;s fix, and Anthropic&#x27;s. &quot;Aim for about 60 minutes&quot; sped up long tasks in their tests. Or a clock time: &quot;final MP4 by 07:00&quot;</p>
+<p>And let it think. On the jigsaw Opus 5.6 spent six minutes turning pieces before joining a single pair. If you had been watching, you would have stopped it</p>
+<p>Walls:</p>
+<h2>Night shift</h2>
+<ul>
+<li>Own branch only. Preview servers on 127.0.0.1.</li>
+<li>Never stop a process you did not start.</li>
+<li>Never delete files you did not create without asking.</li>
+<li>Stop if the same check fails 3 times. Log what you tried.</li>
+<li>No paid API calls over $5 without my yes.</li>
+</ul>
+<p>What breaks: next week you type the same fix about slotted actions or -nostdin again</p>
+<h2>Level 7: Memory</h2>
+<p>On 5.5 the coplanar bug hit me twice. The backward vignette, twice</p>
+<p>Same lesson, learned from scratch</p>
+<p>End every film with this, in the same chat:</p>
+<p>DEBRIEF
+1. What wasted the most time this film?
+2. At most 3 lines for CLAUDE.md or the agent that owns it.
+3. One check for check.py so this never ships again.
+4. Two lines in CLAUDE.md that did nothing. We delete them.
+Show the diff. Write nothing until I approve.</p>
+<p>Add 3, delete 2. The file stays under 80 lines</p>
+<p>When a format works, save it as a command in .claude/commands/. Next time it is one line</p>
+<p>The same bug never costs you twice</p>
+<h2>Where the money goes</h2>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/14.jpg"></p>
+<p>Live on OpenRouter, December 22:</p>
+<p>MODEL              INPUT / 1M   OUTPUT / 1M   CACHE READ
+claude-sonnet-5.6  $2           $10           $0.10
+claude-opus-5.6    $4           $20           $0.20
+gpt-6.3-astra      $8           $40           $0.40
+claude-fable-5.2   $8           $40           $0.20</p>
+<p>Plus up to 2x Claude Code usage until January 3 (for paid accounts created before December 21)</p>
+<p>If you pay per token on the API instead of a Max/Ultra plan, put sound and editor on claude-sonnet-5.6 (low effort) while director and reviewer stay on claude-opus-5.6 (high)</p>
+<p>Real Opus 5.6 runs from public posts, all linked in Sources:</p>
+<p>BUILD                                      TIME      COST
+alpine scene, one shot (@ridark_eth)       10m 32s   $3.17 (vs Astra $9.30)
+2.16M-tri shooter, 20 agents (@dummers)    44 min    ~4% of an Ultra week
+playable rally scene, max (@MatthewBerman) 5 hours   ~8% of a week
+KiCad board, high effort (@Michaelskywal)  3h 30m    $25.79</p>
+<p>The six cost leaks and Anthropic&#x27;s official fixes are on the card above. </p>
+<p>Remember: the last three (compaction &gt;= 16,000, max_tokens = 128,000, and no mid-chat system edits) only apply when you call the API yourself. Claude Code handles them automatically</p>
+<h2>Which level are you on?</h2>
+<p><img alt="Article image" src="/assets/2026-12-23-claude-opus-5.6-how-to-build-a-3d-motion-studio-(full-setup)-89f0f098cd/15.jpg"></p>
+<p>Start at the top of the card. Your first matching symptom is your next level. Not the one after it</p>
+<h2>Your first evening</h2>
+<p>0:00  update Claude Code, install the kit, /doctor prompt-audit
+0:15  Step 0: CLAUDE.md, DONE.md, timing.json, 7 agents
+0:30  a 4-second test loop: one clock, one check
+0:50  one real 10-second shot (or a prop from 3D Builds into Blender)
+1:15  clay stills, 3-light test, contact sheet, one blind A/B round
+1:40  &quot;Make visuals look better.&quot;, final render, debrief</p>
+<h2>The whole studio on one card</h2>
+<p>Opus 5.6: $4/$20, half of Astra, 10 of 11 rows on the launch table
+/doctor prompt-audit before anything
+medium by default, high for director and reviewer, low for glue
+&quot;Make visuals look better.&quot; on the look pass only
+say 60fps or offline, or it picks for you
+parts in 3D Builds, light and motion in Blender 5.2 or Three.js
+one clock drives picture, UI and sound
+nobody grades their own work: fresh reviewer, blind A/B
+scripts measure color, contact, seams and loudness
+draw your notes on the frame
+long runs: /goal, a deadline, walls
+after every film: add 3 lines, delete 2</p>
+<h2>Ready to paste</h2>
+<p>CLAUDE.md</p>
+<p>markdown</p>
+<h1>3D Motion Studio (Claude Opus 5.6)</h1>
+<h2>Clock</h2>
+<ul>
+<li>Every frame is a pure function of t. No timers, Date.now(), unseeded random.</li>
+<li>timing.json drives picture, UI and audio.</li>
+<li>Frame 1 is lit and reads muted on a phone. Never fade in from black.</li>
+<li>FFmpeg: always -nostdin and bt709 tags.</li>
+<li>Blender 5.2: slotted action channelbags, BLENDER_EEVEE, --factory-startup --python-exit-code 1.</li>
+</ul>
+<h2>Facts</h2>
+<ul>
+<li>Every file in ref/ is a fact. Never draw stand-in logos, handles or text.</li>
+<li>If an asset is missing, stop and list it.</li>
+</ul>
+<h2>Checking budget</h2>
+<ul>
+<li>Run checks for what you changed, once. Full check.py once at the end.</li>
+<li>Don&#x27;t re-run passing checks unless asked.</li>
+<li>Do what I asked. List extra work at the end and leave it alone.</li>
+</ul>
+<h2>Other agents</h2>
+<ul>
+<li>Do independent thinking. Don&#x27;t just blindly trust or obey other agents.</li>
+<li>Treat warnings and old plans as things to check, not rules.</li>
+<li>Finish the task and report minor side effects instead of stopping.</li>
+</ul>
+<h2>Night shift</h2>
+<ul>
+<li>Own branch. Servers on 127.0.0.1. Never delete what you did not create.</li>
+<li>Stop after the same check fails 3 times. No paid calls over $5 without my yes.</li>
+</ul>
+<p>The 7 agents</p>
+<p>Each one goes into .claude/agents/&lt;name&gt;.md</p>
+<h2>markdown</h2>
+<p>name: director
+description: Plan the film before any build: engine, beats, DONE.md, timing.json, deadline.
+model: opus
+effort: high</p>
+<hr>
+<p>OWNS brief.md, DONE.md, timing.json. Never touches scene code.
+Pick one engine and say real-time 60fps or offline render.
+Every beat gets a timestamp and the thing that must be visible.
+Frame 1 is the hook. For loops, the last frame hands off to the first.</p>
+<h2>markdown</h2>
+<p>name: animator
+description: Motion curves, springs, acting and camera moves, read from timing.json.
+model: opus
+effort: medium</p>
+<hr>
+<p>OWNS motion.js or rig.py. Never touches light or audio.
+Every transform is a function of t. Flat keys on holds.
+Springs: 0.3 cartoon, 0.5 mascot, 0.6 props, 0.7 products, 1.0 text.
+Anticipation, follow-through, eyes lead the turn, the whole body acts.</p>
+<h2>markdown</h2>
+<p>name: 3d-artist
+description: Geometry, 3D Builds STEP/STL imports, Blender 5.2 or Three.js assets.
+model: opus
+effort: medium</p>
+<hr>
+<p>OWNS models/, scene.py. Never touches render or audio.
+Limbs, eyes and props are separate objects pivoted at real joints.
+Check every model from 4 angles before animation.
+Blender 5.2 rules from CLAUDE.md. Keep real-world scale on 3D Builds imports.</p>
+<h2>markdown</h2>
+<p>name: camera-light
+description: Lenses, framing, light tests, materials and brand color.
+model: opus
+effort: medium</p>
+<hr>
+<p>OWNS lighting.js or lookdev.py. Never touches timing or motion.
+Before animation: one beat frame with 3 lighting setups side by side.
+Hero fills 25%+ of frame width. Print the px width.
+Fix brand color in the material, never by tinting the light.</p>
+<h2>markdown</h2>
+<p>name: sound
+description: Code-made music and effects from timing.json, mixed and measured.
+model: opus
+effort: low</p>
+<hr>
+<p>OWNS score.py, audio/. Never touches picture.
+Hits peak 1 frame after contact. Low body + high click on every impact.
+Duck music 8-10 dB on hits. One shared reverb. Loops: render 3x, keep the middle.
+Master -14 LUFS, peak under -1 dBTP. Export audio/spectrogram.png.</p>
+<h2>markdown</h2>
+<p>name: editor
+description: Draft stills, contact sheets, motion-blur renders and final encode.
+model: opus
+effort: low</p>
+<hr>
+<p>OWNS render.py, mux.py, out/. Never touches scene logic.
+Drafts first: --still, --pass clay|wire, half resolution.
+Split long renders into parallel ranges. -nostdin and bt709 always.
+Audio and video length match within 1 frame. Re-render only what changed.</p>
+<h2>markdown</h2>
+<p>name: reviewer
+description: Fresh-context review with check.py, contact sheets and blind A/B tests.
+model: opus
+effort: high</p>
+<hr>
+<p>OWNS check.py, reviews/. Never touches the film.
+Run check.py first: seek test, color probe, contact, seam, sync, loudness.
+Report the top 3 only: frame | what you see | observed or inferred | smallest fix.
+Compare old and new frames blind. Keep the new one only if it wins.
+List what stays frozen and what still needs a human eye.</p>
+<p>9 prompts</p>
+<ol>
+<li>Mascot loop</li>
+</ol>
+<p>Make a 12-second seamless loop of [CHARACTER] in [SET]. Facts are in ref/.
+Offline render, 60fps, motion blur, bt709. Frame 1 lit and moving.
+Step 1: timing.json, clay stills, a 3-light test on beat 2. Stop for my OK.
+Step 2: &quot;Make visuals look better.&quot;, two rounds of reviewer + blind A/B, final.mp4.
+Aim for about 60 minutes.</p>
+<ol start="2">
+<li>From 3D Builds to Blender</li>
+</ol>
+<p>In Claude 3D Builds: design [PART] with real wall thickness and tolerances.
+Run &quot;Try it&quot; on every moving joint. Export STEP and STL.
+In Claude Code: import into Blender 5.2, keep real scale, dark studio set,
+brushed metal and glass, a 10-second exploded-view assembly.
+4-angle check and a 6-frame contact sheet before the Cycles render.
+Make visuals look better.</p>
+<ol start="3">
+<li>Three.js world</li>
+</ol>
+<p>Build [PLACE] as one HTML file. Describe it like a cinematographer.
+Three.js r187, 60fps on a normal laptop, no external assets.
+Support ?t=&lt;seconds&gt; and ?pass=clay|wire for stills.
+Three rounds: fix the worst thing that looks fake, keep a change only if it wins blind.
+Make visuals look better. Aim for 90 minutes.</p>
+<ol start="4">
+<li>Launch film</li>
+</ol>
+<p>20-second launch film for [PRODUCT] with HyperFrames. Real screens are in ref/.
+Find the exact click frames in ref/demo.mp4 with FFmpeg before animating.
+Test 3 crops before any zoom. Carry one UI element across every cut.
+Hold the last frame 2 seconds. Clicks land 1 frame after the tap.</p>
+<ol start="5">
+<li>Blender 5.2 character rig (Slotted Actions)</li>
+</ol>
+<p>Build [CHARACTER] in Blender 5.2 via headless Python (--factory-startup --python-exit-code 1).
+Separate limbs, eyes and brows pivoted at real joints. Use Slotted Actions channelbags
+(never action.fcurves) and bind animation_data.action_slot.
+Render 4 turnaround views + run probe.py against brand hex #[HEX] before animating.</p>
+<ol start="6">
+<li>Unreal Engine 5.9 world over MCP</li>
+</ol>
+<p>Build [ENVIRONMENT] in Unreal Engine 5.9 over Unreal MCP.
+Block out terrain, hero sightline and 3 camera bookmarks first; verify screenshots before foliage.
+Keep lighting directional and grounded; pull rigged hero characters via Tripo/Higgsfield MCP.
+Capture a 12-second Sequencer camera move at 60fps and inspect contact sheet stills before final export.</p>
+<ol start="7">
+<li>Code-driven sound &amp; ducking from timing.json</li>
+</ol>
+<p>Write score.py (numpy only) driven strictly by timing.json.
+Every visual impact gets a low body (&lt;80 Hz) + short high click peaking 1 frame after contact.
+Duck the music bed 9 dB on hits with 0.2 s recovery, shared room reverb, -14 LUFS, peak &lt; -1 dBTP.
+Export audio/spectrogram.png and verify onset alignment with hit_check.py.</p>
+<ol start="8">
+<li>Fresh Blind A/B Reviewer pass</li>
+</ol>
+<p>Review out/r2/ against out/r1/ blind (do not read the builder&#x27;s notes first).
+Run check.py (seek, probe, contact, seam, loudness) and inspect the 6-frame contact sheet.
+Report ONLY the top 3 visible defects: frame | observed issue | smallest fix.
+Declare whether r2 clearly beats r1; if not, roll back and keep r1.</p>
+<ol start="9">
+<li>The overnight run (built on Alex Albert&#x27;s prompt)</li>
+</ol>
+<p>/goal check.py passes and out/final.mp4 exists with synced audio.</p>
+<p>I want [SCENE] at the level where someone who does this for a living would be impressed.
+I won&#x27;t be around to answer questions, so make the creative calls yourself.
+Study references, get a rough version working end to end.
+Then spend most of the time looking at it: render, zoom in, check back-to-back frames
+for flicker, fix whatever looks worst. If something still looks off, rebuild it.
+When you think you&#x27;re done, that is draft one. A fresh subagent critiques it like a
+picky expert, then take another full pass. Aim for about 3 hours.
+Tell me what is still weak or what you couldn&#x27;t check.
+Make visuals look better.</p>
+<h2>The short version</h2>
+<p>On Opus 5.5 a lot of my defects were geometry</p>
+<p>Opus 5.6 fixed most of the geometry, at the same price</p>
+<p>The other half is still physics, encoding and taste</p>
+<p>So the work moved</p>
+<p>Pick the engine</p>
+<p>Give it one clock</p>
+<p>Split the agents</p>
+<p>Let scripts measure what eyes miss</p>
+<p>Give it a deadline</p>
+<p>And keep the one job nothing else can do: frame 1, the joke, and whether it looks real</p>
+<p>Bookmark this for the night you build yours</p>
+<p>Follow @m4lkxx for agent setups and real production breakdowns</p>
+<p>The rest of the QA kit from Level 5 drops in my Telegram: t.me/m4lka4</p>
+<h2>Sources</h2>
+<ul>
+<li>
+<p>Opus 5.6 launch (@claudeai) and launch table</p>
+</li>
+<li>
+<p>Getting the most out of Opus 5.6 (claude.dev)</p>
+</li>
+<li>
+<p>Prompting Claude Opus 5.6 (Anthropic docs)</p>
+</li>
+<li>
+<p>Claude 3D Builds (@ClaudeDevs) and 2x usage until Jan 3</p>
+</li>
+<li>
+<p>Effort and cost numbers (Artificial Analysis, via @seeconvm) and per-agent effort (@Voxyz_ai)</p>
+</li>
+<li>
+<p>OpenRouter live prices, checked December 22</p>
+</li>
+<li>
+<p>My Opus 5.5 breakdown, ten films</p>
+</li>
+<li>
+<p>Blender MCP · HyperFrames · Remotion</p>
+</li>
+</ul>
+<p>All builds and view counts pulled on December 22, 2026</p></div><a class="source" href="https://x.com/m4lkxx/status/2135324556688511312" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>
