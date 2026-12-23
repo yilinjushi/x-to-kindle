@@ -43,6 +43,22 @@ TRACKING_QUERY_PREFIXES = ("utm_", "fbclid", "gclid", "igshid", "mc_", "ref")
 SEND_EMAIL_SCRIPT = Path(__file__).resolve().parent / "send_email.py"
 WEB_OUTDIR = OUTDIR / "web"
 
+# Below this, extraction almost certainly got a notice or a fragment, not the article.
+MIN_WEB_TEXT_CHARS = 500
+CHALLENGE_WAIT_SECONDS = 30
+# Bot-check and login walls are short; long articles may legitimately mention these phrases.
+BLOCK_PAGE_MAX_CHARS = 2000
+BLOCK_PAGE_PATTERN = re.compile(
+    r"just a moment|attention required|performing security verification|verify(ing)? you are (not a bot|human)"
+    r"|protect against malicious bots|enable javascript and cookies|access denied"
+    r"|环境异常|完成验证后即可继续访问|人机验证|安全验证",
+    re.IGNORECASE,
+)
+
+
+class ContentError(RuntimeError):
+    """The fetched page does not contain the article."""
+
 
 def normalize_url(url: str) -> str:
     parsed = urlparse(url.strip())
@@ -84,7 +100,9 @@ def fetch_html(url: str) -> str:
             timeout=30,
         )
         response.raise_for_status()
-        response.encoding = response.encoding or response.apparent_encoding
+        if "charset" not in response.headers.get("content-type", "").lower():
+            # requests assumes ISO-8859-1 here, which garbles UTF-8 pages.
+            response.encoding = response.apparent_encoding
         return response.text
     except requests.HTTPError as exc:
         status_code = exc.response.status_code if exc.response is not None else None
@@ -118,25 +136,14 @@ def fetch_html_with_playwright(url: str) -> str:
         context = browser.new_context(user_agent=USER_AGENT)
         page = context.new_page()
         _playwright_goto(page, url)
+        for _ in range(CHALLENGE_WAIT_SECONDS):
+            if not BLOCK_PAGE_PATTERN.search(page.title()):
+                break
+            page.wait_for_timeout(1000)
         html = page.content()
         context.close()
         browser.close()
         return html
-
-
-def fetch_pdf_with_playwright(url: str) -> Path:
-    WEB_OUTDIR.mkdir(parents=True, exist_ok=True)
-    url_digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:10]
-    output_path = WEB_OUTDIR / f"article-{url_digest}.pdf"
-    with sync_playwright() as p:
-        browser = p.chromium.launch(**_playwright_launch_kwargs())
-        context = browser.new_context(user_agent=USER_AGENT)
-        page = context.new_page()
-        _playwright_goto(page, url)
-        page.pdf(path=str(output_path), format="A4", print_background=False)
-        context.close()
-        browser.close()
-    return output_path
 
 
 def extract_article(html: str, fallback_title: str | None = None) -> tuple[str, list[str]]:
@@ -164,6 +171,32 @@ def extract_article(html: str, fallback_title: str | None = None) -> tuple[str, 
         ]
 
     return title.strip(), paragraphs
+
+
+def content_problem(title: str, paragraphs: list[str]) -> str | None:
+    """Say why this is not the article body, or None if it looks fine."""
+    text = " ".join(paragraphs)
+    if len(text) < BLOCK_PAGE_MAX_CHARS and BLOCK_PAGE_PATTERN.search(f"{title} {text}"):
+        return "bot-check or blocked page"
+    total_chars = sum(len(p) for p in paragraphs)
+    if total_chars < MIN_WEB_TEXT_CHARS:
+        return f"only {total_chars} chars extracted (minimum {MIN_WEB_TEXT_CHARS})"
+    return None
+
+
+def fetch_article(url: str, fallback_title: str | None = None) -> tuple[str, list[str], str]:
+    """Return title, paragraphs and HTML; raise ContentError if the article can't be read."""
+    html = fetch_html(url)
+    title, paragraphs = extract_article(html, fallback_title)
+    problem = content_problem(title, paragraphs)
+    if problem:
+        print(f"Direct result rejected ({problem}); retrying in a browser...")
+        html = fetch_html_with_playwright(url)
+        title, paragraphs = extract_article(html, fallback_title)
+        problem = content_problem(title, paragraphs)
+    if problem:
+        raise ContentError(problem)
+    return title, paragraphs, html
 
 
 def extract_image_urls(html: str, base_url: str) -> list[str]:
@@ -243,34 +276,29 @@ def main() -> None:
         print("SKIP: this web article was already sent before.")
         return
 
-    html = fetch_html(args.url)
-    title, paragraphs = extract_article(html, args.title or None)
+    try:
+        title, paragraphs, html = fetch_article(args.url, args.title or None)
+    except ContentError as exc:
+        print(f"::error::Article not readable, nothing sent or archived: {normalized_url} ({exc})")
+        sys.exit(1)
     image_urls = extract_image_urls(html, normalized_url)
 
-    if paragraphs:
-        WEB_OUTDIR.mkdir(parents=True, exist_ok=True)
-        url_digest = hashlib.sha1(normalized_url.encode("utf-8")).hexdigest()[:10]
-        filename = f"{title_to_filename(title)}-{url_digest}.docx"
-        output_path = WEB_OUTDIR / filename
-        build_docx(title, normalized_url, paragraphs, output_path)
-        total_chars = sum(len(p) for p in paragraphs)
-        print(f"Prepared {len(paragraphs)} paragraph(s), {total_chars} chars")
+    WEB_OUTDIR.mkdir(parents=True, exist_ok=True)
+    url_digest = hashlib.sha1(normalized_url.encode("utf-8")).hexdigest()[:10]
+    output_path = WEB_OUTDIR / f"{title_to_filename(title)}-{url_digest}.docx"
+    build_docx(title, normalized_url, paragraphs, output_path)
+    total_chars = sum(len(p) for p in paragraphs)
+    print(f"Prepared {len(paragraphs)} paragraph(s), {total_chars} chars")
 
-        archive_path = save_article_archive(
-            url=normalized_url,
-            title=title,
-            text="\n\n".join(paragraphs),
-            source=args.source,
-            chars=total_chars,
-            image_urls=image_urls,
-        )
-        print(f"Archived: {archive_path}")
-    else:
-        print("Text extraction failed, falling back to PDF rendering...")
-        output_path = fetch_pdf_with_playwright(args.url)
-        title = args.title or urlparse(args.url).netloc
-        total_chars = 0
-        print(f"PDF rendered: {output_path}")
+    archive_path = save_article_archive(
+        url=normalized_url,
+        title=title,
+        text="\n\n".join(paragraphs),
+        source=args.source,
+        chars=total_chars,
+        image_urls=image_urls,
+    )
+    print(f"Archived: {archive_path}")
 
     if send_docx(output_path, title, KINDLE_EMAIL):
         history[normalized_url] = {
