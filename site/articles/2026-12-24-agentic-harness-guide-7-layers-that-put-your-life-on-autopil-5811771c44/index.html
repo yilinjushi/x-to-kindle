@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agentic Harness Guide: 7 Layers That Put Your Life on Autopilot for $20 a Month [Full Links]">
+  <title>Agentic Harness Guide: 7 Layers That Put Your Life on Autopilot for $20 a Month [Full Links] · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">Mr. Buzzoni @Mr_Buzzoni · 2026-12-24</div><div class="prose"><h1>Agentic Harness Guide: 7 Layers That Put Your Life on Autopilot for $20 a Month [Full Links]</h1>
+<p>LangChain&#x27;s agent gained 13.7 points when only its harness changed. here is how to build one for Claude Code, layer by layer, with the hooks, settings and eval script I ran</p>
+<p>You hand Claude Code a task before lunch. When you come back there is a cheerful summary waiting: done, tests added, everything green. You run the tests yourself. Four fail, and two of them never ran.</p>
+<p>The next session it forgets the one rule you care about. The one after that, it edits a file you told it to leave alone. </p>
+<p>So you sit and watch it work, which is the exact thing you were trying to stop doing.</p>
+<p><img alt="Article image" src="/assets/2026-12-24-agentic-harness-guide-7-layers-that-put-your-life-on-autopil-5811771c44/01.jpg"></p>
+<p>A smarter model won&#x27;t fix this. LangChain kept its model fixed and moved its coding agent from 52.8 to 66.5 on Terminal Bench 2.0. Can Bölük changed one tool and took Grok Code Fast 1 from 6.7% to 68.3% on his edit benchmark. Same weights both times. Everything that moved sat around the model.</p>
+<p>If you want the next guide like this in your inbox, subscribe to my Substack, Buzzoni News: buzzoni.substack.com</p>
+<p>That layer around the model has a name now: the agentic harness. This is how to build one for Claude Code in seven layers, with every file included. I ran each script in a real Claude Code session on a test repo before it went into this article.</p>
+<h2>1/ WHAT AN AGENTIC HARNESS IS</h2>
+<p>Birgitta Böckeler of Thoughtworks put it in one line on Martin Fowler&#x27;s site: Agent = Model + Harness. The model is the weights. The harness is the rest of the system: the files it reads at startup, the tool list it picks from, the notes that outlast a reset, the folders and network it can reach, and whatever grades the output.</p>
+<p>She splits the harness into two kinds of parts.</p>
+<p>Guides steer before the agent acts. CLAUDE.md, skills, docs, the spec. They raise the odds that the first try is right.</p>
+<p>Sensors check after it acts. Tests, linters, type checks, a second agent reviewing the work. They catch what the guides missed. Tests and linters are cheap and give the same answer every time. An AI reviewer catches more, costs more and can be wrong, so you run it second.</p>
+<p>Mitchell Hashimoto, who builds the Ghostty terminal, describes the habit that grows a harness:</p>
+<p>&quot;anytime you find an agent makes a mistake, you take the time to engineer a solution such that the agent never makes that mistake again&quot;</p>
+<p>He does it in two forms: a line in AGENTS.md, or an actual program that blocks the mistake. That second form is where most of the gains below come from.</p>
+<h2>2/ SAME MODEL, DIFFERENT HARNESS</h2>
+<p>You can see the harness at work in any run where the model stayed the same and the score moved.</p>
+<p>Who</p>
+<p>What they changed</p>
+<p>Model</p>
+<p>Before -&gt; After</p>
+<p>LangChain</p>
+<p>prompt, tools, middleware</p>
+<p>gpt-5.2-codex, fixed</p>
+<p>52.8 -&gt; 66.5 on Terminal Bench 2.0</p>
+<p>Can Bölük (Stencil)</p>
+<p>only the edit tool</p>
+<p>Grok Code Fast 1</p>
+<p>6.7% -&gt; 68.3%</p>
+<p>Vercel, agent d0</p>
+<p>removed 80% of its tools</p>
+<p>Claude Opus 4.5</p>
+<p>80% -&gt; 100% success, 274.8s -&gt; 77.4s</p>
+<p>Anthropic</p>
+<p>tools as code files on disk</p>
+<p>example workflow</p>
+<p>150,000 -&gt; 2,000 tokens</p>
+<p>Google</p>
+<p>mini-SWE harness -&gt; Antigravity</p>
+<p>Gemini 4 Neon</p>
+<p>12.8% -&gt; 39.0% on SWE-sweep</p>
+<p>Bölük&#x27;s case is the cleanest. Across 16 models he swapped the edit format for one he calls hashline: every line the model reads comes back tagged with a 2-3 character hash, and the model edits by tag without retyping the old text. Average gain over the usual patch format: 15 points, with up to 61% fewer output tokens and no training at all.</p>
+<p>Read that table as a list of files somebody wrote once. Every run after that got the gain for free.</p>
+<p><img alt="Article image" src="/assets/2026-12-24-agentic-harness-guide-7-layers-that-put-your-life-on-autopil-5811771c44/02.png"></p>
+<h2>3/ FOUR TEAMS, FOUR SHAPES</h2>
+<p>The big teams built very different harnesses. Here is what each one looks like from the outside.</p>
+<ul>
+<li>OpenAI built it into the repository. Over five months, three engineers steering Codex landed about 1,500 PRs and close to a million lines of code: 3.5 PRs per engineer per day. </li>
+</ul>
+<p>Their AGENTS.md stays near 100 lines. OpenAI calls it the table of contents: it points into a docs/ folder that holds the actual knowledge. </p>
+<p>Architecture rules live in custom linters (written by Codex) and structural tests. Linters and CI jobs even check that the docs stay current.</p>
+<ul>
+<li>Stripe built a platform. Their agents, called minions, go from a Slack message to a pull request with no human in between. </li>
+</ul>
+<p>Over 1,300 merged PRs a week are minion-written and human-reviewed. Each run gets its own devbox in about 10 seconds, cut off from production and the internet. </p>
+<p>Their tool server holds nearly 500 MCP tools, and each agent sees only a small curated set. CI gets at most two rounds, because, in their words, &quot;CI runs cost tokens, compute, and time&quot;.</p>
+<ul>
+<li>Google built a night shift. In their Antigravity codelab, a first run without repo skills or a goal took about two hours, rewrote a public JSON schema nobody asked it to touch and ran 216 of 16,892 tests. </li>
+</ul>
+<p>The second run had skills in .agents/skills/ plus a /goal, ran 11 hours overnight with nobody watching, read 12 guideline files, ran all 16,892 tests and proposed 6 optimizations across 32 files. </p>
+<p>The maintainer kept 2 of them: 40% faster session preparation and 21% faster cold imports. Their summary: &quot;the agent explores, and the maintainer subtracts&quot;.</p>
+<ul>
+<li>Anthropic split the roles. A planner turns one sentence into a spec, a generator builds it, and an evaluator opens the result through Playwright and clicks around before it scores anything. </li>
+</ul>
+<p>Alone, the agent spent 20 minutes and $9 and shipped a game that didn&#x27;t work. The full harness took 6 hours and $200. A leaner second version ran 3 hours 50 minutes for $124.70.</p>
+<p>Four shapes, one pattern: every piece of it is a file the team wrote and can version.</p>
+<p><img alt="Article image" src="/assets/2026-12-24-agentic-harness-guide-7-layers-that-put-your-life-on-autopil-5811771c44/03.png"></p>
+<h2>4/ THE SEVEN LAYERS</h2>
+<p>You don&#x27;t need a platform team. In Claude Code the whole harness fits in a handful of files.</p>
+<h1></h1>
+<p>Layer</p>
+<p>Where it lives</p>
+<p>What it stops</p>
+<p>1</p>
+<p>finish line</p>
+<p>Stop hook</p>
+<p>&quot;done&quot; while tests are red</p>
+<p>2</p>
+<p>rulebook</p>
+<p>CLAUDE.md, lint rules</p>
+<p>the same mistake twice</p>
+<p>3</p>
+<p>tool menu</p>
+<p>MCP servers, error messages</p>
+<p>wrong tool, wasted context</p>
+<p>4</p>
+<p>memory</p>
+<p>PROGRESS.md, features.json, git</p>
+<p>starting from zero after a reset</p>
+<p>5</p>
+<p>fence</p>
+<p>settings.json, sandbox</p>
+<p>touching what it shouldn&#x27;t</p>
+<p>6</p>
+<p>checker</p>
+<p>verifier subagent</p>
+<p>the author grading itself</p>
+<p>7</p>
+<p>scoreboard</p>
+<p>evals/ folder</p>
+<p>guessing whether a change helped</p>
+<p><img alt="Article image" src="/assets/2026-12-24-agentic-harness-guide-7-layers-that-put-your-life-on-autopil-5811771c44/04.png"></p>
+<p>The examples use Claude Code, but the layers carry over. Codex reads its map from AGENTS.md, exactly the way OpenAI runs it. Antigravity keeps repo skills in .agents/skills/ and takes a /goal for long runs. The file names change, the seven jobs stay the same.</p>
+<h2>5/ LAYER 1: THE FINISH LINE</h2>
+<p>By default the agent decides when it&#x27;s finished. That&#x27;s the root of &quot;done, all green&quot;.</p>
+<p>Write &quot;done&quot; as one line before you start. In CLAUDE.md: done means npm test passes and npm run dev boots. Anything vaguer gets interpreted generously.</p>
+<p>Then make Claude Code enforce it. A Stop hook runs every time Claude tries to end its turn. If the hook exits with code 2, Claude keeps working and reads whatever the hook printed to stderr. So the hook runs your tests and hands the failures back:</p>
+<p>bash</p>
+<h1>!/usr/bin/env bash</h1>
+<h1>.claude/hooks/stop-gate.sh</h1>
+<h1>Stop hook: Claude can&#x27;t call it done while the tests are red.</h1>
+<p>input=$(cat)
+sid=$(jq -r &#x27;.session_id&#x27; &lt;&lt;&lt;&quot;$input&quot;)
+tries_file=&quot;/tmp/stop-gate-$sid&quot;
+cd &quot;$CLAUDE_PROJECT_DIR&quot; || exit 0</p>
+<p>if out=$(npm test --silent 2&gt;&amp;1); then
+  rm -f &quot;$tries_file&quot;
+  exit 0                          # green: let it finish
+fi</p>
+<p>tries=$(( $(cat &quot;$tries_file&quot; 2&gt;/dev/null || echo 0) + 1 ))
+echo &quot;$tries&quot; &gt; &quot;$tries_file&quot;
+if [ &quot;$tries&quot; -gt 3 ]; then       # three rounds, then a human looks
+  rm -f &quot;$tries_file&quot;
+  exit 0
+fi</p>
+<p>echo &quot;Tests still fail (round $tries of 3). Fix them before you finish:&quot; &gt;&amp;2
+echo &quot;${out:-npm test failed with no output. Run it to see why.}&quot; | tail -n 30 &gt;&amp;2
+exit 2                            # exit 2 = keep working</p>
+<p>Cap the rounds. LangChain found &quot;doom loops&quot; in their traces: the agent making the same edit 10+ times in a row. They added middleware that spots the loop and tells the agent to step back. Stripe caps CI at two rounds. My gate gives three, then stops and leaves the call to you.</p>
+<p>In my test run the gate sent Claude back three times on a test it couldn&#x27;t fix, then let it stop. That&#x27;s the behavior you want: a hard ceiling on spend, and a red flag you see.</p>
+<p>Not worth it yet if: the project has no tests. Write three first. The gate needs something to run.</p>
+<h2>6/ LAYER 2: THE RULEBOOK</h2>
+<p>A 600-line CLAUDE.md reads like a terms-of-service page: the model gets the gist and misses the clause you needed. OpenAI keeps theirs near 100 lines and points it at real docs. Claude Code even caps its own notes: auto memory loads the first 200 lines (or 25 KB) of MEMORY.md at startup, so a 600-line MEMORY.md is mostly dead weight.</p>
+<p>Make CLAUDE.md a map:</p>
+<p>markdown</p>
+<h1>CLAUDE.md (keep under 100 lines)</h1>
+<h2>Done means</h2>
+<ul>
+<li><code>npm test</code> passes and <code>npm run dev</code> boots. Nothing else counts.</li>
+</ul>
+<h2>Before you start</h2>
+<ul>
+<li>Read PROGRESS.md, then take the first feature in features.json with &quot;passes&quot;: false.</li>
+</ul>
+<h2>After each working change</h2>
+<ul>
+<li>Commit with a real message. Update PROGRESS.md.</li>
+</ul>
+<h2>Where things are</h2>
+<ul>
+<li>docs/architecture.md: layers and what may import what</li>
+<li>docs/api.md: the public API (fixed, ask before changing)</li>
+<li>docs/testing.md: how to run and write tests</li>
+</ul>
+<h2>Never</h2>
+<ul>
+<li>Edit SPEC.md, .env or anything in secrets/</li>
+<li>Push to main</li>
+</ul>
+<p>Turn repeat mistakes into code. A sentence in CLAUDE.md is a request. A failing lint rule is a wall. When Claude imports the database layer from the UI for the second time, write the lint rule, the structural test or the hook that fails the build, and delete the sentence. That&#x27;s Hashimoto&#x27;s second form, and it&#x27;s how OpenAI holds a million lines to one architecture.</p>
+<p>Not worth it yet if: it&#x27;s a one-off script you&#x27;ll delete tomorrow.</p>
+<h2>7/ LAYER 3: THE TOOL MENU</h2>
+<p>All Claude knows about your tools is their descriptions, and every connected MCP server pushes its whole list into context on every turn.</p>
+<p>Vercel learned this the expensive way. Their data agent d0 had months of specialized tools. They removed 80% of them and kept two: run a command in a sandbox file system, and run SQL.</p>
+<p>Answers came back in 77.4 seconds, down from 274.8, with 37% fewer tokens, about 7 steps where it used to take 12, and success up from 80% to 100%.</p>
+<p>Stripe does the same with a curated subset per agent. Anthropic went further and put tools on disk as code files the agent opens on demand. In their example workflow that cut 150,000 tokens of tool definitions to 2,000.</p>
+<p>Do three things this week:</p>
+<ol>
+<li>List what&#x27;s connected and cut every server your last ten sessions never touched:</li>
+</ol>
+<p>bash
+claude mcp list
+claude mcp remove &lt;server-name&gt;</p>
+<ol start="2">
+<li>Rewrite the errors your scripts print. The model reads them, so write them for the model:</li>
+</ol>
+<h1>before</h1>
+<p>Error: invalid request</p>
+<h1>after</h1>
+<p>orders.create failed: field &quot;customer_id&quot; is missing.
+Valid example: {&quot;customer_id&quot;: &quot;cus_123&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;A1&quot;, &quot;qty&quot;: 2}]}
+Next step: run <code>npm run fixtures</code> to print a test customer id.</p>
+<ol start="3">
+<li>When a model keeps fumbling one tool, change the tool before you change the model. Bölük&#x27;s 6.7% -&gt; 68.3% came from the edit format alone.</li>
+</ol>
+<p>Not worth it yet if: Claude Code has zero MCP servers connected and only its stock tools.</p>
+<h2>8/ LAYER 4: MEMORY THAT SURVIVES A RESET</h2>
+<p>The context window fills, Claude Code compacts it, the session ends, the laptop closes. Anything that existed only in the conversation doesn&#x27;t come back.</p>
+<p>Anthropic&#x27;s harness for long runs starts with an initializer agent. It writes an init script, a progress log and a first git commit. Then it expands the task into a JSON list of features (over 200 in their example), every one marked failing. Later agents may change one thing in that file: the passes field.</p>
+<p>json
+[
+  {
+    &quot;category&quot;: &quot;orders&quot;,
+    &quot;description&quot;: &quot;POST /orders without an id returns 400 with a message&quot;,
+    &quot;steps&quot;: [&quot;Send the request without id&quot;, &quot;Check the status is 400&quot;, &quot;Check the message names the field&quot;],
+    &quot;passes&quot;: false
+  }
+]</p>
+<p>Manus, which runs around 50 tool calls per task, does the same trick at small scale: the agent keeps rewriting a todo.md, so the goal stays at the end of the context where the model pays most attention. Their input to output ratio is about 100:1, so what sits in context is most of the bill.</p>
+<p>The files I use:</p>
+<ul>
+<li>
+<p>SPEC.md. The target, in your words. The agent reads it and can&#x27;t change it (layer 5 enforces that).</p>
+</li>
+<li>
+<p>PROGRESS.md. A running log: finished, in progress, dead ends. The first file a new session opens.</p>
+</li>
+<li>
+<p>features.json. The list above. One boolean per feature, flipped only by a passing check.</p>
+</li>
+<li>
+<p>RULES.md. The short list that has to outlive every summary: the prod database is off limits, keys stay out of git, the public API stays as it is.</p>
+</li>
+<li>
+<p>git. A commit each time something works, with a message that says what. A bad hour of agent work costs one git revert.</p>
+</li>
+</ul>
+<p>Re-inject the rules after every reset. A SessionStart hook prints files into context. The compact matcher fires right after compaction, so the rules come back each time the history gets summarized:</p>
+<p>json
+&quot;SessionStart&quot;: [{
+  &quot;matcher&quot;: &quot;startup|resume|clear|compact&quot;,
+  &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;,
+    &quot;command&quot;: &quot;cat \&quot;$CLAUDE_PROJECT_DIR\&quot;/RULES.md \&quot;$CLAUDE_PROJECT_DIR\&quot;/PROGRESS.md 2&gt;/dev/null; true&quot; }]
+}]</p>
+<p>In my test session the rules were in context before I typed the first prompt.</p>
+<p>Not worth it yet if: your tasks finish in one sitting.</p>
+<p><img alt="Article image" src="/assets/2026-12-24-agentic-harness-guide-7-layers-that-put-your-life-on-autopil-5811771c44/05.png"></p>
+<h2>9/ LAYER 5: THE FENCE</h2>
+<p>Claude Code runs as you. Same SSH keys, same logged-in CLIs, same network. A README with a hidden instruction, read at the wrong moment, can turn that access against you.</p>
+<p>Claude Code gives you two fences: permission rules for its own tools, and an OS sandbox (Seatbelt on macOS, bubblewrap on Linux) that also covers every process a command spawns.</p>
+<p>Inside Anthropic, sandboxing removed 84% of permission prompts. That&#x27;s the part that makes it stick: fewer clicks, more safety.</p>
+<p>The full .claude/settings.json I tested, with all the hooks from this article:</p>
+<p>json
+{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [&quot;Bash(npm run <em>)&quot;, &quot;Bash(npm test </em>)&quot;, &quot;Bash(git diff <em>)&quot;, &quot;Bash(git commit </em>)&quot;],
+    &quot;ask&quot;: [&quot;Bash(git push <em>)&quot;],
+    &quot;deny&quot;: [&quot;Read(./.env)&quot;, &quot;Read(./secrets/</em><em>)&quot;, &quot;Bash(rm -rf </em>)&quot;]
+  },
+  &quot;sandbox&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;network&quot;: { &quot;allowedDomains&quot;: [&quot;registry.npmjs.org&quot;, &quot;github.com&quot;] },
+    &quot;failIfUnavailable&quot;: true,
+    &quot;allowUnsandboxedCommands&quot;: false,
+    &quot;filesystem&quot;: { &quot;denyWrite&quot;: [&quot;./SPEC.md&quot;, &quot;./.env&quot;, &quot;./secrets&quot;] }
+  },
+  &quot;hooks&quot;: {
+    &quot;SessionStart&quot;: [{ &quot;matcher&quot;: &quot;startup|resume|clear|compact&quot;,
+      &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;cat \&quot;$CLAUDE_PROJECT_DIR\&quot;/RULES.md \&quot;$CLAUDE_PROJECT_DIR\&quot;/PROGRESS.md 2&gt;/dev/null; true&quot; }] }],
+    &quot;PreToolUse&quot;: [{ &quot;matcher&quot;: &quot;Edit|Write&quot;,
+      &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/guard-files.sh&quot; }] }],
+    &quot;Stop&quot;: [{ &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/stop-gate.sh&quot; }] }]
+  }
+}</p>
+<p>And the guard that keeps the spec and secrets read-only for the agent:</p>
+<p>bash</p>
+<h1>!/usr/bin/env bash</h1>
+<h1>.claude/hooks/guard-files.sh</h1>
+<h1>PreToolUse hook on Edit|Write: the agent reads these files, only you change them.</h1>
+<p>file=$(jq -r &#x27;.tool_input.file_path // empty&#x27;)
+case &quot;$file&quot; in
+  <em>SPEC.md|</em>.env|<em>/secrets/</em>)
+    echo &quot;Blocked: $file is read-only for the agent. Ask the user.&quot; &gt;&amp;2
+    exit 2 ;;
+esac
+exit 0</p>
+<p>Five details that decide whether the fence holds:</p>
+<ul>
+<li>
+<p>Deny beats ask, ask beats allow. Put the dangerous patterns in deny.</p>
+</li>
+<li>
+<p>Keep failIfUnavailable: true. Without it, a machine where the sandbox can&#x27;t start runs the commands with no sandbox at all.</p>
+</li>
+<li>
+<p>The guard covers Edit and Write. Shell commands go through the sandbox, so the same paths sit in denyWrite. In my test, echo hacked &gt;&gt; SPEC.md came back with &quot;operation not permitted&quot;.</p>
+</li>
+<li>
+<p>allowedDomains covers shell commands only. WebFetch and the Read tool follow permission rules, which is why .env sits in the deny list above.</p>
+</li>
+<li>
+<p>Project allow rules apply only after you accept the workspace trust dialog. A headless claude -p in an untrusted folder logs it plainly: mine printed &quot;Ignoring 4 permissions.allow entries from .claude/settings.json: this workspace has not been trusted&quot;, so scripts pass --allowedTools themselves.</p>
+</li>
+</ul>
+<p>Not worth it yet if: you approve every action by hand and never leave the laptop. The day you walk away, it is.</p>
+<p><img alt="Article image" src="/assets/2026-12-24-agentic-harness-guide-7-layers-that-put-your-life-on-autopil-5811771c44/06.png"></p>
+<h2>10/ LAYER 6: THE CHECKER</h2>
+<p>Ask Claude to review the code it just wrote and it will mostly agree with itself. Anthropic saw it directly: agents asked to grade their own work praise it. Their fix was a separate evaluator with Playwright that clicked through the live app before scoring.</p>
+<p>In Claude Code that&#x27;s a subagent with a fresh context and a narrow job:</p>
+<h2>markdown</h2>
+<p>name: verifier
+description: Checks finished work with fresh eyes. Use after any task that claims to be done, before reporting success.
+tools: Read, Grep, Glob, Bash
+model: sonnet</p>
+<hr>
+<p>You did not write this code. Your job is to find out whether it works.
+1. Read SPEC.md and the entry for this feature in features.json.
+2. Run it: the test suite, then the app or the command the step is about. Reading the diff is not enough.
+3. Try the case the author probably skipped: empty input, a missing id, a second run.
+4. Answer in three lines: PASS or FAIL / what you ran / the first thing that broke, with the exact error
+Do not fix anything. Report only.</p>
+<p>Save it as .claude/agents/verifier.md and add one line to CLAUDE.md: before you report a task as done, run the verifier subagent on it. It gets no Edit or Write tool and its prompt says report only, so the fix stays with the main session.</p>
+<p>Run the checks in this order and the bill stays small. Tests and linters go first, in the Stop gate, for almost nothing.</p>
+<p>The verifier runs second and catches what tests don&#x27;t cover. LangChain adds a third trick: a checklist step right before the agent declares completion, plus warnings as it nears its time budget.</p>
+<p>Not worth it yet if: the change is small enough that you read the whole diff in two minutes.</p>
+<h2>11/ LAYER 7: THE SCOREBOARD</h2>
+<p>Every layer above is a guess until you measure it. Change CLAUDE.md, add a tool, swap a model: did it help? A single pass proves little, because the same prompt can pass at 10am and fail at 11.</p>
+<p>LangChain&#x27;s loop is simple. Run the eval set, have a Trace Analyzer skill read the failed runs, change one knob, run again. That&#x27;s how 52.8 became 66.5.</p>
+<p>Start with 20 real tasks from your repo that an agent once got wrong:</p>
+<p>json
+[
+  { &quot;id&quot;: &quot;orders-missing-id&quot;,
+    &quot;prompt&quot;: &quot;POST /orders without an id crashes the server. Make it return 400 with a clear message.&quot;,
+    &quot;check&quot;: &quot;npm test --silent -- orders&quot; },
+  { &quot;id&quot;: &quot;csv-export-dates&quot;,
+    &quot;prompt&quot;: &quot;CSV export writes dates in the server&#x27;s local time. Write them in UTC.&quot;,
+    &quot;check&quot;: &quot;npm test --silent -- export&quot; }
+]</p>
+<p>Then run each task three times, each run in a throwaway git worktree, and count a task as passed only if all three pass:</p>
+<p>bash</p>
+<h1>!/usr/bin/env bash</h1>
+<h1>evals/run.sh</h1>
+<h1>Every task 3 times, each in a throwaway git worktree. A task passes only if all 3 runs pass.</h1>
+<p>cd &quot;$(git rev-parse --show-toplevel)&quot; || exit 1
+jq -c &#x27;.[]&#x27; evals/tasks.json | while read -r task; do
+  id=$(jq -r .id &lt;&lt;&lt;&quot;$task&quot;); prompt=$(jq -r .prompt &lt;&lt;&lt;&quot;$task&quot;); check=$(jq -r .check &lt;&lt;&lt;&quot;$task&quot;)
+  result=PASS
+  for run in 1 2 3; do
+    dir=&quot;$(mktemp -d)/wt&quot;
+    git worktree add --detach &quot;$dir&quot; HEAD &gt;/dev/null 2&gt;&amp;1
+    ( cd &quot;$dir&quot; || exit 1
+      npm ci --silent &gt;/dev/null 2&gt;&amp;1                 # your install step
+      claude -p &quot;$prompt&quot; --permission-mode acceptEdits --allowedTools &quot;Bash(npm test *)&quot; &lt;/dev/null &gt;/dev/null 2&gt;&amp;1
+      bash -c &quot;$check&quot; &gt;/dev/null 2&gt;&amp;1 ) || result=FAIL
+    git worktree remove --force &quot;$dir&quot; 2&gt;/dev/null
+  done
+  echo &quot;$id: $result&quot;
+done</p>
+<p>If a task passes three times out of four, the chance it passes three runs straight is 0.75 x 0.75 x 0.75, about 42%. Unattended work lives at that second number. On my test repo one task took 48 seconds for all three real runs.</p>
+<p>Not worth it yet if: you haven&#x27;t seen the same failure twice. Collect failures first. They are the eval set.</p>
+<h2>12/ WHAT IT COSTS AND WHAT IT PAYS</h2>
+<p>Layer</p>
+<p>What it costs</p>
+<p>What it pays</p>
+<p>finish line</p>
+<p>one test run each time Claude stops</p>
+<p>no &quot;done&quot; with red tests</p>
+<p>rulebook</p>
+<p>an hour to cut CLAUDE.md down to a map</p>
+<p>rules that get read, mistakes that fail the build</p>
+<p>tool menu</p>
+<p>an afternoon of pruning and rewriting errors</p>
+<p>Vercel: 3.5x faster, 37% fewer tokens</p>
+<p>memory</p>
+<p>four small files and a commit habit</p>
+<p>a fresh session picks up where the last one stopped</p>
+<p>fence</p>
+<p>one settings file</p>
+<p>Anthropic: 84% fewer permission prompts</p>
+<p>checker</p>
+<p>a second session per task</p>
+<p>catches the &quot;works on my diff&quot; class of bug</p>
+<p>scoreboard</p>
+<p>60 runs per check (20 tasks x 3)</p>
+<p>you know whether a change helped</p>
+<p>The last two cost real tokens. Anthropic&#x27;s full harness ran more than 20 times the price of the solo agent and produced a working app where the solo agent produced a broken one.</p>
+<p>Pay that for the long jobs nobody could leave alone before. For a 20-minute chore, layers 1, 2 and 5 are enough.</p>
+<h2>13/ WHERE THE MONEY IS</h2>
+<p>Inside your company. 
+Every team has a task an agent &quot;almost&quot; does: the weekly dependency bump, the flaky-test triage, the migration nobody wants. </p>
+<p>Build the harness that makes it finish, run the eval set, and show the before and after pass rate. </p>
+<p>An engineer who can turn &quot;the agent sort of works&quot; into a number that goes up is the one who gets handed the next agent project, and the title that comes with it.</p>
+<p>As a setup service. Small teams have Claude Code and no time to wire it. CLAUDE.md as a map, the Stop gate, the fence, a verifier and 20 evals is a package you can describe in one message and install in a day.</p>
+<p>As a template. A tested harness for one stack (Next.js, Django, Rails) is a repo or a plugin people can clone. Ship it with the eval results, since those are what buyers check.</p>
+<h2>14/ THE WEEKEND ORDER</h2>
+<p>Saturday morning. The &quot;done means&quot; line in CLAUDE.md and the Stop gate. Run one task and watch the gate send it back.</p>
+<p>Saturday afternoon. Cut CLAUDE.md to a map under 100 lines. Turn the mistake you&#x27;ve seen most into a lint rule or a test.</p>
+<p>Sunday morning. SPEC.md, PROGRESS.md, features.json, RULES.md and the SessionStart hook. From here on, a small commit each time something works.</p>
+<p>Sunday afternoon. settings.json with the fence and the guard, the verifier subagent, and the first 10 eval tasks. Add the other 10 as new failures show up.</p>
+<p><img alt="Article image" src="/assets/2026-12-24-agentic-harness-guide-7-layers-that-put-your-life-on-autopil-5811771c44/07.png"></p>
+<h2>THE SHORT VERSION</h2>
+<p>The model is rented. The harness is yours, and it&#x27;s the layer where LangChain found its 13.7 points.</p>
+<p>Start with two files: the Stop gate and a 100-line CLAUDE.md. Then memory and the fence. The checker and the scoreboard come last, once you have failures worth measuring.</p>
+<p>the stack:</p>
+<p>📁 Claude Code hooks
+↳ https://code.claude.com/docs/en/hooks</p>
+<p>📁 Claude Code sandboxing
+↳ https://code.claude.com/docs/en/sandboxing</p>
+<p>📁 Claude Code subagents
+↳ https://code.claude.com/docs/en/sub-agents</p>
+<p>📁 OpenAI: harness engineering
+↳ https://openai.com/index/harness-engineering/</p>
+<p>📁 Anthropic: harness design for long-running apps
+↳ https://www.anthropic.com/research/harness-design-long-running-apps</p>
+<p>📁 LangChain: improving deep agents with harness engineering
+↳ https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering</p>
+<p>📁 Birgitta Böckeler: harness engineering
+↳ https://martinfowler.com/articles/harness-engineering.html</p>
+<p>which mistake has Claude made in your repo more than twice?</p>
+<p><img alt="Article image" src="/assets/2026-12-24-agentic-harness-guide-7-layers-that-put-your-life-on-autopil-5811771c44/08.jpg"></p>
+<p>And if you found this useful: bookmark this article. The hooks and the settings file above are the part you&#x27;ll copy again next month.</p>
+<p>For weekly breakdowns of Claude Code, agents and harness engineering, follow me: @Mr_Buzzoni</p>
+<p>Here I share my raw prompts, custom skills and setups that are too early for X. Join the TG channel: Buzzoni Notes</p>
+<p>And for the next guide in your inbox, subscribe to Buzzoni News on Substack: buzzoni.substack.com</p></div><a class="source" href="https://x.com/Mr_Buzzoni/status/2129880937781432822" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>

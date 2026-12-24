@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Opus 5.6: How to Build a 3D Motion Factory (Full Course)">
+  <title>Opus 5.6: How to Build a 3D Motion Factory (Full Course) · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">Alex @de1lymoon · 2026-12-24</div><div class="prose"><h1>Opus 5.6: How to Build a 3D Motion Factory (Full Course)</h1>
+<p>Opus 5.6 came out on December 21, 2026, and Anthropic says its biggest gains are in vision and spatial work, 3D models included (launch post).</p>
+<ul>
+<li>This course is my full 3D pipeline retuned for it: 7 lessons, every prompt included, from an empty Blender file to a rendered shot.</li>
+</ul>
+<p>You need three things to follow along: a Claude plan with Opus 5.6, Blender, and a GPU that can run Cycles.</p>
+<p>I work on an RTX 4070 with 12 GB. Every prompt has braces. Fill them in and paste.</p>
+<p>One warning before we start. Opus 5.6 is a language model that writes code. Anthropic says it plainly: it makes images and video by writing software. So the whole course is about one skill: telling it what to build, then making it look at its own result.</p>
+<h2>What changed for 3D</h2>
+<p>Opus 5.6 sees space better than Opus 5.5, and the launch numbers show how much. The price stayed at $4 input and $20 output per million tokens.</p>
+<p>Test</p>
+<p>Opus 5.5</p>
+<p>Opus 5.6</p>
+<p>BenchCAD 2.1, with tools</p>
+<p>65.3%</p>
+<p>91.4%</p>
+<p>Jigsaw puzzle solved by mouse, 5 runs</p>
+<p>0 finished</p>
+<p>5 finished, 13 to 17 min each</p>
+<p>Circuit board that works as a motor, 5 attempts</p>
+<p>0 passed all checks</p>
+<p>3 passed all checks</p>
+<p>Known issues found in construction drawings</p>
+<p>19%</p>
+<p>36%</p>
+<p>Posts from launch day:</p>
+<p>the launch thread. Anthropic calls out vision and spatial awareness as the main jump over Opus 5.5:</p>
+<p>Claude
+@claudeai
+·
+Dec 21
+Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.
+The media could not be played.
+Reload
+4.1K
+18K
+102K</p>
+<p>one continuous zoom from a redwood forest down to atoms with a live scale bar, built with code</p>
+<p>Claude
+@claudeai
+·
+Dec 21
+Replying to 
+@claudeai
+Opus 5.6 is much better than Opus 5.5 at building simulations and visualizations.</p>
+<p>Here, it used code to build one continuous zoom from a redwood forest down to the atoms, with a scale bar showing the zoom level.
+The media could not be played.
+Reload
+131
+745
+9.9K</p>
+<p>a racing sim that Opus 5.6 one-shot entirely in code.</p>
+<p>Alex Albert
+@alexalbert__
+·
+Dec 21
+Racing sim Opus 5.6 one shot entirely in code is looking pretty good
+The media could not be played.
+Reload
+460
+670
+9.3K</p>
+<h2>{The studio stack}</h2>
+<p>The studio is four tools: Opus 5.6 as director and builder, Blender with an MCP server as the workshop, Tripo for characters, and Claude 3D Builds for props.</p>
+<p>Connect Blender first - the community server is mcp-for-blender, the renamed blender-mcp. In Claude Code it is one line:</p>
+<p>claude mcp add blender uvx mcp-for-blender</p>
+<p>Then open Blender, press N in the 3D viewport, find the BlenderMCP tab and start the server.</p>
+<p>The split between tools is the most important decision in the whole pipeline. Opus builds from code: walls, props, terrain, light, cameras. Faces and bodies built from code come out as boxes and blobs, so characters go through an image-to-3D model and Opus cleans them after.</p>
+<h2>Lesson 1: the studio brief</h2>
+<ul>
+<li>The first message sets the rules for the whole session, so it goes in once and in full.</li>
+</ul>
+<p>Anthropic’s own advice for this model is the same: give it the full problem and a way to check its work, and you can hand it bigger jobs.</p>
+<p>You are the technical director of my 3D studio. We work in Blender {version} through MCP.</p>
+<p>Project: {one line: what the final shot shows}
+Look: realistic. Reference images are attached.
+Units: meters. Character height: {1.7} m.
+Render: Cycles on GPU ({your card}), {1920x1080}, under {2} minutes per frame.</p>
+<p>Rules for every stage:
+1. Before you build, describe each reference: shapes, proportions, materials, light direction.
+2. Write a build plan in stages and wait for my OK.
+3. After each stage, render a still from 3 angles and look at it. List what differs from the reference, then fix it.
+4. Name every object and collection. No default names.
+5. Save the file after each stage as {name}_v{n}.blend.
+6. If you skip or shrink a step, tell me which one and why.</p>
+<p>Rule 6 has a reason. The system card notes that the model sometimes narrows or declines safe work without saying so. A required report on skipped steps makes that visible.</p>
+<p>Anthropic’s guide “Getting the most out of Opus 5.6”. It runs the same prompts on 5.5 and 5.6 side by side.</p>
+<p>ClaudeDevs
+@ClaudeDevs
+·
+Dec 21
+You can hand Opus 5.6 bigger jobs once you give it the full problem and a way to check its own work.</p>
+<p>We wrote a guide that runs the same prompts on Opus 5.5 and 5.6 side by side, with what we learned about getting the most out of it.
+Getting the most out of Opus 5.6 / claude.dev Blog
+From claude.dev
+280
+1.4K
+17K</p>
+<p>When the brief is accepted, the first real task goes in the same shape: the goal, the reference, then how to check the result</p>
+<p>Build a {10}-second shot at {30} fps from the attached reference video.
+Take from the reference: framing, pacing, light direction, background color.
+Do not copy: the subject. Use {my character file} instead.</p>
+<p>Work in 3 passes: blockout with primitives, detailed model, materials and light.
+After each pass render frames 1, {150} and {300} and compare them to the
+same moments in the reference. Fix the biggest mismatch before the next pass.</p>
+<p>Deliver: the editable .blend, an MP4, and a list of what still differs from the reference.</p>
+<h2>Lesson 2: concept to mesh</h2>
+<p>A character starts as one concept image, becomes a turnaround sheet, and only then becomes a mesh. A model made from a single front view usually has a good face and a melted back.</p>
+<ul>
+<li>Step 1. Generate the concept in any image model. Then ask for the sheet:</li>
+</ul>
+<p>Make a turnaround sheet of this character: front, left side, back.
+Same pose in all three: arms 30 degrees from the body, feet apart.
+Flat neutral light, plain grey background, no shadows on the floor.
+Keep every detail the same across views: {list 4-6 details: scarf, backpack, belt...}.</p>
+<ul>
+<li>
+<p>Step 2. Send the three views to Tripo as a multiview generation.</p>
+</li>
+<li>
+<p>Step 3. Import the result into Blender and hand it to Opus for intake:</p>
+</li>
+</ul>
+<p>I imported {name}.glb. Do not change anything yet.
+Report: triangle count, number of separate meshes, non-manifold edges,
+loose geometry, scale in meters, origin position, texture resolution.
+Then render front, side, back and a close-up of the face.
+Compare the renders to the attached turnaround sheet and list every mismatch.</p>
+<p>the same astronaut reference and the same Blender workflow on two models. He points at detail, shape and textures. Pre-release run</p>
+<p>Edgex
+@SahilExec
+·
+Nov 28
+Opus 5.6 is looking seriously impressive.</p>
+<p>Same astronaut reference, same Blender workflow, but the difference in actual 3D reconstruction is massive.</p>
+<p>The level of detail, shape preservation and textures Opus achieved here is on another level.</p>
+<p>This is a huge leap for Al-powered
+Show more
+The media could not be played.
+Reload
+5
+2
+22</p>
+<p>a T-rex from one reference, Opus against Astra, with his full Blender MCP prompt in the thread. Pre-release run, model as stated by the author.</p>
+<p>coder
+@0xCodder
+·
+Nov 29
+got early access to opus 5.6 before anyone else</p>
+<p>threw it against astra 6.2 on a t-rex</p>
+<p>top held the shape and the animation
+bottom turned into plastic</p>
+<p>same reference. blender doesn’t lie</p>
+<p>which one do you think is 5.6?
+The media could not be played.
+Reload
+Quote
+Semichenko
+@semichenkko
+·
+Nov 25
+ Article
+How to Make 3D in Blender With Claude: Full Setup, 13 Rules and Every Prompt
+Claude can now open Blender, read your scene and build a 3D model from one prompt.
+Blender&#x27;s own developers shipped an official connector for it. Claude writes the Python, Blender runs it, and you...
+8
+5
+108</p>
+<h2>Lesson 3: cleanup in Blender</h2>
+<p>A generated mesh needs four fixes before it can be lit: scale, origin, topology and separation into parts. Opus does all four with Blender Python, and each fix ends with a check.</p>
+<p>Clean {name} in this order. After each step print the numbers and render one still.</p>
+<ol>
+<li>Scale to {1.7} m height. Apply all transforms. Put the origin at the feet, object at world zero.</li>
+<li>Merge vertices by distance. Remove loose geometry. Recalculate normals outside.</li>
+<li>Report non-manifold edges before and after. Fix what you can and list what is left.</li>
+<li>Reduce to {60,000} triangles. Keep the face and hands at higher density than the body.</li>
+<li>Split into parts I will animate or re-material: {body, backpack, scarf, props}.</li>
+<li>Keep the original mesh in a hidden collection named SOURCE.</li>
+</ol>
+<p>Stop if the silhouette changes. Show me before and after side by side.</p>
+<p>assets generated through an MCP, rebuilt by Opus 5.6 as 3D models in Blender, assembled in Unreal. Their numbers: 6,580 objects, 779 NPCs, 8 hours, 171 million tokens.</p>
+<p>Higgsfield AI 
+@higgsfield_ai
+·
+Dec 21
+Claude Opus 5.6 + Higgsfield MCP + Blender + Unreal Engine = AAA-level open-world game</p>
+<p>&gt; Connected Higgsfield MCP to Claude to generate characters, vehicles and environmental assets
+&gt; Had Opus 5.6 reconstruct the assets as detailed 3D models in Blender
+&gt; Assembled the full game
+Show more
+The media could not be played.
+Reload
+Quote
+Higgsfield AI 
+@higgsfield
+·
+Dec 21
+1:11
+Meet Higgsfield x Claude Opus 5.6 for Meta Ads.</p>
+<p>Powered by Muse Video 2, Claude takes your product and generates high-converting paid ad creatives.</p>
+<p>With Higgsfield MCP, Claude will:</p>
+<p>&gt; Launch the campaign
+&gt; Test every creative
+&gt; Kill weak ads and scale the winners</p>
+<p>Try
+187
+815
+5.9K</p>
+<p><img alt="Article image" src="/assets/2026-12-24-opus-5.6-how-to-build-a-3d-motion-factory-(full-course)-222ce500bf/01.jpg"></p>
+<h2>Lesson 4: materials and light</h2>
+<p>Realism in a render comes from three things: uneven surfaces, soft edges and motivated light. A clean mesh with one flat color and one lamp looks like plastic on any model.</p>
+<p>Materials first:</p>
+<p>Build PBR materials for {name} with Principled BSDF. For each part:
+- base color from the texture, with a slight noise-driven color variation
+- roughness from a map or a procedural mix, never one flat value
+- a normal or bump layer for small surface detail: {fabric weave, scratches, pores}
+- edge wear where parts touch or rub: {straps, corners, soles}
+Add a bevel modifier of {2} mm on every hard edge.
+Render each material on a test sphere and on the model. Show both.</p>
+<p>Then light and camera:</p>
+<p>Set up the shot.
+Light: one HDRI for fill at low strength, one key area light at 45 degrees,
+one rim light behind the subject. Name the real source each light stands for.
+Camera: {85} mm, f/{2.8}, focus on the eyes, subject on a third.
+Color: AgX view transform, medium-high contrast look.
+Ground: a surface with its own roughness variation so the contact shadow reads.
+Render at {128} samples with denoise. Look at the image and tell me
+what still looks like CG: list 5 things, most visible first.</p>
+<h2>Lesson 5: the render, look, fix loop</h2>
+<p>The loop is the core of the studio: render a cheap frame, score it against the reference, fix the weakest part, repeat. Opus 5.6 reads images well enough to run this without you in the chair.</p>
+<p>Run a review loop on the current shot. Max {5} rounds.</p>
+<p>Each round:
+1. Render at 25% resolution, {64} samples.
+2. Put the render next to the reference. Score 1-10 on:
+   silhouette, proportions, materials, light, composition.
+3. Pick the lowest score. Write one sentence on what is wrong and one on the fix.
+4. Apply only that fix. Save as {name}_r{round}.blend.</p>
+<p>Stop when every score is 8 or higher, or after the last round.
+At the end give me a table: round, lowest score, fix applied, new score.
+Do not raise a score unless the render changed.</p>
+<p>a DeLorean built in Blender with Python only. The model renders a snapshot after every stage, checks it and fixes what is off. The right half of his video is those snapshots. Pre-release run, 21 minutes.</p>
+<p>noclipepe
+@noclipepe
+·
+Nov 27
+Opus 5.6 vs GPT-6.2 Astra built a DeLorean in Blender</p>
+<p>No 3D assets. Nobody touched Blender. Just Python</p>
+<p>Opus 5.6: 21 min, routing
+GPT-6.2 Astra: 11 min, $1.08</p>
+<p>How it works:
+· the model writes a Python script, Blender runs it in the background
+· after every stage it renders a
+Show more
+The media could not be played.
+Reload
+Quote
+noclipepe
+@noclipepe
+·
+Nov 18
+ Article
+GPT-6.2 Astra &amp; Sol vs Fable 5.2 vs Gemini 4 Hydrogen: Who Is Worth Paying For?
+Same brains on paper. A 6x different bill. Sixteen builds to find out what the extra money actually buys.
+OpenAI shipped GPT-6.2 Astra and Sol this week, and the first thing I noticed was the price...
+15
+6
+106</p>
+<h2>Lesson 6: animation</h2>
+<p>Camera moves and prop motion come from code, and character body motion comes from mocap. I tried code-keyed walk cycles on a hero character and they looked stiff, so my characters get a Mixamo clip and Opus does the rest.</p>
+<p>The prompt after you add the clip:</p>
+<p>I added a Mixamo clip {clip name} to {name}. Do this:
+1. Check the rig: bone count, missing weights, parts that do not follow the body.
+2. Fix foot sliding: the planted foot must not move on the ground plane.
+3. Loop the clip so the last frame matches the first. Bake to {30} fps.
+4. Add secondary motion to {scarf, backpack straps} with a simple lag, 2-4 frames.
+5. Render a 2-second preview from the side and from the front. Tell me where it breaks.</p>
+<h2>Lesson 7: props with Claude 3D Builds</h2>
+<p>Claude 3D Builds is the new artifact type for solid objects, and it covers the props in your scene. It takes a description, a photo, a sketch or a CAD file and returns a 3D model you can refine. It is in beta on Pro, Max and Ultra.</p>
+<p>Use 3D Builds. Design {a brass camping kettle} for a character who is {1.7} m tall.
+Size: {18} cm tall, {14} cm wide. Wall thickness {1.5} mm.
+Parts: body, lid with knob, folding handle, spout.
+The handle must fold flat against the body without touching the spout.
+Show me the model, then list the 3 dimensions I am most likely to want to change.</p>
+<p>Then export. 3D Builds gives you STL or 3MF for printing and STEP for CAD. For Blender take the STL, import it and send it through the Lesson 4 material prompt.</p>
+<p>quotes the @ClaudeDevs beta announcement. His take, in Japanese: it does the modeling and the validation itself, then explains how to build the thing with animation.</p>
+<p>Gota
+@gota_bara
+·
+Dec 21
+Translated from Japanese
+Show original
+Claude 3D Builds is pretty cool!</p>
+<p>It goes ahead and does the 3D modeling and testing for you, then walks you through the finished simulation and how to build it, step by step, with animations!</p>
+<p>It’s lowering the barriers to hardware design in the physical world as much as
+Show more
+The media could not be played.
+Reload
+Quote
+ClaudeDevs
+@ClaudeDevs
+·
+Dec 21
+Claude 3D Builds is now in beta on Pro, Max, and Ultra. It works great with Opus 5.6 and Sonnet 5.6, thanks to their improved spatial skills. x.com/i/status/21350…
+2
+6
+59</p>
+<p>reindeer built in 3D with Opus 5.6, each one a step further into a run, so a spinning platform shows one reindeer running. 170,000 hairs each, all in code. His feed also shows the “Try it” feature of 3D Builds.</p>
+<p>aneri
+@0xaneri
+·
+Dec 21
+The coolest feature in Claude 3D Builds is &quot;Try it.&quot; </p>
+<p>It puts your design in a real environment with the exact objects needed to test for it.</p>
+<p>For my laptop stand, it docked my three devices and ran a nudge test to make sure nothing would tip over.</p>
+<p>For my chess book, I can play
+Show more
+The media could not be played.
+Reload
+Claude and 2 others
+14
+18
+241</p>
+<h2>{Effort levels and cost}</h2>
+<p>Run the studio on Medium or High. From Low to Max the score moves only 6 points on the Artificial Analysis index</p>
+<p>and from High to Max the cost per task goes up more than 5x</p>
+<p>Effort</p>
+<p>Intelligence Index v5.1</p>
+<p>Cost per task</p>
+<p>Low</p>
+<p>59</p>
+<p>Medium (default)</p>
+<p>59</p>
+<p>High</p>
+<p>61</p>
+<p>$2.12</p>
+<p>xhigh</p>
+<p>62</p>
+<p>$3.35</p>
+<p>Max</p>
+<p>65</p>
+<p>$11.37</p>
+<h2>{What still goes wrong}</h2>
+<p>Opus 5.6 has five weak spots in 3D work, and each one has a fix in this course.</p>
+<ul>
+<li>
+<p>Faces and bodies from code. They still come out blocky. Fix: Lesson 2, image-to-3D first.</p>
+</li>
+<li>
+<p>Quiet shortcuts. The system card says the model sometimes narrows a task without telling you. Fix: rule 6 in the brief.</p>
+</li>
+<li>
+<p>Self-grading. It will call a render good if you let it. Fix: scores against a reference, one fix per round.</p>
+</li>
+<li>
+<p>Character motion from code. Stiff. Fix: mocap for bodies, code for cameras and props.</p>
+</li>
+<li>
+<p>Taste. One early tester wrote that textures got better while taste did not. Fix: you pick the references and you approve the plan.</p>
+</li>
+</ul>
+<p>a Blender output test on the routed pre-release model. He found it weaker than Fable 5.2 when pushed hard.</p>
+<p>Chris
+@ChrisGPT
+·
+Nov 26
+Opus 5.6 (next) / Sonnet (next) blender output test. The reason I think this could be a Sonnet model is because it shares the same personality, and the quality of outputs is not as good as Fable 5.2 when I really push it. </p>
+<p>I am being routed to a separate model and the results
+Show more
+Quote
+Chris
+@ChrisGPT
+·
+Nov 25
+I have finally been routed to Opus (next) 
+17
+13
+246</p>
+<p><img alt="Article image" src="/assets/2026-12-24-opus-5.6-how-to-build-a-3d-motion-factory-(full-course)-222ce500bf/02.jpg"></p>
+<h2>- 10 more prompts for daily work -</h2>
+<p>These ten cover the jobs that come up in every project after the lessons are done. Each one ends with a check, same as the rest of the course.</p>
+<p>Prompt 1. Reference breakdown before any build:</p>
+<p>Look at the attached reference. Do not build yet.
+List: main shapes as primitives, proportions as ratios, materials per part,
+light sources with direction and color, camera height and focal length guess.
+Then name the 3 hardest parts to build and how you would do each.</p>
+<p>Prompt 2. Environment from code:</p>
+<p>Build the set around {name}: {a workshop corner, 4 x 4 m}.
+Floor, two walls, {workbench, shelf, lamp, 12 small props}. Real-world sizes in meters.
+Scatter the small props with random rotation and no intersections.
+Render a top view and the camera view. List every object that floats or clips.</p>
+<p>Prompt 3. Detail pass on one hero prop:</p>
+<p>Take {prop} and add a second level of detail: screws, seams, labels, dents, a worn edge.
+Keep the silhouette. Stay under {20,000} triangles.
+Render a close-up before and after at the same angle.</p>
+<p>Prompt 4. UV and texture check:</p>
+<p>Check UVs on every mesh in the scene. Report: overlapping islands, stretched areas,
+texel density per object, textures above {2K} on objects smaller than {10} cm on screen.
+Fix overlaps. Show a checker-map render so I can see stretching.</p>
+<p>Prompt 5. Three light moods on one sheet:</p>
+<p>Keep the scene and camera. Build 3 light setups as separate view layers:
+{overcast noon}, {golden hour}, {night with one practical lamp}.
+Render each at 25% and put them side by side in one image.
+Tell me which one reads the character best and why.</p>
+<p>Prompt 6. Turntable for a post:</p>
+<p>Make a {6}-second turntable of {name} at {30} fps: 360 degrees, constant speed,
+first and last frame identical so it loops. Neutral studio light, grey backdrop with a soft floor shadow.
+Render frames 1, {45}, {90}, {135} and check that nothing pops or flickers.</p>
+<p>Prompt 7. Fix a bad render:</p>
+<p>This render is wrong: {fireflies / black patches / pink textures / noise in shadows}.
+Find the cause before you change anything. Check: light paths, clamp values,
+missing texture files, normals, overlapping faces, emission strength.
+Tell me the cause, apply one fix, render again and compare.</p>
+<p>Prompt 8. Cut render time:</p>
+<p>One frame takes {4} minutes on {your card}. Get it under {90} seconds with no visible loss.
+Try in this order: adaptive sampling, denoise, light bounces, texture sizes, instancing.
+After each change render the same frame and report time and what changed in the image.
+Roll back any change I would notice at 100% zoom.</p>
+<p>Prompt 9. Export for a game engine:</p>
+<p>Export {name} for {Unity / Unreal}: FBX with mesh, armature and all clips, scale 1, transforms applied.
+Bake materials to {2K} base color, normal and roughness maps.
+Import the file back into an empty scene and print triangle count, bone count,
+height in meters and the clip list. Flag anything that differs from the source.</p>
+<p>Prompt 10. Handoff note for the next session:</p>
+<p>Write STUDIO_LOG.md next to the .blend. Include: what is done, file versions and what each holds,
+render settings, every correction I gave you today as a rule,
+what is unfinished and the next 3 steps.
+At the start of the next session read this file before anything else.</p>
+<h2>One person, one GPU, one studio</h2>
+<p>A shot like this used to take a modeler, a lighting artist and an animator. Now it takes one person with a clear brief and a model that can look at its own render.</p>
+<p>The hard part of 3D used to be the software. With Opus 5.6 the hard part is taste: what the shot is, which references you pick, and when you say no to a render that scores 6.</p>
+<p>So start small. One character, one prop, one 6-second shot. Run the seven lessons in order and write every correction into your log. By the third shot the brief is yours and the studio works the way you like.</p>
+<p>Anthropic gives up to 2x usage on paid plans until January 3. You will not get a cheaper window to build your first shot. Post it and tag me, I want to see what your studio makes.</p></div><a class="source" href="https://x.com/de1lymoon/status/2135367377093050517" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>
