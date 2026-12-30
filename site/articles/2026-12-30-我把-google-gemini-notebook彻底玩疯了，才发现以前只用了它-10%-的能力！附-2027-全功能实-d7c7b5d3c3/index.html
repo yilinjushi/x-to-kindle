@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我把 Google Gemini Notebook彻底玩疯了，才发现以前只用了它 10% 的能力！附 2027 全功能实战指南">
+  <title>我把 Google Gemini Notebook彻底玩疯了，才发现以前只用了它 10% 的能力！附 2027 全功能实战指南 · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">Serein @ai_haibara8 · 2026-12-30</div><div class="prose"><h1>我把 Google Gemini Notebook彻底玩疯了，才发现以前只用了它 10% 的能力！附 2027 全功能实战指南</h1>
+<p>如果你现在还以为 Google 的 Gemini Notebook（就是之前刷屏全网的 NotebookLM）只是一个“丢 PDF 进去总结摘要、偶尔听个双人播客”的轻工具，那你真的低估了 2026 年底这台最离谱、也最让人“用上就回不去”的全能 AI 外脑。</p>
+<p>正式更名迁至 notebook.google 之后，Google 在 2026 年下半年一口气给它塞进了一整轮王炸升级：底层切上了 Gemini 4 推理引擎（官方实测幻觉直降 93%、重大事实错误直接清零），全球用户突破 3,000 万、覆盖 60 万+ 机构，光是一个 Audio Overviews 就被生成了 2.5 亿+ 条。</p>
+<p>现在的它，早就彻底甩开了“读书笔记软件”的定位——</p>
+<ul>
+<li>
+<p>拿它学外语，直接开挂：把单词本、外刊和美剧台词塞进去，它就是你的 24 小时定制口音通勤电台（刚发布的 Immersive Beta 放开 BGM/音效/多角色）+ 随时点 Join 打断 AI 主播练口语的零社恐陪练 + 移动端近 100 种语言实时语音私教 + 可导 Anki 的分级闪卡库。</p>
+</li>
+<li>
+<p>拿它写博客和做自媒体，一个人活成一支内容团队：把 30 篇官方博客、论文和 1 小时发布会 YouTube 链接丢进去，一边靠句句带角标的 零幻觉底座 写深度长文，一边在右栏 Studio 顺手一键吐出 Nano Banana 3 科普条漫、60 秒知识短视频、多比例信息图、先审大纲再出的 .PPTX 幻灯片，还能在对话框敲一句 make me a site 给读者生成一个能亲自点着玩的交互网页。</p>
+</li>
+<li>
+<p>拿它准备期末考试、考证和转行面试，堪称降维打击：直接从内置免费教材库拖进 300+ 权威开源教材，叠加你整学期的 PPT、手写照片和手机现场录的课堂录音，一键合成带章节导航的 Interactive Learning Overview（交互式学习总览），考前猛刷支持填空、多选、简答的新版 Quiz，错题一键跳回原文补漏洞，考完还能问 Chat “我下一步最该重点补哪一章”。</p>
+</li>
+<li>
+<p>拿它啃硬核财报和业务数据，不再拍脑袋心算：每个笔记本正陆续配齐一台独立安全云电脑，能原生写代码跑真实 CSV 和表格统计，代码可靠度提升 2 倍；怕 AI 乱掺外部噪音，一键关掉对话栏的 Web 联网开关 就能锁死 100% 纯来源作答。</p>
+</li>
+</ul>
+<p>更良心的是，它有极厚道的免费版（额度已经升级为每 5 小时自动刷新，撞上限还能点 Generate later 后台自动排队出片），而且全球 140+ 市场符合条件的大学生还能直接免费领 1 年 Google AI Plus（2× 额度），美国高校学生甚至免费领 1 年 Google AI Pro（4× 额度）！</p>
+<p>这篇长文我结合实机界面核验与 Google 官方截至 2026 年 12 月的全部最新文档，按“从零上手 → 十大 Studio 神器 → 四大封神剧本 → 最新弹性额度与避坑”把每一处细节写透，文中穿插了实机界面截图、最新 24 秒演示视频和可直接复制的实战 Prompt。强烈建议先收藏，顺手打开 notebook.google 边看边试，十分钟就能把效率拉开一个代差。</p>
+<p><img alt="Article image" src="/assets/2026-12-30-我把-google-gemini-notebook彻底玩疯了，才发现以前只用了它-10%-的能力！附-2027-全功能实-d7c7b5d3c3/01.jpg"></p>
+<h2>01　先看实机长什么样：为什么它和普通 AI 聊天完全不是一回事？</h2>
+<p>很多人第一次打开 notebook.google，下意识会拿它和 ChatGPT 或普通 Gemini 聊天框比：“反正都能传 PDF，多开一个笔记本有啥区别？”</p>
+<p>差别大到像两个物种。普通聊天框本质是“泛读全网、爱临场发挥的健谈朋友”，你问深了它很容易把过时网页、二手文章和模型幻觉搅在一起，一本正经编造数据；而 Gemini Notebook 是严格锚定来源（Source-Grounded）的私有研究工作台——它只围绕你放进当前笔记本的资料干活，而且每句关键结论后面都挂着可点击的数字角标 [1] [2]。点一下直接跳进左侧原文，自动弹出 Source guide（来源导读） 和可点击主题标签，让你 1 秒核对原话。</p>
+<p>首页就藏着宝藏：All / My notebooks / Discover / Collections</p>
+<p>登录 notebook.google 后的顶部导航非常清爽，四个入口各司其职：</p>
+<ul>
+<li>
+<p>Featured notebooks（精选笔记本，含完整整书）：Google 联合克里斯·安德森（TED 演讲指南）、查尔斯·杜希格（习惯的力量）、迈克尔·波伦、纽约时报等 15+ 位畅销作家与顶级媒体，直接把现成的高质量专题甚至标着 Full book 的整书做成公开笔记本，点进去就能直接提问、看脑图、听播客，新手零资料也能立刻体验满血威力。</p>
+</li>
+<li>
+<p>Discover（发现广场）：内置 Education &amp; Learning、Health、Leadership &amp; Business、Productivity、Psychology、Science &amp; AI 六大精选分类，以及 “Your favorite books. Now your brain trust.” 的 Google Play Books 专家智库入口。</p>
+</li>
+<li>
+<p>Collections（合集分组）：点 New collection 就能把几十个笔记本按“考研专业课”“英语精听”“工作项目”“博客选题”分门别类管起来，彻底告别笔记越积越乱。</p>
+</li>
+</ul>
+<p>点进笔记本，三栏结构 30 秒上手</p>
+<ul>
+<li>
+<p>左栏（Sources 来源库）：支持通过 6 大入口 喂料——Upload files（PDF、Word、Markdown、TXT、EPUB、CSV、MP3/WAV/M4A 录音、JPG/PNG 手写照片，单文件上限高达 50 万字 / 200 MB）、Websites（网页与 YouTube 视频）、Play Books（已购电子书）、Drive（Google Docs / Slides / Sheets）、Textbooks（免费教材库）和 Copied text；另外你在 Gemini 里聊过的记录也会自动归集在 Chats from Gemini 里随时调用。正上方还内置了 Fast Research 搜索条，直接切换 Web 或 Drive 边搜边一键导入新来源。</p>
+</li>
+<li>
+<p>中栏（Chat 溯源对话）：不仅有可折叠的 Thoughts 展示 Gemini 4 推理过程、行内精准角标和 Save to note（存成笔记还能再 Convert to source 反向喂回知识库），还能在对话栏直接下指令生成音频、PPT 或交互网页。右上角 Notebook configuration 里可以进 Configure Chat 自定义回答风格、Customize notebook、看 Analytics 或清理私人对话记录。</p>
+</li>
+<li>
+<p>右栏（Studio 创作工坊）：实机当前一共聚合了 10 大多模态神器按钮——Audio Overview (New!)、Slide Deck、Video Overview、Mind Map、Reports、Flashcards、Quiz、Infographic、Sites、Comics (New!)，同一包资料瞬间变出十种用法。</p>
+</li>
+</ul>
+<h2>02　底气从哪来？Gemini 4 幻觉暴降 93% + 300+ 免费权威教材库</h2>
+<p>为什么 2026 年底这一版 Gemini Notebook 格外值得吹爆？因为 Google 在最核心的“准不准、快不快、资料够不够权威”三件事上，直接把护城河挖穿了：</p>
+<p><img alt="Article image" src="/assets/2026-12-30-我把-google-gemini-notebook彻底玩疯了，才发现以前只用了它-10%-的能力！附-2027-全功能实-d7c7b5d3c3/02.jpg"></p>
+<ul>
+<li>
+<p>底层全面升级 Gemini 4（面向 Google AI 订阅用户推送）：Google 官方公布的 NotebookBench 内部评测里，Gemini 4 在近 9 成场景（9/10） 击败前代（学习场景 92%、工作 89%、日常 88%），重大事实错误直降 100%，一般性事实偏差和错误引用统统暴降 93%，引用频次提升 21%，用户点“无用”的比例大降 33%。</p>
+</li>
+<li>
+<p>更快、更稳、还不怕掉线：常规回答提速 13%，跨大资料库（最高 600 份来源）的复杂查询提速 33%+；接下来接入 Gemini Decisions API 智能路由后，日常简单追问的首字响应还会再快 40%。更贴心的是支持断网后台续跑——问完一个超长综合分析，哪怕中途网络断了或者你直接合上电脑关掉浏览器，任务也会在云端自动跑完，回来直接看完整答案。</p>
+</li>
+<li>
+<p>全员可用的“关闭联网搜索”开关（Web on / off）：写严肃研报、核对合同条款或背官方考纲时，最怕 AI 偷偷联网掺杂外面的野路子信息。现在在对话框左下角菜单里可以彻底关掉 Web 搜索，把回答 100% 锁死在你勾选的文件里；就算开着联网，它也只会在你明确要求时才去搜外部网页。</p>
+</li>
+<li>
+<p>Expert Intelligence（专家智库）：300+ 免费开源教材 + 10 万+ 权威出版书：点 Add sources → Textbooks，就能按学科、年级和国家零费用直接导入 300 多本权威开源教材（来自 OpenStax、Open Textbook Library、S Chand Publishing，覆盖微积分、代数、物理、生物、解剖学、世界史等）；如果你在 Google Play Books 买过 O&#x27;Reilly、企鹅兰登、Macmillan、约翰·霍普金斯大学出版社 等超过 10 万本 适配电子书，更能把名家原著和自己的私人笔记、体检报告甚至冰箱照片放进同一个笔记本里联动提问！</p>
+</li>
+</ul>
+<h2>03　核弹级王牌：Audio Overviews 全家桶（从双人深聊、英语插话到最新四轨沉浸广播）</h2>
+<p>如果说是什么能力让全球用户狂刷出 2.5 亿+ 条 作品，那一定是把枯燥文档秒变真人感播客的 Audio Overviews。它直接终结了“收藏夹吃灰”——那些你存了一年没打开的 80 页 PDF、行业研报和长篇英文资料，洗碗、跑步、挤地铁时戴上耳机就能听完。</p>
+<p>The media could not be played.
+Reload</p>
+<p><img alt="Article image" src="/assets/2026-12-30-我把-google-gemini-notebook彻底玩疯了，才发现以前只用了它-10%-的能力！附-2027-全功能实-d7c7b5d3c3/03.jpg"></p>
+<p>点开右栏的 Audio Overview 定制弹窗，你能把声音玩法分成 5 种完全不同的形态，每一种都精准戳中痛点：</p>
+<ol>
+<li>Deep Dive（双人深聊 · 干货王者）</li>
+</ol>
+<p>两位 AI 主播像顶配电台搭档一样互相接话、拆逻辑、打比方，把干巴巴的论文和财报聊得津津有味。支持选 80+ 种输出语言、调长度（Length），还能填 What should the AI hosts focus on in this episode? 指定只深挖你最关心的某几章。信息密度最高，啃硬核干货首选。</p>
+<ol start="2">
+<li>Brief（2 分钟极速精要）</li>
+</ol>
+<p>单人主播在不到两分钟内直接甩出核心结论。开会前 3 分钟才收到 40 页背景资料？丢进去一键 Brief，进会议室时你比写了报告的人还抓得住重点。</p>
+<ol start="3">
+<li>Immersive（全新沉浸式多轨音频 · Beta 刚发布！）</li>
+</ol>
+<p>这是 Google 刚刚端上来的重磅升级，把“两个人干聊摘要”推进成了按你资料定制的四轨 AI 广播制作台：</p>
+<ul>
+<li>
+<p>四轨全开：支持自定义 背景音乐（BGM）、环境音效（SFX，雨声、咖啡馆、转场拟音）、多说话人分角演绎，并用 Prompt 自由指定语言、口音（英音、美音等） 与节目氛围。</p>
+</li>
+<li>
+<p>读懂资料自动配节目（Suggested shows）：实机测试中，在英语学习笔记本里它会自动针对你的资料推荐 Language Anxiety Breakdown（语言焦虑拆解）和 Conversational Idiom Workshop（地道习语工作坊）这类专属节目；换成历史课堂笔记则自动建议做成带时代配乐的音频纪录片；换成晦涩报告则拆成干脆利落的精炼讲解。不想用推荐，直接选 Custom 自己写导演 Prompt。</p>
+</li>
+<li>
+<p>网页端试听预览 + 对话直呼：每档节目卡片左下角都带蓝色 ▶ 按钮，网页端改完 Prompt 可以先生成试听预览（有每日次数上限），满意再正式渲染；懒得点按钮还能直接在聊天框敲一句 Make me an immersive audio 当场触发。</p>
+</li>
+</ul>
+<p>(提示：Immersive 目前面向 18 岁以上用户的 Web 与移动端逐步推送中；经典 Deep Dive 与 Brief 会完整保留——通勤听纪录片、磨耳朵学外语选 Immersive 极其上头，快查财报结论还是经典版更干脆。)</p>
+<ol start="4">
+<li>Interactive Mode（听 Deep Dive 时点 Join 举手插话，把播客变成免费外教！）</li>
+</ol>
+<p>这是无数老用户都没发掘的神技：在生成的 Deep Dive 播放器里进入 Interactive mode，听到一半有词没听懂、或者想针对自己的真实情况追问，直接点 Join 开麦打断 AI 主播！两位主播会像真人电台接进听众热线一样停下来，严格依据你的资料把你讲明白，再丝滑回到原节目进度。官方明确说明该模式目前支持英语，而且你的语音互动不会被存储或分享——拿来零社恐练英语听说简直绝配！</p>
+<ol start="5">
+<li>移动端近 100 语实时语音对话 + 内置课堂录音机（iOS / Android）</li>
+</ol>
+<p>装上官方手机 App 后，直接解锁两项移动端杀手锏：一是支持用近 100 种语言和你的整个笔记本进行实时语音对话，随时开口打断追问，句句锚定你的来源；二是 App 内置了一键录音机，上大学大课、听行业分享会、或者散步冒出写稿灵感，直接录音转成来源躺进笔记本里，回去立刻就能提问、出脑图和生成复习卷。</p>
+<h2>04　视觉降维打击：Nano Banana 3 画科普条漫 + 先审大纲再出 PPT 与 60 秒短视频</h2>
+<p>看纯文字容易走神？做自媒体苦于画图剪视频太耗时间？右栏 Studio 的这四项视觉神器，直接让你从“文字整理员”原地进化成“全媒体导演”：</p>
+<p><img alt="Article image" src="/assets/2026-12-30-我把-google-gemini-notebook彻底玩疯了，才发现以前只用了它-10%-的能力！附-2027-全功能实-d7c7b5d3c3/04.jpg"></p>
+<ol>
+<li>Studio → Comics（2026 年 12 月新上线 · Nano Banana 3 驱动）</li>
+</ol>
+<p>看看上面那张官方实拍的日漫风数学漫画——“别瞎猜了，先把所有 x 项移到左边、右边归零：2x² + 3x - 2 = 0”！在 Studio 里点 Comics (New!)，自由挑画风、语言、分镜版式和篇幅，就能把枯燥的数学公式、代码架构、历史典故或行业分析画成一页页带人物互动和台词气泡的连载漫画。哪一格不满意，打开点 Revise 就能按文字指令局部改画；手机端切换竖屏模式还能像刷韩漫条漫一样丝滑上下翻页。</p>
+<ol start="2">
+<li>Slide Deck &amp; Video Overview 的 Co-Creation 革命：打开 Review 开关，先审脚本再渲染！</li>
+</ol>
+<p>以前用 AI 做 PPT 或视频最让人抓狂的就是“开盲盒”——等半天渲染完，发现逻辑顺序不对、漏了重点，只能整套重来。Google 最新上线的 Co-Creation（共创审校） 彻底终结了这个痛点：</p>
+<ul>
+<li>
+<p>在对话框或 Studio 发起制作 Slide Deck（可选精简演讲版 Presenter slides 或详尽阅读版 Detailed deck）或 Video Overview（支持 Cinematic 电影感短片、Explainer 结构化精讲 和 ~60 秒 Short Video 知识短视频，支持 80+ 种语言动画演示公式图表）时，打开 Review 开关；</p>
+</li>
+<li>
+<p>渲染开始前，点 Review outline notes（幻灯片大纲）或 Review producer notes（视频导演脚本），你可以直接要求“开头加一页高管摘要”“把第 3 幕和第 5 幕顺序对调”“视觉风格更极简一点”，改到完全满意再点 Proceed 正式渲染！</p>
+</li>
+<li>
+<p>生成完的 Slide Deck 还支持点单页铅笔图标指哪页改哪页，并且原生支持导出 Microsoft PowerPoint（.PPTX） 与 PDF，拿到 PowerPoint 或 Keynote 里微调两下就能直接上台汇报。</p>
+</li>
+</ul>
+<ol start="3">
+<li>Infographic（多比例信息图一键直出）</li>
+</ol>
+<p>把几十页资料里的关键指标、时间线与对比结论一键浓缩成高颜值视觉信息图，原生支持 16:9 横图（X 长文/博客/PPT）、9:16 竖图（手机屏/小红书）与 1:1 方图，写完文章顺手出图再也不用熬夜排版。</p>
+<h2>05　期末/考证/面试提分外挂：交互式学习总览 + 填空/多选/简答溯源考卷</h2>
+<p>学生党、考证党和准备大厂面试的朋友，这一章请你直接收藏当核武器用。认知科学早已证实，反复傻看教材和划荧光笔的记忆留存率极低，真正拉爆分数的是 主动回忆 + 错题精准回源——2026 秋季升级后的 Gemini Notebook，把整套闭环做到了天花板级别：</p>
+<p><img alt="Article image" src="/assets/2026-12-30-我把-google-gemini-notebook彻底玩疯了，才发现以前只用了它-10%-的能力！附-2027-全功能实-d7c7b5d3c3/05.jpg"></p>
+<ul>
+<li>
+<p>Interactive Learning Overview（在 Reports 里生成）：它不再给你吐一坨干巴巴的纯文本总结，而是直接生成一本带左侧章节导航的专属互动学习书——读完一节“牛顿第三定律与真空推进”，正文里无缝嵌着推荐的 Flashcards、Quiz 和 Infographic 卡片，点一下 Add 当场就能练，把零散 PPT 和 PDF 缝合成一套丝滑的自学课程。</p>
+</li>
+<li>
+<p>新版 Quiz（告别只有单选的时代！）：现在原生支持 简答题（short answer）、多选题（multiple select）、填空题（fill in the blank） 和经典单选，而且允许你手动增删和修改题目。卡壳先点 Hint 要思维提示，答错立刻点 Explain 直接标出原文讲义原话纠正概念；最神的是做完测验或刷完闪卡后，可以直接在 Chat 里问它“根据我刚才的答题表现，下一步该重点补哪一块？”，AI 会精准给你列查漏补缺清单！</p>
+</li>
+<li>
+<p>交互式 Mind Map（30 秒搭知识骨架）：点一下就能把几十份资料压成可逐层展开的树状导图，点任意分支节点瞬间在对话栏展开原文溯源讲解，还能导出 PNG 存进笔记。</p>
+</li>
+<li>
+<p>分级 Flashcards（自定难度 + 导 Anki）：自选卡片数量、Easy / Medium / Hard 难度与指定章节，刷卡追踪 Got it / Missed it，并支持导出 CSV 进 Anki 配合艾宾浩斯遗忘曲线狂背。</p>
+</li>
+</ul>
+<h2>06　2026 隐藏大招：一句话 “make me a site” 变交互网页 + 内置安全云电脑跑代码</h2>
+<p>如果前面五章已经足够惊艳，那下面这两项升级直接让 Gemini Notebook 跨出了“学习与写作工具”的边界，进入“轻开发与专业数据分析”领地：</p>
+<p><img alt="Article image" src="/assets/2026-12-30-我把-google-gemini-notebook彻底玩疯了，才发现以前只用了它-10%-的能力！附-2027-全功能实-d7c7b5d3c3/06.jpg"></p>
+<ol>
+<li>Studio → Sites / 对话敲一句 “make me a site”：沉睡资料秒变可点可玩的交互网页！</li>
+</ol>
+<p>2026 年 11 月全球上线的 Interactive Sites，强到有点犯规。只要在聊天框里敲一句 make me a site 再描述你的想法（比如“做成带即时打分测验的互动元素周期表”“做成可筛选季度的销售数据看板”“做成带里程碑勾选的项目追踪页”），Gemini Notebook 就会严格基于你的资料直接写出并运行一个高颜值交互网页，点 Open in a new tab 就能全屏点击交互，还能一键分享链接给同学、同事或你的博客读者！</p>
+<ol start="2">
+<li>Secure Cloud Computer（每个笔记本内置安全云电脑，原生跑代码算真数据）</li>
+</ol>
+<p>以前让大模型分析 CSV 明细表、财务三张表或科研实验数据时，最怕模型靠“心算猜数”算错同比和均值。现在 Google 给每个笔记本配了一台独立安全云电脑，让 Gemini Notebook 能够针对你的资料原生编写并执行代码，在最新 Gemini 4 升级下，表格和预算类代码计算可靠度直接提升 2 倍，算出来的汇总表、趋势图和公式渲染既准又干净（目前向 Google AI Ultra 与配备 AI Ultra / Expanded Access 的 Workspace 商业用户开放，正陆续向所有网页端 Pro 用户推送）。</p>
+<ol start="3">
+<li>跨端打通 Google 全家桶</li>
+</ol>
+<p>你在 notebook.google 里搭好的任何知识库，现在已经可以直接在 Gemini App 里新建、读取和全量双向同步，接下来还会直接打通 Google Search 的 AI Mode——以后搜资料时直接联动你自己的私有笔记本，真正长成随身第二大脑。</p>
+<h2>07　四大封神级实战剧本（附可直接复制的实战 Prompt）</h2>
+<p>单点功能再强，串成流水线才叫降维打击。下面四个高频场景是我实测最上头、最容易立刻出成果的组合拳，直接抄作业就行：</p>
+<p>剧本一：把外语学成开挂（私人定制电台 + 零社恐口语私教 + Anki 闭环）</p>
+<p>把你的 雅思/托福生词本、经济学人外刊精读笔记、或者喜欢的美剧/日剧台词 PDF 放进一个专属语言笔记本：</p>
+<ul>
+<li>通勤磨耳朵：打开 Audio Overview → Immersive (BETA)，它会自动给你推像 Conversational Idiom Workshop 这样的定制节目；或者点 Custom 粘贴下面这条 Prompt，先点蓝色 ▶ 试听预览满意再生成：</li>
+</ul>
+<p>请基于我上传的词表和外刊笔记，制作一节 8 分钟的英语通勤情景课：采用自然地道的英式口音，搭配柔和的咖啡馆环境音与轻音乐；挑选 10 个最核心的高频表达，每个先用简洁英文解释语境，再演一段 2 句真实职场或生活对话，并在关键句后留短暂停顿方便我跟读。</p>
+<ul>
+<li>
+<p>零社恐练口语：听英文 Deep Dive 时开 Interactive mode，随时点 Join 开麦打断 AI 主播用英文追问和复述；学日语、法语、西班牙语等其他语种，直接用官方手机 App 的近 100 语实时语音对话边走边聊。</p>
+</li>
+<li>
+<p>死磕薄弱词：右栏一键生成 Hard 级 Flashcards，把老记不住的短语导成 CSV 丢进 Anki 巩固。别人背枯燥单词书 3 天弃坑，你把自己的弱项变成了追更播客。</p>
+</li>
+</ul>
+<p>剧本二：写博客、做 X 长文与自媒体——一个人活成一支内容团队</p>
+<p>做科技博主、写深度评测或运营专栏，最杀时间的是核对几十份信源怕写错数、画配图做到半夜、以及把一篇长文拆成多平台素材。现在一条流水线全搞定：</p>
+<ul>
+<li>
+<p>无死角建库：把新产品的官方博客 URL、技术论文 PDF、1 小时发布会 YouTube 链接、定价页全塞进选题本；缺补充资料就用左栏 Fast Research (Web) 边搜边导。</p>
+</li>
+<li>
+<p>零幻觉出长文骨架：先关掉对话栏的 Web 搜索开关（防 AI 混进营销号二手谣言），用 Mind Map 理清脉络，再直接贴下面这条 Prompt：</p>
+</li>
+</ul>
+<p>请严格基于我勾选的官方资料，拆解这个新工具的核心升级点、真实落地场景与容易被忽略的限制边界。每个关键数字和参数必须附带原文引用角标，最后按“反常识钩子 → 核心能力拆解 → 实战案例 → 理性边界”整理成一份深度长文提纲。</p>
+<ul>
+<li>一鱼五吃量产全平台素材：提纲定好后，右栏 Studio 连点四下——用 Comics 画一组 4 格科普漫画放文章开头拉停滑率；用 Infographic 吐一张 16:9 横图放文章、一张 9:16 竖图发小红书；用 Video Overview (Short Video) 出一条 60 秒短视频引流；再敲一句 make me a site 给读者做一个能亲自筛选对比参数的互动网页附在评论区！一次深度调研，直接收割长文、图文、漫画、短视频与互动应用全渠道流量。</li>
+</ul>
+<p>剧本三：期末考试 / 考证 / 跨行面试 48 小时极限突击</p>
+<p>面对整学期积攒的 15 份 PPT、大部头教材、手机录的课堂音频和 3 年真题：</p>
+<ul>
+<li>
+<p>免费教材 + 讲义合体：先点 Add sources → Textbooks 看看有没有对应的免费权威教材一键导入，再把课件 PPT、手写笔记照片、课堂录音和真题 PDF 全丢进去。</p>
+</li>
+<li>
+<p>先懂再背：先在 Reports 里生成一份 Interactive Learning Overview 顺着章节读透；遇到死活看不懂的公式章节，只勾选那一章生成一条 60 秒 Short Video 或 Comic 条漫 看明白；晚上洗漱睡前听一段 Immersive 纪录片音频 磨直觉。</p>
+</li>
+<li>
+<p>刷爆考纲盲区：在 Quiz 里用下面这条 Prompt 生成混合题型模拟卷（含填空/多选/简答），考完直接问 Chat 诊断薄弱章：</p>
+</li>
+</ul>
+<p>请对照我上传的历年真题与全部课程 PPT，找出高频必考但概念最容易混淆的 15 个核心考点，混合使用选择题、填空题与简答题生成一套 Hard 难度模拟测验。每道题必须在解析中标注对应的 PPT 原文出处，考完后帮我总结失分最集中的三个知识模块。</p>
+<p>剧本四：硬核财报、论文与业务数据深挖</p>
+<p>分析师、产品经理和科研党，把近 4 个季度财报 PDF、电话会纪要与 CSV 业务表放进同一个本子：</p>
+<ul>
+<li>
+<p>先关掉 Web 搜索开关并用左栏复选框精准勾选要对比的季度文件；</p>
+</li>
+<li>
+<p>借助 Gemini 4 + 内置安全云电脑 原生跑代码算同比、环比、毛利率波动和异常项，彻底告别大模型心算翻车；</p>
+</li>
+<li>
+<p>打开 Co-Creation 的 Review 开关 生成 Slide Deck（Presenter slides），先在 Review outline notes 里把汇报逻辑调顺，确认点 Proceed 出片，单页微调后直接导出 .PPTX 上台开讲——每个结论都有页码背书，每组数据都是代码真算！</p>
+</li>
+</ul>
+<h2>08　最新 5 小时刷新弹性额度、大学生白嫖福利与 10 分钟起飞清单</h2>
+<p>很多人还停留在老攻略说的“免费版每天只能生成 3 次音频”——这个规则早在 2026 年 9 月就已经全面升级了！</p>
+<p><img alt="Article image" src="/assets/2026-12-30-我把-google-gemini-notebook彻底玩疯了，才发现以前只用了它-10%-的能力！附-2027-全功能实-d7c7b5d3c3/07.jpg"></p>
+<ol>
+<li>最新弹性算力额度：每 5 小时自动刷新 + Generate later 后台排队！</li>
+</ol>
+<p>Gemini Notebook 现已改为按算力动态计算的弹性额度（综合考量你的提示词复杂度、对话长度、来源数与所选功能），而且每 5 小时就会自动刷新一次（受每周总上限约束），随时可以在右上角 Settings → Usage 查看剩余进度，Studio 生成面板底部也会实时显示 AI Usage（已用 / 预计消耗条）。</p>
+<p>更人性化的是新增了网页端专属的 Generate later（延后生成）：万一这一轮刚好撞到 5 小时额度上限，也不用干等或放弃——直接点 Generate later，系统会在额度恢复后自动在后台帮你把 Video Overview、Slide Deck 或音频跑完，跑完弹窗通知你来收成品！</p>
+<p>各档核心额度差异一目了然（全档单文件上限均为 50 万字 / 200 MB）：</p>
+<ul>
+<li>
+<p>Free 免费版（$0）：标准弹性额度、每本 50 份来源、最多 100 个笔记本。日常复习、学外语、写博客、用 Generate later 全部零门槛起步。</p>
+</li>
+<li>
+<p>Google AI Plus：2× 标准弹性额度、每本 100 份来源、最多 200 个笔记本。</p>
+</li>
+<li>
+<p>Google AI Pro（高频主力甜点）：4× 标准弹性额度、每本 300 份来源、最多 500 个笔记本，已接入 Gemini 4 升级并正陆续获推网页端安全云电脑代码分析。</p>
+</li>
+<li>
+<p>Google AI Ultra：比 Pro 再高 5× 或 20×（视订阅档位）、每本 500–600 份来源、最多 500 个笔记本，已优先全量开放安全云电脑与最高吞吐。</p>
+</li>
+</ul>
+<ol start="2">
+<li>大学生千万别漏的官方巨额福利（免费领整整 1 年！）</li>
+</ol>
+<p>Google 官方在 2026 年秋季推出的高校学生计划含金量爆表：</p>
+<ul>
+<li>
+<p>美国高校学生：直接免费领 1 年 Google AI Pro（原价 $19.99/月，解锁 Gemini Notebook 4× 额度）；</p>
+</li>
+<li>
+<p>美国以外全球 140+ 市场符合条件的大学生：直接免费领 1 年 Google AI Plus（解锁 2× 额度）。</p>
+</li>
+<li>
+<p>领取核验入口：https://one.google.com/ai-student</p>
+</li>
+</ul>
+<ol start="3">
+<li>顺手扫清 4 个高频避坑点与隐私定心丸</li>
+</ol>
+<ul>
+<li>
+<p>大忌“一锅炖”：工作财报、英语词表、旅游攻略绝对别塞进同一个笔记本，用顶部的 Collections 按主题建独立本子，精准度天差地别。</p>
+</li>
+<li>
+<p>用复选框做“局部聚焦”：本子里放了 40 份文件，这一轮只想对比 A 和 B 两份？取消勾选其他 38 份，对话和 Studio 产出就会 100% 只围绕这两份干活。</p>
+</li>
+<li>
+<p>关于隐私与版权：Google 官方帮助文档明确承诺，除非你主动点击提交反馈，否则你的资料和对话不会被用来训练模型（Workspace 商业版与教育版更保证绝不经人工审核、绝不用于训练）；且你生成的原创内容，Google 不主张所有权。</p>
+</li>
+<li>
+<p>保持理性核验习惯：即使 Gemini 4 把重大错误打掉了 100%，AI 生成的音视频仍可能偶发轻微口误或音轨小瑕疵，公开发表关键数字前顺手点一下行内角标看一眼原文，5 秒保万无一失。</p>
+</li>
+</ul>
+<ol start="4">
+<li>给刚上手的你一套 10 分钟抄作业起飞清单</li>
+</ol>
+<ul>
+<li>
+<p>浏览器打开 https://notebook.google，挑一件你眼下最想搞定的事（一门考试、一本单词表或一篇深度长文）新建独立笔记本，并用 Collections 建好分类；</p>
+</li>
+<li>
+<p>丢进 3–10 份核心 PDF / 网页 / YouTube 链接，或者点 Textbooks 白嫖免费教材、用 Fast Research 搜权威来源导入；</p>
+</li>
+<li>
+<p>需要零幻觉核数据时，在对话框里关闭 Web 搜索开关，锁死纯来源作答；</p>
+</li>
+<li>
+<p>点右栏 Audio Overview 体验 Immersive (BETA) 试听预览，或进英文 Deep Dive 点一次 Join 亲身感受打断主播答疑的爽感；</p>
+</li>
+<li>
+<p>复习党打开 Reports → Interactive Learning Overview + 填空简答 Quiz；创作者试一次 Comics 条漫、Review 开关审大纲出 .PPTX，或者敲一句 make me a site 变出交互网页；</p>
+</li>
+<li>
+<p>手机装好官方 iOS / Android App，用 近 100 语实时语音 + 内置录音机 接管通勤和课堂，万一撞上 5 小时额度就点 Generate later 让它后台自动干活。</p>
+</li>
+</ul>
+<p>工具本身不缺，缺的是把手里沉睡的 PDF、笔记和想法真正激活的杠杆。趁现在免费版就敞开了八成神技、大学生还能直接白嫖一年高配额度，今晚就挑一件你拖延了很久的学习或创作任务，丢进 notebook.google 试一次吧。</p></div><a class="source" href="https://x.com/ai_haibara8/status/2135345299610534101" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>

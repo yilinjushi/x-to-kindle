@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="20 things Claude Code does with Opus 5.6 that most people never touch">
+  <title>20 things Claude Code does with Opus 5.6 that most people never touch · Reading Archive</title><link rel="stylesheet" href="/style.css"><script src="/sync.js" defer></script>
+</head><body>
+  <header class="masthead"><a href="/">Reading Archive</a><span class="sync"><span id="sync-status" role="status"></span><button id="sync-button" type="button">同步</button></span></header><main><article><a class="back" href="/">← 返回文章列表</a><div class="meta">J.D Marten @jdmarten · 2026-12-30</div><div class="prose"><h1>20 things Claude Code does with Opus 5.6 that most people never touch</h1>
+<p>MOST PEOPLE USE CLAUDE CODE LIKE A CHAT. IT&#x27;S NOT A CHAT.</p>
+<p>You open it, ask for one small thing, wait, ask for another small thing and close it. That&#x27;s how almost everybody uses it.</p>
+<p>But it can interview you, check its own work, go back in time, work while your laptop is closed and follow you to your phone. And with Opus 5.6, which just came out, you can leave it alone with much bigger jobs.</p>
+<p>In this guide you have 20 things. For each one:</p>
+<ul>
+<li>
+<p>What it does, in normal words</p>
+</li>
+<li>
+<p>When to use it</p>
+</li>
+<li>
+<p>Something to copy and try today, for almost all of them</p>
+</li>
+</ul>
+<p>You don&#x27;t need to be a programmer</p>
+<h1>Part 1: ask for it right</h1>
+<p>ALT</p>
+<p><img alt="Article image" src="/assets/2026-12-30-20-things-claude-code-does-with-opus-5.6-that-most-people-ne-51c53d4e4c/01.jpg"></p>
+<h2>1. Give it the whole job</h2>
+<p>Most people give Claude one small step at a time. With Opus 5.6 that&#x27;s a waste.</p>
+<p>It works better with the full problem and a clear finish line. Anthropic asked Opus 5.6 and Opus 5.5 to build a chess program in one hour, with the same prompt. Then they made them play 100 games. The new one won 98 and drew 2.</p>
+<p>Try this:</p>
+<p>Build the landing page for my dog grooming business. The text and photos are in the /content folder.</p>
+<p>It&#x27;s finished when:
+- it looks good on a phone
+- the booking button opens WhatsApp with my number
+- it loads fast</p>
+<p>Open it, look at it yourself on a phone size and fix what looks wrong before you tell me it&#x27;s done.</p>
+<h2>2. Make it interview you</h2>
+<p>You have an idea but it&#x27;s a mess in your head. Don&#x27;t fight to write the perfect prompt. Let Claude ask you the questions.</p>
+<p>You answer, and you end with a real plan in a file.</p>
+<p>I want to build [your idea] but I haven&#x27;t thought it through. Interview me until you could write the full plan, then save it in PLAN.md.</p>
+<p>Then open a new session and write &quot;build what&#x27;s in PLAN.md&quot;.</p>
+<p>If you only try one thing from this list, try this one.</p>
+<h2>3. Show it a picture</h2>
+<p>Stop describing the error. Paste the screenshot.</p>
+<p>It also works with a photo of a drawing on paper, a design you like or a plan of your kitchen. Opus 5.6 is much better at this. In Anthropic&#x27;s test with repair drawings, it got all 31 measurements right, 5 times out of 5.</p>
+<p>Here&#x27;s a photo of my sketch. Turn it into a working page and show me the sketch next to it so I can compare.</p>
+<p>Also tell me what in the drawing doesn&#x27;t make sense.</p>
+<h2>4. Leave it on medium</h2>
+<p>Effort is how hard Claude thinks. Everybody wants max because max sounds better.</p>
+<p>Medium is the default in Opus 5.6, and Anthropic says max tends to overthink normal tasks. You pay more and the answer may not be better.</p>
+<ul>
+<li>
+<p><code>/effort low</code> for quick things you&#x27;re going to check anyway</p>
+</li>
+<li>
+<p><code>/effort medium</code> for almost everything</p>
+</li>
+<li>
+<p><code>/effort max</code> for one really hard problem</p>
+</li>
+</ul>
+<p>And if only one question is hard, write <code>ultrathink</code> in that message.</p>
+<h1>Part 2: make it check itself</h1>
+<p>ALT</p>
+<p><img alt="Article image" src="/assets/2026-12-30-20-things-claude-code-does-with-opus-5.6-that-most-people-ne-51c53d4e4c/02.jpg"></p>
+<h2>5. Give it a way to check</h2>
+<p>Claude stops when the work looks finished. If it can&#x27;t check, &quot;looks finished&quot; is all it has, and then you are the one finding the mistakes.</p>
+<p>Give it something that can pass or fail. And ask for proof.</p>
+<p>When you finish, check every point on my list one by one. Show me what you ran and what came out. Don&#x27;t just tell me it works.</p>
+<h2>6. /goal: it doesn&#x27;t stop until it&#x27;s true</h2>
+<p>You write how the end looks. After every turn, another model checks if you&#x27;re there. If not, Claude keeps going.</p>
+<p>This is the one for long jobs, when you don&#x27;t want to come back and find it half done.</p>
+<p>/goal every page in PLAN.md is built, all tests pass and there are no errors in the console</p>
+<h2>7. /verify: it opens your app and looks</h2>
+<p>Tests can pass and the button can still be broken. Everybody who has made a website knows this.</p>
+<p>With <code>/verify</code>, Claude starts your app, uses it and looks at what happens. Use it right after it says &quot;done&quot;.</p>
+<h2>8. /code-review: a second pair of eyes</h2>
+<p>Whoever did the work always thinks it&#x27;s fine. That goes for people and for Claude.</p>
+<p><code>/code-review</code> checks the changes with a fresh agent that hasn&#x27;t seen your conversation. And if you have a plan, ask it to compare:</p>
+<p>Use a subagent to compare what you built with PLAN.md. Tell me what&#x27;s missing or broken. Skip style.</p>
+<p>Don&#x27;t forget &quot;skip style&quot;. If you ask someone to find problems, they will always find one.</p>
+<h1>Part 3: when it goes wrong</h1>
+<p>ALT</p>
+<p><img alt="Article image" src="/assets/2026-12-30-20-things-claude-code-does-with-opus-5.6-that-most-people-ne-51c53d4e4c/03.jpg"></p>
+<h2>9. Esc: stop it early</h2>
+<p>The easiest one and people still sit there watching it do the wrong thing for ten minutes.</p>
+<p>Watch the first minute. If it goes somewhere strange, press <code>Esc</code>. You don&#x27;t lose what it did, and you can tell it where to go.</p>
+<h2>10. /rewind: go back in time</h2>
+<p>It broke something that was working. Don&#x27;t ask it to fix it five times.</p>
+<p>Type <code>/rewind</code>, choose the moment before the mess and go back. You can bring back the files, the conversation or both. It covers the files Claude edited with its own tools, not everything, so keep using git too.</p>
+<p>The best part is that now you can try the crazy idea first.</p>
+<h2>11. /clear: the two mistakes rule</h2>
+<p>You correct it. It does it wrong again. You correct it again, now angry.</p>
+<p>Stop. The chat is full of failed attempts and it reads all of them every time. Type <code>/clear</code> and write one new prompt with what you learned:</p>
+<p>I need [what you want]. I already tried [what failed] and it doesn&#x27;t work because [why]. Don&#x27;t go that way. Tell me your plan in two sentences before you start.</p>
+<p>It feels like losing time. It&#x27;s almost always faster.</p>
+<h2>12. /btw: ask without making a mess</h2>
+<p>Claude is in the middle of something and you have a silly question. If you ask it there, it stays in the conversation.</p>
+<p><code>/btw</code> answers you on the side and the main job doesn&#x27;t notice.</p>
+<p>/btw what does this error mean, in simple words?</p>
+<h1>Part 4: set it up once</h1>
+<p>ALT</p>
+<p><img alt="Article image" src="/assets/2026-12-30-20-things-claude-code-does-with-opus-5.6-that-most-people-ne-51c53d4e4c/04.jpg"></p>
+<h2>13. CLAUDE.md: only what it can&#x27;t see</h2>
+<p>It&#x27;s a file Claude reads at the start of every session. People put their whole life in there.</p>
+<p>You don&#x27;t have to explain your folders anymore, it reads them by itself. Write only what it can&#x27;t find: how to test, decisions you made, the thing you already corrected twice.</p>
+<h1>How to check your work</h1>
+<ul>
+<li>Run the tests for what you changed, once. Run all of them once at the end.</li>
+</ul>
+<h1>How I want you to work</h1>
+<ul>
+<li>Do what I asked. If you see something else worth fixing, tell me at the end.</li>
+<li>Before you start, tell me the plan in one or two sentences.</li>
+</ul>
+<h1>Things you can&#x27;t know</h1>
+<ul>
+<li>[a decision you made, or something weird about your project]</li>
+</ul>
+<h2>14. /doctor prompt-audit: clean your old rules</h2>
+<p>IMPORTANT in capital letters. &quot;Think harder&quot;. &quot;Don&#x27;t be lazy&quot;. Anthropic has a list in its docs called &quot;What you can stop doing&quot; and all of that is on it.</p>
+<p>This command reads your files, finds the rules you wrote for older models and suggests what to change. It only suggests, you decide.</p>
+<p>/doctor prompt-audit</p>
+<h2>15. Real blocks, for what can never happen</h2>
+<p>A line in CLAUDE.md is advice. Claude follows it almost every time.</p>
+<p>For &quot;I prefer short names&quot;, almost is fine. For &quot;never touch my customers&#x27; data&quot;, almost is not fine. For that you need a block Claude can&#x27;t decide to skip. You don&#x27;t have to know how to do it, just ask:</p>
+<p>Set up Claude Code so you can never read my .env file or edit anything in the /customers folder. Use deny rules and a hook, not a line in CLAUDE.md. Then test it and show me that it blocks you.</p>
+<h2>16. Skills: teach it once</h2>
+<p>If you have explained the same thing three times, it should be a skill. It&#x27;s a small file with your way of doing something, and Claude opens it only when it needs it.</p>
+<p>Your invoices, your weekly report, how you publish a new version.</p>
+<p>I&#x27;m going to explain how I do [your process]. Ask me what you don&#x27;t understand, then save it as a skill so I never have to explain it again.</p>
+<h1>Part 5: what almost nobody uses</h1>
+<p>ALT</p>
+<p><img alt="Article image" src="/assets/2026-12-30-20-things-claude-code-does-with-opus-5.6-that-most-people-ne-51c53d4e4c/05.jpg"></p>
+<h2>17. /design: it&#x27;s not only for code</h2>
+<p>App screens, landing pages, posters. It draws them on a canvas, you move things around in your browser and you export them as PNG or PDF.</p>
+<p>/design three different landing pages for a dog grooming business. Warm, simple, with a big booking button.</p>
+<h2>18. /remote-control: your session on your phone</h2>
+<p>You start something on your computer and you have to leave. Type <code>/remote-control</code> and continue from the Claude app on your phone.</p>
+<p>Everything still runs on your computer, so leave it on and don&#x27;t close Claude Code. You need a paid Claude plan.</p>
+<h2>19. /schedule: it works with the laptop closed</h2>
+<p>You explain the task once and it runs in the cloud, at the time you say. Your project has to be on GitHub, and it&#x27;s still in preview, so watch the first few runs.</p>
+<p>/schedule every weekday at 8, check the new issues in my project, tell me which ones are urgent and prepare a fix for the easiest one. Don&#x27;t merge anything.</p>
+<p>&quot;Don&#x27;t merge anything&quot; is important. It prepares, you decide.</p>
+<h2>20. /insights: how you really use it</h2>
+<p>This one hurts a little. It looks at your last sessions and makes a report: what you work on, where things go wrong and what you&#x27;re not using.</p>
+<p>/insights</p>
+<p>Do it today and again in a month.</p>
+<h1>Now choose one</h1>
+<p>You already know more about Claude Code than most people who open it every day.</p>
+<p>Don&#x27;t try to do the 20 today. Choose one and use it in the next thing you build. If you don&#x27;t know which one, number 2.</p>
+<p>Save this and come back for the next one.</p></div><a class="source" href="https://x.com/jdmarten/status/2135445866752446758" rel="noopener noreferrer">查看原文 ↗</a></article></main>
+  <footer>Saved for thoughtful reading.</footer>
+</body></html>
